@@ -7,7 +7,10 @@ import argparse
 import json
 import re
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
+
+from device_profiles import DeviceProfileError, image_card_package_name, load_device_profiles
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +149,8 @@ ATTRIBUTE_HELPER_PATTERN = re.compile(
 )
 SUBSCRIPTION_TRACKING_PATTERN = re.compile(
     r"subscriptions_\.push_back\(\s*\{\s*callback_ref\s*,\s*scope(?:\s*,\s*owner)?"
-    r"(?:\s*,\s*channel)?(?:\s*,\s*retain_latest)?\s*\}\s*\)"
+    r"(?:\s*,\s*channel)?(?:\s*,\s*retain_latest)?"
+    r"(?:\s*,\s*false\s*,\s*retain_replay)?\s*\}\s*\)"
 )
 DEFERRED_CALLBACK_FANOUT_PATTERN = re.compile(
     r"for\s*\(\s*const\s+auto\s*&\s*callback(?:_ref)?\s*:\s*\*callback_refs\s*\)"
@@ -160,7 +164,7 @@ MEDIA_CONTROL_STATE_PATTERN = re.compile(
     re.DOTALL,
 )
 COVER_COMMAND_REQUEST_PATTERN = re.compile(
-    r"inline\s+void\s+send_cover_command_action\s*\([^)]*\)\s*\{(?P<body>.*?)\n\}",
+    r"inline\s+(?:void|bool)\s+send_cover_command_action\s*\([^)]*\)\s*\{(?P<body>.*?)\n\}",
     re.DOTALL,
 )
 YAML_SCRIPT_PATTERN_TEMPLATE = r"(?ms)^  - id: {script_id}\n(?P<body>.*?)(?=^  - id: |\Z)"
@@ -197,6 +201,20 @@ def firmware_ha_binding_errors(firmware_dir: Path, root: Path) -> list[str]:
                     rel = path.relative_to(root)
                     errors.append(f"{rel}:{line_no}: {message}")
                     break
+    return errors
+
+
+def firmware_ha_refresh_errors(text: str, rel: Path) -> list[str]:
+    helper = re.search(
+        r"inline\s+void\s+ha_reannounce_state_subscriptions\s*\(\s*\)\s*\{(?P<body>.*?)\n\}",
+        text, re.DOTALL,
+    )
+    body = helper.group("body") if helper else ""
+    errors: list[str] = []
+    if "espcontrol::ha::request_state_refresh();" not in body:
+        errors.append(f"{rel}: schedule runtime card value refresh through the paced one-shot transport")
+    if "on_subscribe_home_assistant_states_request" in body:
+        errors.append(f"{rel}: do not replay persistent HA subscription lists for value refresh")
     return errors
 
 
@@ -253,7 +271,11 @@ def firmware_ha_boundary_errors(firmware_dir: Path, root: Path) -> list[str]:
         or 'heap_probe_.available("Home Assistant state request"' not in coordinator_text
     ):
         errors.append(f"{rel}: guard retained Home Assistant reads under low internal heap")
-    if "transport_.request(" not in coordinator_text or "request_fresh(" not in coordinator_text:
+    if (
+        "request_transport(transport_, entity_id, attribute, 0)" not in coordinator_text
+        or "return transport.request(entity, attribute);" not in coordinator_text
+        or "request_fresh(" not in coordinator_text
+    ):
         errors.append(f"{rel}: route fresh Home Assistant reads through the bounded coordinator helper")
     if accumulating_ha_read_call(read_boundary_text):
         errors.append(f"{rel}: fresh metadata reads must reuse subscriptions, not append native callbacks or borrow temporary strings")
@@ -281,12 +303,7 @@ def firmware_ha_boundary_errors(firmware_dir: Path, root: Path) -> list[str]:
         or "transport_.subscribe(" not in coordinator_text
     ):
         errors.append(f"{rel}: reuse one Home Assistant transport subscription across grid rebuilds")
-    if (
-        "inline void ha_reannounce_state_subscriptions()" not in text
-        or "client->get_name()" not in text
-        or "client->on_subscribe_home_assistant_states_request();" not in text
-    ):
-        errors.append(f"{rel}: re-announce runtime card subscriptions to the connected Home Assistant client")
+    errors.extend(firmware_ha_refresh_errors(text, rel))
     if (
         "ha_log_subscription_diagnostics" not in text
         or "get_state_subs().size()" not in text
@@ -349,14 +366,18 @@ def firmware_action_card_availability_errors(firmware_dir: Path, root: Path) -> 
             "subscribe_action_card_display_state",
             "case Driver::PUSH:",
             '"Push %d"',
-            'ha_action_add_data(request, "slot", slot_buffer)',
-            '"esphome.push_button_pressed"',
+            'ha_send_trigger_card(label, config.entity, slot_number)',
         )
         for needle in required:
             if needle not in driver_text:
                 errors.append(
                     f"{driver_rel}: preserve shared Action state and Trigger event behavior ({needle})"
                 )
+        event_path = firmware_dir / "trigger_card_event.h"
+        event_text = event_path.read_text(encoding="utf-8") if event_path.exists() else ""
+        for needle in ('"esphome.push_button_pressed"', 'request, "slot"', 'request, "label"', 'request, "card_id"'):
+            if needle not in event_text:
+                errors.append(f"{event_path.relative_to(root)}: missing Trigger event field {needle}")
         if "register_ha_control_availability" in driver_text:
             errors.append(
                 f"{driver_rel}: keep stateless Action and Trigger cards tappable while Home Assistant availability is pending"
@@ -1933,7 +1954,7 @@ def firmware_cover_art_low_heap_progress_errors(
         "#ifdef ESPCONTROL_LOW_HEAP_COVER_ART" not in refresh_body
         or "media_playback_prepare_cover_art_progress" not in refresh_body
         or "media_playback_state_snapshot" not in refresh_body
-        or "lv_obj_clear_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN)" not in refresh_body
+        or "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), false)" not in refresh_body
     ):
         errors.append(f"{rel}: let S3 cover art initialise and consume shared progress")
 
@@ -2017,8 +2038,8 @@ def firmware_cover_art_progress_visibility_errors(path: Path, root: Path) -> lis
         token not in sync_body
         for token in (
             "espcontrol::cover_art::progress_available(id(cover_art_media_duration))",
-            "lv_obj_add_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN)",
-            "lv_obj_add_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), true)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), true)",
         )
     ):
         errors.append(f"{rel}: hide cover art playback time when duration is unavailable")
@@ -2030,10 +2051,10 @@ def firmware_cover_art_progress_visibility_errors(path: Path, root: Path) -> lis
             "espcontrol::cover_art::progress_available(duration)",
             "lv_bar_set_value(id(cover_art_progress_bar), 0, LV_ANIM_OFF)",
             'lv_label_set_text(id(cover_art_time_label), "0:00  /  0:00")',
-            "lv_obj_add_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN)",
-            "lv_obj_add_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN)",
-            "lv_obj_clear_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN)",
-            "lv_obj_clear_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), true)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), true)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), false)",
+            "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), false)",
         )
     ):
         errors.append(f"{rel}: hide and reset unavailable cover art progress")
@@ -2468,49 +2489,32 @@ def firmware_camera_refresh_action_errors(root: Path) -> list[str]:
             "common/device/image_cards_2.yaml: keep the unsupported S3 camera refresh action disabled"
         )
 
-    manifest_path = root / "devices" / "manifest.json"
-    if not manifest_path.exists():
-        errors.append("devices/manifest.json: declare the MCU family for each device profile")
-        return errors
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        errors.append("devices/manifest.json: parse device MCU families")
-        return errors
-    profiles = manifest.get("devices")
-    if not isinstance(profiles, dict):
-        errors.append("devices/manifest.json: declare device profiles with MCU families")
+        profiles = load_device_profiles(root / "devices" / "manifest.json")
+    except DeviceProfileError as exc:
+        errors.append(f"devices/manifest.json: {exc}")
         return errors
 
-    package_by_mcu = {
-        "ESP32-S3": "image_cards_2.yaml",
-        "ESP32-P4": "image_cards_6.yaml",
-    }
     for package_path in sorted((root / "devices").glob("*/packages.yaml")):
         slug = package_path.parent.name
-        package_text = package_path.read_text(encoding="utf-8")
         profile = profiles.get(slug)
-        firmware = profile.get("firmware") if isinstance(profile, dict) else None
-        build = firmware.get("build") if isinstance(firmware, dict) else None
-        mcu = build.get("chip") if isinstance(build, dict) else None
-        expected = package_by_mcu.get(mcu) if isinstance(mcu, str) else None
-        if expected is None:
-            errors.append(
-                f"{package_path.relative_to(root)}: declare a supported MCU family "
-                "in devices/manifest.json"
-            )
+        if profile is None:
+            errors.append(f"{package_path.relative_to(root)}: declare {slug} in devices/manifest.json")
             continue
 
-        include_match = re.search(
-            r"(?m)^[ \t]*image_cards:[ \t]*!include[ \t]+"
-            r"../../common/device/(image_cards(?:_\d+)?\.yaml)[ \t]*$",
-            package_text,
-        )
-        included = include_match.group(1) if include_match else None
-        if included != expected:
+        capacity = profile["capabilities"]["imageSlots"]
+        expected = image_card_package_name(capacity)
+        package_text = package_path.read_text(encoding="utf-8")
+        include = re.search(r"(?m)^[ \t]*image_cards:[ \t]*(.*)$", package_text)
+        if expected is None:
+            if include:
+                errors.append(
+                    f"{package_path.relative_to(root)}: omit image_cards for capabilities.imageSlots=0"
+                )
+        elif not include or include[1].split() != ["!include", f"../../common/device/{expected}"]:
             errors.append(
-                f"{package_path.relative_to(root)}: include {expected} for the "
-                f"manifest's {mcu} MCU"
+                f"{package_path.relative_to(root)}: include {expected} "
+                f"for capabilities.imageSlots={capacity}"
             )
     return errors
 
@@ -2562,7 +2566,7 @@ def firmware_screensaver_wake_guard_errors(
                 "script.stop: display_mode_effect_setup_dimmed",
                 "script.stop: display_mode_effect_off",
                 "script.stop: display_mode_effect_cover_art",
-                "lv_obj_has_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN)",
+                "espcontrol::lvgl_flags::is_set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver))",
             )
             if any(token not in body for token in interrupted_transition_tokens):
                 errors.append(
@@ -3015,7 +3019,7 @@ def firmware_clock_screensaver_overlay_errors(backlight_path: Path, root: Path) 
         errors.append(f"{rel}: missing show_clock_view script")
     elif (
         "hide_clock_bar_top_layer_widgets(" not in show_body
-        or "lv_obj_clear_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN);" not in show_body
+        or "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver), false);" not in show_body
         or "lv_obj_move_foreground(id(clock_screensaver));" not in show_body
     ):
         errors.append(f"{rel}: raise the clock screensaver above existing top-layer UI")
@@ -3031,7 +3035,7 @@ def firmware_clock_screensaver_overlay_errors(backlight_path: Path, root: Path) 
         )
         if any(token not in keep_on_top_body for token in required_keep_on_top_tokens):
             errors.append(f"{rel}: keep hiding clock-bar widgets and re-raising the active clock screensaver above overlays")
-        if "lv_obj_clear_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN)" in keep_on_top_body:
+        if "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver), false)" in keep_on_top_body:
             errors.append(
                 f"{rel}: do not un-hide the clock screensaver in keep-on-top; "
                 "show_clock_view owns widget visibility to avoid premature display during the fade"
@@ -3507,11 +3511,8 @@ def firmware_climate_step_errors(firmware_dir: Path, root: Path) -> list[str]:
     else:
         body = helper.group("body")
         if (
-            "CLIMATE_DEFAULT_STEP_TENTHS" not in body
-            or "CLIMATE_WHOLE_NUMBER_STEP_TENTHS" not in body
-            or "ctx->configured_step_tenths" not in body
+            "return CLIMATE_WHOLE_NUMBER_STEP_TENTHS" not in body
             or "return ctx->configured_step_tenths" not in body
-            or "ctx->step_tenths > minimum" in body
         ):
             errors.append(f"{rel}: use the configured climate temperature step")
     if "int step = climate_effective_step_tenths(ctx);" not in text:
@@ -3520,9 +3521,9 @@ def firmware_climate_step_errors(firmware_dir: Path, root: Path) -> list[str]:
         errors.append(f"{rel}: round whole-number climate targets to whole-degree boundaries")
     if 'cfg_option_value(p.options, "temperature_step")' not in text:
         errors.append(f"{rel}: use the configured climate temperature step")
-    if "climate_selected_target(ui.active) - ui.active->step_tenths" in text:
+    if "climate_selected_target(ui.active) - ui.active->reported_step_tenths" in text:
         errors.append(f"{rel}: use the display-appropriate minimum step for the climate minus button")
-    if "climate_selected_target(ui.active) + ui.active->step_tenths" in text:
+    if "climate_selected_target(ui.active) + ui.active->reported_step_tenths" in text:
         errors.append(f"{rel}: use the display-appropriate minimum step for the climate plus button")
     return errors
 
@@ -3608,7 +3609,7 @@ def firmware_open_modal_api_errors(root: Path, package_paths: tuple[Path, ...]) 
     script_positions = [modal_script.find(value) for value in script_required]
     if (modal_script_start < 0 or -1 in api_positions or api_positions != sorted(api_positions)
             or -1 in script_positions or script_positions != sorted(script_positions)
-            or modal_script.count("grid_phase2_complete()") < 2):
+            or modal_script.count("espcontrol_navigation_ready()") < 2):
         errors.append("common/device/api_open_modal.yaml: validate, wake, revalidate, open, then reset idle timers")
     for path in package_paths:
         has_modal = package_api_open_modal_enabled(path, root)
@@ -5000,65 +5001,94 @@ def expect_camera_screensaver_retained_token_errors(
             assert not errors, f"{name}: expected no errors, got {errors!r}"
 
 
-def test_camera_refresh_package_mcu_errors() -> None:
+def test_camera_refresh_image_card_packages() -> None:
+    from device_profiles import load_catalog_data, slot_device
+    from generate_device_slots import package_file_text
+
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         firmware_dir = root / "components" / "espcontrol"
         firmware_dir.mkdir(parents=True)
-        (firmware_dir / "button_grid_image.h").write_text("", encoding="utf-8")
+        copyfile(FIRMWARE_DIR / "button_grid_image.h", firmware_dir / "button_grid_image.h")
         common_device = root / "common" / "device"
         common_device.mkdir(parents=True)
         for package in ("image_cards_6.yaml", "image_cards_2.yaml"):
-            (common_device / package).write_text("", encoding="utf-8")
+            copyfile(ROOT / "common" / "device" / package, common_device / package)
 
-        devices = root / "devices"
-        devices.mkdir()
-        profile_mcus = {
-            "p4": "ESP32-P4",
-            "guition-esp32-s3-4848s040": "ESP32-S3",
-            "waveshare-esp32-s3-touch-lcd-4": "ESP32-S3",
-        }
-        (devices / "manifest.json").write_text(
-            json.dumps(
-                {
-                    "devices": {
-                        slug: {"firmware": {"build": {"chip": mcu}}}
-                        for slug, mcu in profile_mcus.items()
-                    }
-                }
-            ),
-            encoding="utf-8",
-        )
-        package_includes = {
-            "p4": "image_cards_6.yaml",
-            "guition-esp32-s3-4848s040": "image_cards_2.yaml",
-            "waveshare-esp32-s3-touch-lcd-4": "image_cards_2.yaml",
-        }
-        for slug, include in package_includes.items():
-            package_dir = devices / slug
-            package_dir.mkdir()
-            package_text = f"  image_cards: !include ../../common/device/{include}\n"
-            (package_dir / "packages.yaml").write_text(package_text, encoding="utf-8")
+        four_slot_p4 = "esp32-p4-86"
+        four_slot_s3 = "guition-esp32-s3-4848s040"
+        zero_slot = "guition-esp32-p4-jc4880p443"
+        manifest = load_catalog_data()
+        capacities = {four_slot_p4: 4, four_slot_s3: 4, zero_slot: 0}
+        for slug, capacity in capacities.items():
+            manifest["devices"][slug]["capabilities"]["imageSlots"] = capacity
+        manifest_path = root / "devices" / "manifest.json"
+        manifest_path.parent.mkdir()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+        for slug, profile in load_device_profiles(manifest_path).items():
+            package_path = manifest_path.parent / slug / "packages.yaml"
+            package_path.parent.mkdir()
+            package_text = package_file_text(slot_device(profile))
+            package_path.write_text(package_text, encoding="utf-8")
+            if capacities.get(slug) == 4:
+                assert "!include ../../common/device/image_cards.yaml" in package_text, (
+                    f"{slug}: the generator must use the unsuffixed four-slot package"
+                )
 
         errors = firmware_camera_refresh_action_errors(root)
-        package_errors = [error for error in errors if error.endswith("MCU")]
-        assert not package_errors, f"expected MCU-matched packages, got {package_errors!r}"
+        assert not errors, f"generated packages must pass validation, got {errors!r}"
 
-        waveshare_packages = devices / "waveshare-esp32-s3-touch-lcd-4" / "packages.yaml"
-        waveshare_packages.write_text(
-            "  image_cards: !include ../../common/device/image_cards_6.yaml\n",
+        package_path = manifest_path.parent / four_slot_s3 / "packages.yaml"
+        package_path.write_text(
+            "  image_cards: !include ../../common/device/image_cards_2.yaml\n",
+            encoding="utf-8",
+        )
+        package_path = manifest_path.parent / zero_slot / "packages.yaml"
+        package_path.write_text(
+            "  image_cards: !include ../../common/device/image_cards_1.yaml\n",
             encoding="utf-8",
         )
         errors = firmware_camera_refresh_action_errors(root)
-        package_errors = [error for error in errors if "packages.yaml:" in error]
-        assert package_errors == [
-            "devices/waveshare-esp32-s3-touch-lcd-4/packages.yaml: "
-            "include image_cards_2.yaml for the manifest's ESP32-S3 MCU"
-        ], f"expected an S3 image-card package error for Waveshare, got {package_errors!r}"
+        assert errors == [
+            f"devices/{zero_slot}/packages.yaml: omit image_cards for capabilities.imageSlots=0",
+            f"devices/{four_slot_s3}/packages.yaml: include image_cards.yaml "
+            "for capabilities.imageSlots=4",
+        ], f"expected capacity mismatches, got {errors!r}"
 
 
 def run_self_test() -> int:
-    test_camera_refresh_package_mcu_errors()
+    test_camera_refresh_image_card_packages()
+    refresh_rel = Path("components/espcontrol/button_grid_ha.h")
+    valid_refresh = (
+        "inline void ha_reannounce_state_subscriptions() {\n"
+        "  espcontrol::ha::request_state_refresh();\n"
+        "}\n"
+    )
+    assert not firmware_ha_refresh_errors(valid_refresh, refresh_rel)
+    # A valid token elsewhere must not conceal a missing or incorrect helper.
+    assert firmware_ha_refresh_errors("// espcontrol::ha::request_state_refresh();\n", refresh_rel)
+    assert firmware_ha_refresh_errors(valid_refresh.replace("espcontrol::ha::request_state_refresh();", ""), refresh_rel)
+    old_refresh = valid_refresh.replace(
+        "espcontrol::ha::request_state_refresh();",
+        "client->on_subscribe_home_assistant_states_request();",
+    )
+    assert any("do not replay persistent" in error for error in firmware_ha_refresh_errors(old_refresh, refresh_rel))
+    # Keeping the new call alongside live enumeration must also fail.
+    mixed_refresh = valid_refresh.replace(
+        "espcontrol::ha::request_state_refresh();",
+        "espcontrol::ha::request_state_refresh();\n  client->on_subscribe_home_assistant_states_request();",
+    )
+    assert any("do not replay persistent" in error for error in firmware_ha_refresh_errors(mixed_refresh, refresh_rel))
+    assert SUBSCRIPTION_TRACKING_PATTERN.search(
+        "subscriptions_.push_back({callback_ref, scope, owner, channel, retain_latest});"
+    )
+    assert SUBSCRIPTION_TRACKING_PATTERN.search(
+        "subscriptions_.push_back({callback_ref, scope, owner, channel, retain_latest, false, retain_replay});"
+    )
+    assert not SUBSCRIPTION_TRACKING_PATTERN.search(
+        "subscriptions_.push_back({scope, owner, channel, retain_latest, false, retain_replay});"
+    )
     for call in (
         "api->get_home_assistant_state(entity, callback);",
         "api.get_home_assistant_state(entity, callback);",
@@ -6016,6 +6046,30 @@ def run_self_test() -> int:
         "api:\n  on_client_connected:\n    - lambda: refresh_weather_forecast_cards();\n",
         ("cancel pending cover stop callbacks when the HA API disconnects",),
     )
+    expect_cover_request_errors(
+        "acceptance-returning cover helper keeps cleanup coverage",
+        "inline void cover_stop_track_pending() {}\n"
+        "inline void cover_stop_clear_pending() {}\n"
+        "inline void cover_stop_cancel_pending_request() {}\n"
+        "inline bool send_cover_command_action() {\n"
+        "  bool cover_stop_tracked = true;\n"
+        "  ha_cancel_action_response_callback(req.call_id, \"send failed\");\n"
+        "  return sent;\n"
+        "}\n",
+        "api:\n  on_client_disconnected:\n    - lambda: cover_stop_cancel_pending_request();\n",
+        (),
+    )
+    expect_cover_request_errors(
+        "acceptance-returning cover helper still requires send-failure cleanup",
+        "inline void cover_stop_track_pending() {}\n"
+        "inline void cover_stop_clear_pending() {}\n"
+        "inline void cover_stop_cancel_pending_request() {}\n"
+        "inline bool send_cover_command_action() {\n"
+        "  return ha_action_send(req);\n"
+        "}\n",
+        "api:\n  on_client_disconnected:\n    - lambda: cover_stop_cancel_pending_request();\n",
+        ("cancel cover stop callbacks when sends fail",),
+    )
     expect_cover_art_external_input_errors(
         "missing cover art source handling",
         "script:\n"
@@ -6832,7 +6886,7 @@ def run_self_test() -> int:
         "          #ifdef ESPCONTROL_LOW_HEAP_COVER_ART\n"
         "          media_playback_prepare_cover_art_progress(id(cover_art_media_player_entity).state, id(cover_art_media_playing));\n"
         "          media_playback_state_snapshot(id(cover_art_media_player_entity).state, playing, duration, position);\n"
-        "          lv_obj_clear_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), false);\n"
         "          #endif\n"
         "          media_playback_prepare_cover_art_progress(id(cover_art_media_player_entity).state, id(cover_art_media_playing));\n"
         "          return media_playback_state_has_progress(id(cover_art_media_player_entity).state);\n"
@@ -6903,18 +6957,18 @@ def run_self_test() -> int:
         "    then:\n"
         "      - lambda: |-\n"
         "          bool available = espcontrol::cover_art::progress_available(id(cover_art_media_duration));\n"
-        "          lv_obj_add_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN);\n"
-        "          lv_obj_add_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), true);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), true);\n"
         "  - id: cover_art_refresh_progress\n"
         "    then:\n"
         "      - lambda: |-\n"
         "          bool available = espcontrol::cover_art::progress_available(duration);\n"
         "          lv_bar_set_value(id(cover_art_progress_bar), 0, LV_ANIM_OFF);\n"
         "          lv_label_set_text(id(cover_art_time_label), \"0:00  /  0:00\");\n"
-        "          lv_obj_add_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN);\n"
-        "          lv_obj_add_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN);\n"
-        "          lv_obj_clear_flag(id(cover_art_time_label), LV_OBJ_FLAG_HIDDEN);\n"
-        "          lv_obj_clear_flag(id(cover_art_progress_bar), LV_OBJ_FLAG_HIDDEN);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), true);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), true);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_time_label), false);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(cover_art_progress_bar), false);\n"
         "  - id: cover_art_show_black_screen\n"
         "    then:\n"
         "      - lambda: |-\n"
@@ -7452,7 +7506,7 @@ def run_self_test() -> int:
         "    then:\n"
         "      - lambda: |-\n"
         "          auto &controller = id(espcontrol_app).display();\n"
-        "          bool clock_visible = !lv_obj_has_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN);\n"
+        "          bool clock_visible = !espcontrol::lvgl_flags::is_set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver));\n"
         "          if (controller.has_transition_in_progress()) controller.cancel_transition();\n"
         "          controller.require_presentation_cleanup();\n"
         "          id(screensaver_wake_restore_pending) =\n"
@@ -7712,7 +7766,7 @@ def run_self_test() -> int:
         "    then:\n"
         "      - lambda: |-\n"
         "          hide_clock_bar_top_layer_widgets(nullptr, 0, nullptr, nullptr);\n"
-        "          lv_obj_clear_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver), false);\n"
         "          lv_obj_move_foreground(id(clock_screensaver));\n"
         "  - id: clock_screensaver_keep_on_top\n"
         "    then:\n"
@@ -7753,7 +7807,7 @@ def run_self_test() -> int:
         "    then:\n"
         "      - lambda: |-\n"
         "          hide_clock_bar_top_layer_widgets(nullptr, 0, nullptr, nullptr);\n"
-        "          lv_obj_clear_flag(id(clock_screensaver), LV_OBJ_FLAG_HIDDEN);\n"
+        "          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(clock_screensaver), false);\n"
         "          lv_obj_move_foreground(id(clock_screensaver));\n"
         "  - id: clock_screensaver_keep_on_top\n"
         "    then:\n"
@@ -8031,15 +8085,15 @@ def run_self_test() -> int:
     )
     expect_climate_step_errors(
         "climate ignores whole-number display step",
-        "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 5;\n"
+        "constexpr int CLIMATE_HALF_DEGREE_STEP_TENTHS = 5;\n"
         "inline int climate_round_to_step(ClimateControlCtx *ctx, int value) {\n"
-        "  int step = ctx->step_tenths;\n"
+        "  int step = ctx->reported_step_tenths;\n"
         "  int base = ctx->min_tenths;\n"
         "  return value;\n"
         "}\n"
         "inline void climate_control_open_modal(ClimateControlCtx *ctx) {\n"
-        "  climate_selected_target(ui.active) - ui.active->step_tenths;\n"
-        "  climate_selected_target(ui.active) + ui.active->step_tenths;\n"
+        "  climate_selected_target(ui.active) - ui.active->reported_step_tenths;\n"
+        "  climate_selected_target(ui.active) + ui.active->reported_step_tenths;\n"
         "}\n",
         (
             "keep climate temperature changes at a display-appropriate minimum",
@@ -8051,15 +8105,12 @@ def run_self_test() -> int:
     )
     expect_climate_step_errors(
         "climate uses configured step increment",
-        "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 5;\n"
+        "constexpr int CLIMATE_HALF_DEGREE_STEP_TENTHS = 5;\n"
         "constexpr int CLIMATE_WHOLE_NUMBER_STEP_TENTHS = 10;\n"
         "int configured_step_tenths = CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
         "inline int climate_effective_step_tenths(ClimateControlCtx *ctx) {\n"
-        "  if (!ctx) return CLIMATE_DEFAULT_STEP_TENTHS;\n"
-        "  if (ctx->configured_step_tenths == CLIMATE_DEFAULT_STEP_TENTHS ||\n"
-        "      ctx->configured_step_tenths == CLIMATE_WHOLE_NUMBER_STEP_TENTHS)\n"
-        "    return ctx->configured_step_tenths;\n"
-        "  return CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
+        "  if (!ctx) return CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
+        "  return ctx->configured_step_tenths;\n"
         "}\n"
         "inline int climate_round_to_step(ClimateControlCtx *ctx, int value) {\n"
         "  int step = climate_effective_step_tenths(ctx);\n"
@@ -8069,7 +8120,7 @@ def run_self_test() -> int:
         "inline ClimateControlCtx *create_climate_control_context(const ParsedCfg &p) {\n"
         "  ctx->configured_step_tenths = normalize_climate_temperature_step(\n"
         "    cfg_option_value(p.options, \"temperature_step\")) == \"0.5\"\n"
-        "      ? CLIMATE_DEFAULT_STEP_TENTHS\n"
+        "      ? CLIMATE_HALF_DEGREE_STEP_TENTHS\n"
         "      : CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
         "}\n"
         "inline void climate_control_open_modal(ClimateControlCtx *ctx) {\n"
@@ -8226,7 +8277,7 @@ def run_self_test() -> int:
         api.write_text(original)
         assert not firmware_open_modal_api_errors(root, (package,))
         for token in ("mode: restart", "espcontrol_can_open_modal", "script.wait: screensaver_wake",
-                      "espcontrol_open_modal", "script.execute: home_screen_idle_check"):
+                      "espcontrol_open_modal", "espcontrol_navigation_ready", "script.execute: home_screen_idle_check"):
             source_path = api if token in original else scripts
             source_text = original if source_path == api else scripts.read_text(encoding="utf-8")
             source_path.write_text(source_text.replace(token, "removed"))

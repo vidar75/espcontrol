@@ -108,7 +108,7 @@ Yes. Use **System > Device Name > Save & Restart**. Entity IDs stay unchanged, b
 
 ### Can I Back Up My Setup?
 
-Yes. Use **Export** and **Import** under **System > Backup** to save cards and settings or copy a setup to another panel. Layouts adapt to different screen sizes. See [Backup and restore](/settings/system#backup) for exclusions.
+Yes. Use **Export** and **Import** under **System > Backup** to save cards and settings or copy a setup to another compatible panel. See [Backup and restore](/settings/system#backup) for compatibility checks and exclusions.
 
 ### Can I Copy Just a Few Cards to Another Panel?
 
@@ -219,6 +219,8 @@ There is no seconds option for the normal clock bar or Date & Time card. The clo
 For festive lights, search the card icon picker for **Ornament**, **Pine Tree**, **Gift**, or **Stocking**. Update the display firmware if these icons are missing.
 
 Search the [EspControl icon gallery](/reference/icons) for all the choices in the configurator. If the one you need isn't there, [open an issue on GitHub](https://github.com/jtenniswood/espcontrol/issues) with the icon name and what you'd use it for.
+
+If you compile the firmware yourself with ESPHome, you can also [add your own icons](/getting-started/manual-esphome-setup#advanced-add-your-own-icons) to your display.
 
 ## Screens, power, and mounting
 

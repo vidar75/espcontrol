@@ -1,3 +1,5 @@
+#include "entity_display_name.h"
+
 #include "device_reset.h"
 #include "reset_interlock.h"
 #include "esphome/core/defines.h"
@@ -200,7 +202,7 @@ class ResetHandler : public esphome::web_server_idf::AsyncWebHandler {
         !(journal.pending() && journal.mode == mode && supplied == std::to_string(epoch() - 1))) {
       respond(raw, "409 Conflict", "{\"error\":\"Reload before resetting\"}"); return;
     }
-    if (update_busy()) { respond(raw, "409 Conflict", "{\"error\":\"Firmware installation in progress\"}"); return; }
+    if (update_busy()) { respond(raw, "409 Conflict", "{\"error\":\"Another device operation is in progress\"}"); return; }
     const bool was_pending = journal.pending();
     auto result = interlock.record(storage, journal, mode);
     if (result != Result::ACCEPTED) {
@@ -229,6 +231,8 @@ uint32_t epoch() { return current_epoch.load(); }
 bool pending() { return interlock.pending(); }
 bool ready() { return initialized.load(); }
 bool update_busy() { return interlock.busy(); }
+bool begin_configuration_write() { return ready() && interlock.begin_configuration_write(); }
+void finish_configuration_write() { interlock.finish_configuration_write(); }
 void watch_update(esphome::update::UpdateEntity *entity) {
 #ifdef USE_UPDATE
   update_entities.push_back(entity);
@@ -263,6 +267,7 @@ void early_startup(bool compiled_networks, const char *username, const char *pas
   initialized.store(true);
   esphome::ota::get_global_ota_callback()->add_global_state_listener(&ota_listener);
 }
+uint32_t station_preference_key() { return storage.wifi_key; }
 void apply_wifi_override() {
 #ifdef USE_WIFI
   // Never clear this override on connection: ESPHome must keep selecting the
@@ -351,12 +356,13 @@ bool operational_switch_request(httpd_req_t *raw) {
   // Match ESPHome's decoded display-name routes, including sub-devices.
   path.resize(esphome::web_server_idf::url_decode(path.data()));
   if (path.compare(0, 8, "/switch/") != 0) return false;
+  espcontrol::EntityDisplayName display_name;
   for (auto *entity : esphome::App.get_switches()) {
     std::string device;
 #ifdef USE_DEVICES
     if (entity->get_device() != nullptr) device = entity->get_device()->get_name().c_str();
 #endif
-    if (espcontrol::reset::switch_action_matches(path, entity->get_name().c_str(), device)) {
+    if (espcontrol::reset::switch_action_matches(path, display_name.read(*entity).c_str(), device)) {
       return entity->get_entity_category() == esphome::ENTITY_CATEGORY_NONE;
     }
   }

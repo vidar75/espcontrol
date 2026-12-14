@@ -24,6 +24,15 @@ CURRENT_VERSION_RE = re.compile(
 MAX_STABLE_RELEASES = 5
 BUNDLE_PATH_RE = re.compile(r"bundles/([0-9a-f]{64})/www\.js")
 SOURCE_REVISION_RE = re.compile(r"[0-9a-f]{40}")
+# Match the verified release bundle, including its minified manifest parser.
+V215_EDITOR_PATCHES = (
+    (b'"/manifest.json"', b'"/native.json"'),
+    (b'"/versions.json"', b'"/native-versions.json"'),
+    (
+        b'if(y===i)return{latest_version:r,',
+        b'if(y.split("/").pop()===i)return{latest_version:r,',
+    ),
+)
 
 
 class PrepareReleaseWebAssetsError(RuntimeError):
@@ -38,21 +47,19 @@ def release_catalog() -> list[dict]:
     try:
         result = subprocess.run(
             [
-                "gh", "release", "list", "--limit", "30",
-                "--json", "tagName,isDraft,isPrerelease,publishedAt",
+                "gh", "api", "--paginate", "repos/{owner}/{repo}/releases?per_page=100",
+                "--jq", ".[] | {tagName: .tag_name, isDraft: .draft, isPrerelease: .prerelease} | @json",
             ],
             check=True,
             capture_output=True,
             text=True,
         )
-        data = json.loads(result.stdout)
+        data = [json.loads(line) for line in result.stdout.splitlines() if line]
     except (OSError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         raise PrepareReleaseWebAssetsError(
             "Could not read the published release catalogue with gh"
         ) from exc
-    if not isinstance(data, list):
-        raise PrepareReleaseWebAssetsError("GitHub release catalogue is not a list")
-    return [release for release in data if isinstance(release, dict)]
+    return data
 
 
 def supported_versions(tag: str, releases: list[dict]) -> list[str]:
@@ -60,7 +67,8 @@ def supported_versions(tag: str, releases: list[dict]) -> list[str]:
         release
         for release in releases
         if release.get("isDraft") is False and isinstance(release.get("tagName"), str)
-    ]
+        and not release["tagName"].startswith("v0.0.0-nightly.")
+    ][:30]
     stable = [
         release["tagName"]
         for release in published
@@ -174,7 +182,20 @@ def stage_published_bundles(output: Path, versions: list[str]) -> None:
     for version in versions:
         bundle, revision = published_bundle(version)
         path = output / bundle["path"]
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != bundle["sha256"]:
+        if version == "v2.15.0":
+            # Keep the published bundle intact for the releases that share it.
+            # Its v2.14.0 users still need the compatibility update feed.
+            content = bundle_bytes(bundle, revision)
+            for original, replacement in V215_EDITOR_PATCHES:
+                if content.count(original) != 1:
+                    raise PrepareReleaseWebAssetsError("Unexpected v2.15.0 firmware code in the published editor")
+                content = content.replace(original, replacement)
+            digest = hashlib.sha256(content).hexdigest()
+            bundle = {**bundle, "id": digest, "sha256": digest, "path": f"bundles/{digest}/www.js"}
+            path = output / bundle["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+        elif not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != bundle["sha256"]:
             content = bundle_bytes(bundle, revision)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
@@ -189,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag", help="New release tag, for example v1.2.3")
     parser.add_argument("--build-script", type=Path, default=BUILD_SCRIPT)
-    parser.add_argument("--published-web-assets", type=Path, help="Stage the exact bundles for older releases")
+    parser.add_argument("--published-web-assets", type=Path, help="Stage compatible editor bundles for older releases")
     parser.add_argument(
         "--releases-json",
         type=Path,

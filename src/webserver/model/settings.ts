@@ -1,8 +1,14 @@
+import { parseClockBarLayout, type ClockBarLayout } from "./clock_bar";
 export function normalizeTemperatureUnit(value: unknown): string {
   const unit = String(value == null ? "" : value).trim().toLowerCase();
   if (unit === "f" || unit === "\u00B0f" || unit === "fahrenheit") return "\u00B0F";
   if (unit === "c" || unit === "\u00B0c" || unit === "celsius" || unit === "centigrade") return "\u00B0C";
   return "Auto";
+}
+
+export function normalizeForecastOrder(value: unknown): string {
+  const order = String(value == null ? "" : value).trim().toLowerCase().replace(/\s+/g, "");
+  return order === "low/high" ? "Low/High" : "High/Low";
 }
 
 export function normalizeClockBarTemperatureEntities(value: unknown): string[] {
@@ -99,6 +105,8 @@ export function normalizeCoverArtDelay(value: unknown): number {
   if (n > 300) return 300;
   return Math.round(n);
 }
+
+export const VOLUME_INCREMENT_OPTIONS: readonly string[] = ["1", "5", "10"];
 
 export const DEFAULT_ALARM_DELAY_ENTRY_ANNOUNCEMENT = "Please disarm the alarm";
 export const DEFAULT_ALARM_DELAY_EXIT_ANNOUNCEMENT = "Alarm arming, please leave the house";
@@ -383,6 +391,7 @@ export interface BackupPanelSettingsState {
   outdoorTempEnable: boolean;
   indoorTempEntity: string;
   outdoorTempEntity: string;
+  clockBarLayout: ClockBarLayout | null;
   clockBarTemperatureEntities: string[];
   clockBar: boolean;
   clockBarTime: boolean;
@@ -400,6 +409,7 @@ export interface BackupPanelSettingsState {
   subpageChevron: boolean;
   timezone: string;
   temperatureUnit: string;
+  forecastOrder: string;
   language: string;
   clockFormat: string;
   hasNtpServer1: boolean;
@@ -428,6 +438,7 @@ export interface BackupPanelSettingsState {
   coverArtAttributeConditions: string;
   coverArtDelay: unknown;
   coverArtPlaybackControl: boolean;
+  coverArtTrackControls: boolean;
   coverArtTrackOverlayDuration: unknown;
   coverArtHideExternalInput: boolean;
   coverArtHomeAssistantHost: string;
@@ -526,6 +537,7 @@ export function normalizeBackupPanelSettings(
     outdoorTempEnable: hasOutdoorTempEnable ? !!settings.outdoor_temp_enable : clockBarTemperatureEntities.length > 0,
     indoorTempEntity: "",
     outdoorTempEntity: clockBarTemperatureEntities[0] || "",
+    clockBarLayout: parseClockBarLayout(objectValue(settings, "clock_bar_layout")),
     clockBarTemperatureEntities,
     clockBar: objectValue(settings, "clock_bar") != null ? !!settings.clock_bar : false,
     clockBarTime: objectValue(settings, "clock_bar_time") != null ? !!settings.clock_bar_time : true,
@@ -553,6 +565,7 @@ export function normalizeBackupPanelSettings(
       : true,
     timezone: String(settings.timezone || current.timezone),
     temperatureUnit: normalizeTemperatureUnit(settings.temperature_unit),
+    forecastOrder: normalizeForecastOrder(settings.forecast_order),
     language: normalizeLanguage(settings.language || current.language),
     clockFormat,
     hasNtpServer1,
@@ -597,6 +610,7 @@ export function normalizeBackupPanelSettings(
       objectValue(settings, "cover_art_delay") != null ? settings.cover_art_delay : 10,
     ),
     coverArtPlaybackControl: objectValue(settings, "cover_art_playback_control") != null ? !!settings.cover_art_playback_control : true,
+    coverArtTrackControls: settings.cover_art_track_controls === true,
     coverArtTrackOverlayDuration: objectValue(settings, "cover_art_track_overlay_duration") != null ? settings.cover_art_track_overlay_duration : 5,
     coverArtHideExternalInput: objectValue(settings, "cover_art_hide_external_input") != null
       ? !!settings.cover_art_hide_external_input

@@ -29,11 +29,11 @@ export function createInitialState(deviceConfig: DeviceConfig): AppState {
   const buttons = Array.from({ length: deviceConfig.slots }, emptyCardConfig);
   return {
     grid, sizes: {}, buttons, onColor: WEB_UI_COLORS.primary, cardCurve: "Medium", cardCurveSupported: false,
-    selectedSlots: [], lastClickedSlot: -1, clockBarSelectedItem: "", activeTab: "screen",
+    selectedSlots: [], lastClickedSlot: -1, clockBarLayout: null, clockBarLayoutSupported: false, clockBarLayoutSaving: false, clockBarSelectedItems: [], activeTab: "screen",
     _indoorOn: false, _outdoorOn: false, _indoorVal: null, _outdoorVal: null,
     indoorEntity: "", outdoorEntity: "", clockBarTemperatureEntities: [],
     _clockBarTemperatureEntitiesReceived: false, _clockBarTemperatureVisibilityReceived: false,
-    temperatureUnit: "Auto", clockBarOn: false, _clockBarStateValues: {}, clockBarTimeOn: true,
+    temperatureUnit: "Auto", forecastOrder: "High/Low", clockBarOn: false, _clockBarStateValues: {}, clockBarTimeOn: true,
     clockBarNightModeOn: false,
     networkStatusOn: true, batteryStatusOn: false, voiceServicesOn: false,
     alarmDelayAudioOn: false, alarmDelayTtsOn: true,
@@ -50,7 +50,7 @@ export function createInitialState(deviceConfig: DeviceConfig): AppState {
     metadataOverlayOn: false,
     mediaPlayerSleepPreventionOn: true, mediaPlayerSleepPreventionEntity: "",
     coverArtScreensaverOn: false, clockOverlayOn: false, coverArtMediaPlayerEntity: "", coverArtSecondaryMediaPlayerEntity: "", coverArtAttributeConditions: "",
-    coverArtPlaybackControlOn: true, coverArtFilteringEnabled: false, coverArtDelay: 10, coverArtTrackOverlayDuration: 5,
+    coverArtPlaybackControlOn: true, coverArtTrackControlsOn: false, coverArtFilteringEnabled: false, coverArtDelay: 10, coverArtTrackOverlayDuration: 5,
     coverArtHideExternalInputOn: true, homeAssistantArtworkProtocol: "http", homeAssistantArtworkHost: "", coverArtHomeAssistantPort: 8123,
     homeAssistantArtworkEndpointMode: "Automatic", homeAssistantArtworkEndpointStatus: "Discovering", homeAssistantArtworkEndpointHealth: "",
     screensaverMode: "disabled", _screensaverModeReceived: false, screensaverAction: "off",
@@ -83,11 +83,11 @@ export function createInitialState(deviceConfig: DeviceConfig): AppState {
     c6FirmwareCurrentVersion: "", c6FirmwareLatestVersion: "", c6FirmwareUpdateAvailable: "",
     c6FirmwareUpdateControlsSupported: false, c6FirmwareInstallControlsSupported: false,
     c6FirmwareAutoUpdateSupported: false, c6FirmwareAutoUpdate: true,
-    c6FirmwareChecking: false, c6FirmwareInstalling: false, autoUpdate: true, updateFrequency: "Daily",
+    c6FirmwareChecking: false, c6FirmwareInstalling: false, autoUpdate: true, updateFrequency: "Daily", firmwareReleaseChannel: null,
     updateFreqOptions: ["Hourly", "Daily", "Weekly", "Monthly"], configLocked: false, configLockReason: "",
     clockBarDragItem: "", clockBarTempRestoreIndoor: false, clockBarTempRestoreOutdoor: true,
-    clockBarTempRestoreEntities: [], subpages: {}, subpageRaw: {}, subpageSavePending: {}, editingSubpage: null,
+    clockBarTempRestoreEntities: [], nativePanelDocument: null, nativePageSnapshotLoaded: false, nativeHasNestedPages: false, nativeConfigReadOnly: false, nativeConfigLoading: false, nativeTransferActive: false, subpages: {}, subpageRaw: {}, subpageSavePending: {}, editingSubpage: null,
     subpageSelectedSlots: [], subpageLastClicked: -1, clipboard: null, settingsDraft: null,
-    entityPostPaths: {}, entityNames: {},
+    entityPostPaths: {}, entityNames: {}, entityCatalogRecords: {},
   };
 }

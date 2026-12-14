@@ -33,6 +33,21 @@ describe("browserless application contracts", () => {
     runApplicationContextTests();
   });
 
+  test("repeated settings updates share one minute-aligned preview timer", t => {
+    const { createAppStatusPreviewFeature } = loadTypescriptTest("src/webserver/application/app_status_preview.ts");
+    const timers = new Map();
+    t.mock.method(global, "setTimeout", (callback, delay) => {
+      const id = Symbol();
+      timers.set(id, { callback, delay });
+      return id;
+    });
+    t.mock.method(global, "clearTimeout", id => timers.delete(id));
+    const preview = createAppStatusPreviewFeature({ els: {} }, { now: () => new Date(12500) }, {}, {}, {});
+    for (let i = 0; i < 10; i++) preview.updateClock();
+    assert.equal(timers.size, 1);
+    assert.equal([...timers.values()][0].delay, 47550);
+  });
+
   test("owns entity catalogue helpers as one explicit service", () => {
     const entities = createEntityStateFeature({
       actionCardStateEntity: () => "",
@@ -161,7 +176,8 @@ describe("browserless application contracts", () => {
     assert.match(preview, /export interface AppStatusPreviewFeature/);
     assert.match(preview, /export function createAppStatusPreviewFeature/);
     assert.match(preview, /sp-clockbar-subpage-title/);
-    assert.match(preview, /state\.buttons\[state\.editingSubpage - 1\]/);
+    assert.match(preview, /editorPageOwner\(state\.editingSubpage, state\.buttons, state\.subpages\)/);
+    assert.doesNotMatch(preview, /state\.buttons\[state\.editingSubpage - 1\]/);
     assert.match(entry, /statusPreview = createAppStatusPreviewFeature\(runtime, core, layout, environment, clockBarState\)/);
     assert.doesNotMatch(entry, /installAppStatusPreviewModule|appStatusPreviewCompatibilityGlobals/);
     assert.doesNotMatch(preview, /GlobalDescriptors|staticGlobal|appStatusPreviewCompatibilityGlobals/);
@@ -233,7 +249,7 @@ describe("browserless application contracts", () => {
     const globals = fs.readFileSync(path.join(ROOT, "src/webserver/runtime/application_globals.d.ts"), "utf8");
     assert.equal(fs.existsSync(path.join(ROOT, "src/webserver/runtime/layout_compatibility.ts")), false);
     assert.doesNotMatch(globals, /\bvar (?:NUM_SLOTS|TOTAL_SLOTS|GRID_COLS|GRID_ROWS):/);
-    assert.match(entry, /grid = createGridFeature\(configurationCodec, runtime, layout, entityState, requestApi, renderQueue\)/);
+    assert.match(entry, /grid = createGridFeature\(configurationCodec, runtime, layout, entityState, requestApi, renderQueue, \(\) => nativePanelConfig\.markLocalEdit\(\)\)/);
     assert.doesNotMatch(entry, /gridCompatibilityGlobals/);
     assert.doesNotMatch(grid, /GlobalDescriptors|staticGlobal|gridCompatibilityGlobals/);
     assert.doesNotMatch(globals, /\bvar (?:ctx|scheduleMainGridSave|cancelMainGridSave|applyButtonOrderValue|applyImportedButtonOrder|parseOrder|resolveIcon|serializeGrid|sizeClass|btnDisplayName):/);
@@ -1062,7 +1078,9 @@ describe("browserless application contracts", () => {
     assert.match(settings, /iconPicker: ButtonSettingsIconPickerFeature/);
     assert.match(settings, /iconPicker\.init\(picker, currentVal, onSelect\)/);
     assert.match(context, /readonly iconPicker: ButtonSettingsIconPickerFeature/);
-    assert.match(entry, /createButtonSettingsIconPickerFeature\(dom\.document, \(\) => preview\.render\(\)\)/);
+    // Custom icon support comes from the capabilities request the native
+    // configuration client already makes, not a separate startup request.
+    assert.match(entry, /createButtonSettingsIconPickerFeature\(dom\.document, \(\) => preview\.renderDraft\(\),\s*\(\) => nativePanelConfig\.customIcons\(\)\)/);
     assert.doesNotMatch(entry, /installGlobals\(installButtonSettingsIconPickerModule/);
     assert.doesNotMatch(globals, /\bvar initIconPicker:/);
   });

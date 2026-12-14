@@ -1,5 +1,7 @@
 #pragma once
 
+#include "lvgl_object_flags.h"
+
 #include "card_curve.h"
 #include "external_memory_allocator.h"
 
@@ -92,6 +94,13 @@ inline bool &grid_phase2_complete_state() {
 
 inline bool grid_phase2_complete() {
   return grid_phase2_complete_state();
+}
+inline bool espcontrol_navigation_ready() {
+  if (espcontrol::pooled_application_selected()) {
+    auto *scene = espcontrol::application_scene_navigation();
+    return scene && scene->navigation_ready();
+  }
+  return grid_phase2_complete() && !navigation_home_targets().empty();
 }
 
 inline DisplayProfile display_profile_from_grid_config(const GridConfig &cfg) {
@@ -251,7 +260,9 @@ inline void refresh_media_card_layout(
     int row_span, int col_span);
 inline void subscribe_media_cover_art(MediaNowPlayingCtx *ctx,
                                       const std::string &entity_id);
-inline void refresh_slider_card_layout(BtnSlot &slot);
+inline void refresh_slider_card_layout(BtnSlot &slot,
+                                       const DisplayProfile *display = nullptr,
+                                       lv_coord_t label_max_height = LV_COORD_MAX);
 inline bool bind_garage_status_card(
     BtnSlot &slot, const ParsedCfg &config,
     TransientStatusLabel **status_label_out);
@@ -309,12 +320,14 @@ inline bool wide_large_date_time_card_layout(int row_span, int col_span) {
 
 inline void apply_wide_large_date_time_card_layout(const BtnSlot &s,
                                                    lv_align_t align = LV_ALIGN_CENTER) {
-  if (s.text_lbl) lv_obj_add_flag(s.text_lbl, LV_OBJ_FLAG_HIDDEN);
+  if (s.text_lbl) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.text_lbl, true);
   if (s.sensor_container) lv_obj_align(s.sensor_container, align, 0, 0);
 }
 
 inline void grid_prepare_timer_visual_reset(lv_obj_t *owner);
+inline void grid_prepare_flights_visual_reset(lv_obj_t *owner);
 #include "button_grid_timer_driver.h"
+#include "button_grid_flights_driver.h"
 #include "button_grid_date_time_driver.h"
 #include "button_grid_sensor_driver.h"
 #include "button_grid_weather_driver.h"
@@ -361,14 +374,20 @@ inline void reset_card_slot_dynamic_children(BtnSlot &s) {
   slider_bind_text_contrast(s.icon_lbl, nullptr);
   slider_bind_text_contrast(s.text_lbl, nullptr);
   slider_bind_text_contrast(s.sensor_container, nullptr);
-  lv_obj_clear_flag(s.btn, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.btn, false);
   lv_obj_clear_state(s.btn, LV_STATE_CHECKED);
   sync_card_checked_text_color(s.btn);
   set_card_disabled_state(s.btn, false);
   lv_obj_set_style_opa(s.btn, LV_OPA_COVER, LV_PART_MAIN);
-  if (s.icon_lbl) lv_obj_clear_flag(s.icon_lbl, LV_OBJ_FLAG_HIDDEN);
-  if (s.sensor_container) lv_obj_set_user_data(s.sensor_container, nullptr);
+  if (s.icon_lbl) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.icon_lbl, false);
+  if (s.sensor_container) {
+    lv_obj_remove_event_cb_with_user_data(
+      s.sensor_container, weather_reading_sublabel_resized, s.text_lbl);
+    lv_obj_set_user_data(s.sensor_container, nullptr);
+  }
   if (s.text_lbl) {
+    lv_obj_remove_local_style_prop(s.text_lbl, LV_STYLE_MARGIN_TOP, LV_PART_MAIN);
+    lv_obj_remove_local_style_prop(s.text_lbl, LV_STYLE_MAX_HEIGHT, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(s.text_lbl, LV_OPA_TRANSP, LV_PART_MAIN);
     lv_obj_set_style_pad_all(s.text_lbl, 0, LV_PART_MAIN);
     lv_obj_set_style_radius(s.text_lbl, 0, LV_PART_MAIN);
@@ -456,9 +475,9 @@ inline void setup_media_cover_art(BtnSlot &s, const ParsedCfg &p,
 #else
   lv_obj_t *img = lv_img_create(media_ctx->btn);
 #endif
-  lv_obj_add_flag(img, LV_OBJ_FLAG_HIDDEN);
-  lv_obj_clear_flag(img, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_clear_flag(img, LV_OBJ_FLAG_SCROLLABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(img, true);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(img, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(img, false);
   lv_obj_set_style_pad_all(img, 0, LV_PART_MAIN);
   lv_obj_set_style_border_width(img, 0, LV_PART_MAIN);
   lv_obj_set_style_bg_opa(img, LV_OPA_TRANSP, LV_PART_MAIN);
@@ -468,12 +487,12 @@ inline void setup_media_cover_art(BtnSlot &s, const ParsedCfg &p,
   if (!image_only) {
     overlay = lv_obj_create(media_ctx->btn);
     lv_obj_remove_style_all(overlay);
-    lv_obj_clear_flag(overlay, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_clear_flag(overlay, LV_OBJ_FLAG_SCROLLABLE);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(overlay, false);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(overlay, false);
     lv_obj_set_style_bg_color(overlay, lv_color_black(), LV_PART_MAIN);
     lv_obj_set_style_bg_opa(overlay, LV_OPA_60, LV_PART_MAIN);
     lv_obj_set_style_border_width(overlay, 0, LV_PART_MAIN);
-    lv_obj_add_flag(overlay, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(overlay, true);
   }
 
   art->widget = img;
@@ -603,6 +622,7 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
   const CardPalette palette = card_palette_for_config(default_palette, p, display);
   const auto family = context.family;
   grid_prepare_timer_visual_reset(s.btn);
+  grid_prepare_flights_visual_reset(s.btn);
   espcontrol::cards::status_entity_driver_cleanup(s, p, context);
   espcontrol::cards::date_time_driver_cleanup(s, p, context);
   espcontrol::cards::sensor_driver_cleanup(s, p, context);
@@ -628,8 +648,8 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
   sync_card_checked_text_color(s.btn);
   apply_button_on_pattern(s.btn, p.options, palette.has_on, palette.on_val);
   apply_standard_sensor_number_style(s, display);
-  if (s.unit_lbl) lv_obj_clear_flag(s.unit_lbl, LV_OBJ_FLAG_HIDDEN);
-  if (s.text_lbl) lv_obj_clear_flag(s.text_lbl, LV_OBJ_FLAG_HIDDEN);
+  if (s.unit_lbl) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.unit_lbl, false);
+  if (s.text_lbl) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.text_lbl, false);
   if (s.icon_lbl) lv_obj_align(s.icon_lbl, LV_ALIGN_TOP_LEFT, 0, 0);
   if (s.sensor_container) lv_obj_align(s.sensor_container, LV_ALIGN_TOP_LEFT, 0, 0);
   // Large Text centres the value label; restore the default for other cards.
@@ -638,20 +658,24 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
   // A previous unsupported or information-only config may have disabled this
   // persistent button. Restore the default before the current driver applies
   // its own interaction policy.
-  lv_obj_add_flag(s.btn, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(s.btn, true);
   set_subpage_chevron_visible(
     s, family == espcontrol::cards::Family::SUBPAGE && cfg.subpage_chevrons_enabled,
     cfg.subpage_chevron_x, cfg.subpage_chevron_y,
     cfg.subpage_chevron_text_width_percent);
 
   if (cfg.info_only && info_only_hidden_card_type(context)) {
-    lv_obj_add_flag(s.btn, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_clear_flag(s.btn, LV_OBJ_FLAG_CLICKABLE);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.btn, true);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(s.btn, false);
     return;
   }
 
 
   if (espcontrol::cards::timer_driver_setup_visual(s, p, context)) return;
+  if (espcontrol::cards::flights_driver_setup_visual(s, p, context)) {
+    espcontrol::cards::sensor_driver_apply_background(s, palette);
+    return;
+  }
   if (espcontrol::cards::image_driver_setup_visual(s, p, context, palette)) {
     espcontrol::cards::image_driver_attach_interaction(s, p, context);
     espcontrol::cards::image_driver_refresh_layout(s, p, context);
@@ -732,7 +756,7 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
     espcontrol::cards::numeric_selectable_driver_attach_interaction(
       s, p, context);
     espcontrol::cards::numeric_selectable_driver_refresh_layout(
-      s, p, context);
+      s, p, context, display);
     return;
   }
   if (espcontrol::cards::cleaning_driver_setup_visual(s, p, context)) {
@@ -757,7 +781,7 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
   clear_unsupported_card_slot_visuals(s);
   ESP_LOGW("card_runtime", "Unsupported card type has no visual driver: type=%s",
            p.type.c_str());
-  lv_obj_clear_flag(s.btn, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(s.btn, false);
 }
 
 inline bool bind_basic_sensor_card(
@@ -837,10 +861,10 @@ inline void refresh_media_card_layout(BtnSlot &s, const ParsedCfg &p,
   if (mode == "cover_art") {
     MediaNowPlayingCtx *ctx = (MediaNowPlayingCtx *)lv_obj_get_user_data(s.sensor_container);
     if (!ctx) return;
-    if (s.icon_lbl) lv_obj_add_flag(s.icon_lbl, LV_OBJ_FLAG_HIDDEN);
+    if (s.icon_lbl) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.icon_lbl, true);
     if (s.text_lbl) {
       lv_label_set_display_text(s.text_lbl, "");
-      lv_obj_add_flag(s.text_lbl, LV_OBJ_FLAG_HIDDEN);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.text_lbl, true);
     }
     if (ctx->title_lbl && ctx->artist_lbl) {
       const CardPadding padding = ctx->progress_slider ? ctx->content_padding : CardPadding{};
@@ -873,11 +897,11 @@ inline void refresh_media_card_layout(BtnSlot &s, const ParsedCfg &p,
       ctx->artist_gap = media_cover_art_artist_gap(
         ctx->content_padding.top, row_span, col_span);
       if (ctx->show_track_details || ctx->external_source_fallback) {
-        lv_obj_clear_flag(ctx->title_lbl, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_clear_flag(ctx->artist_lbl, LV_OBJ_FLAG_HIDDEN);
+        espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ctx->title_lbl, false);
+        espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ctx->artist_lbl, false);
       } else {
-        lv_obj_add_flag(ctx->title_lbl, LV_OBJ_FLAG_HIDDEN);
-        lv_obj_add_flag(ctx->artist_lbl, LV_OBJ_FLAG_HIDDEN);
+        espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ctx->title_lbl, true);
+        espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ctx->artist_lbl, true);
       }
       display_apply_text_width(ctx->title_lbl, display);
       display_apply_text_width(ctx->artist_lbl, display);
@@ -899,7 +923,7 @@ inline void refresh_media_card_layout(BtnSlot &s, const ParsedCfg &p,
     if (ctx->title_lbl) display_apply_text_width(ctx->title_lbl, display);
     if (ctx->artist_lbl) display_apply_text_width(ctx->artist_lbl, display);
     setup_media_now_playing_layout(
-      s.btn, s.icon_lbl, ctx->title_lbl, ctx->artist_lbl,
+      s.btn, nullptr, ctx->title_lbl, ctx->artist_lbl,
       display_media_title_font(display), padding,
       row_span == 1 ? 2 : 0, ctx->play_pause_background,
       ctx->progress_slider ? padding.left : 0, false);
@@ -959,7 +983,8 @@ inline void refresh_media_card_layout(BtnSlot &s, const ParsedCfg &p,
   }
 }
 
-inline void refresh_slider_card_layout(BtnSlot &s) {
+inline void refresh_slider_card_layout(BtnSlot &s, const DisplayProfile *display,
+                                       lv_coord_t label_max_height) {
   lv_obj_t *slider = (lv_obj_t *)lv_obj_get_user_data(s.sensor_container);
   SliderCtx *ctx = slider ? (SliderCtx *)lv_obj_get_user_data(slider) : nullptr;
   // Reuse the padding captured before the slider zeroed it so the icon and label
@@ -971,7 +996,28 @@ inline void refresh_slider_card_layout(BtnSlot &s) {
   const lv_coord_t pad_bottom = ctx
     ? ctx->label_pad_bottom : lv_obj_get_style_pad_bottom(s.btn, LV_PART_MAIN);
   if (s.icon_lbl) lv_obj_align(s.icon_lbl, LV_ALIGN_TOP_LEFT, pad_left, pad_top);
-  if (s.text_lbl) lv_obj_align(s.text_lbl, LV_ALIGN_BOTTOM_LEFT, pad_left, -pad_bottom);
+  lv_coord_t title_bottom = pad_bottom;
+  if (display && ctx && ctx->value_sublabel) {
+    lv_obj_t *value = ctx->value_sublabel;
+    const auto *font = display_small_text_font(
+      *display, lv_obj_get_style_text_font(s.text_lbl, LV_PART_MAIN));
+    apply_card_sublabel_style(value, s.btn, font);
+    lv_obj_set_height(value, font->line_height);
+    lv_obj_align(value, LV_ALIGN_BOTTOM_LEFT, pad_left, -pad_bottom);
+    title_bottom += font->line_height + CARD_SUBLABEL_GAP;
+    const lv_coord_t card_height = lv_obj_get_height(s.btn);
+    if (card_height > 0) {
+      const auto *icon_font = s.icon_lbl && !espcontrol::lvgl_flags::is_set<LV_OBJ_FLAG_HIDDEN>(s.icon_lbl)
+        ? lv_obj_get_style_text_font(s.icon_lbl, LV_PART_MAIN) : nullptr;
+      const auto *title_font = lv_obj_get_style_text_font(s.text_lbl, LV_PART_MAIN);
+      const lv_coord_t icon_height = icon_font ? icon_font->line_height : 0;
+      const lv_coord_t available = card_height - pad_top - icon_height - title_bottom;
+      lv_obj_set_style_max_height(s.text_lbl, espcontrol::slider_geometry::title_height_for_space(
+        std::min(available, label_max_height), title_font->line_height,
+        lv_obj_get_style_text_line_space(s.text_lbl, LV_PART_MAIN)), LV_PART_MAIN);
+    }
+  }
+  if (s.text_lbl) lv_obj_align(s.text_lbl, LV_ALIGN_BOTTOM_LEFT, pad_left, -title_bottom);
   if (slider) slider_refresh_geometry(slider);
 }
 
@@ -981,7 +1027,22 @@ inline void refresh_card_layout(BtnSlot &s, const ParsedCfg &p,
                                 int col_span = 1) {
   const DisplayProfile display = display_profile_from_grid_config(cfg);
   const auto context = card_runtime_context(p);
-  if (cfg.label_lines > 0) {
+  if (cfg.label_lines > 0 && s.text_lbl &&
+      espcontrol::cards::sensor_driver_matches(context) &&
+      espcontrol::cards::sensor_driver_is_text(p, context)) {
+    configure_button_label_wrap(s.text_lbl);
+    lv_obj_set_height(s.text_lbl, LV_SIZE_CONTENT);
+    const lv_font_t *icon_font = nullptr;
+    if (s.icon_lbl && !espcontrol::lvgl_flags::is_set<LV_OBJ_FLAG_HIDDEN>(s.icon_lbl) &&
+        lv_label_get_text(s.icon_lbl)[0] != '\0') {
+      icon_font = lv_obj_get_style_text_font(s.icon_lbl, LV_PART_MAIN);
+    }
+    // LVGL subtracts the margin from the parent's content height when applying
+    // the percentage limit. Keep the bottom-aligned value below the icon.
+    lv_obj_set_style_margin_top(s.text_lbl, icon_font ? icon_font->line_height : 0, LV_PART_MAIN);
+    lv_obj_set_style_max_height(s.text_lbl, lv_pct(100), LV_PART_MAIN);
+    lv_obj_align(s.text_lbl, LV_ALIGN_BOTTOM_LEFT, 0, 0);
+  } else if (cfg.label_lines > 0) {
     apply_card_label_line_clamp(s.text_lbl, cfg, row_span);
   } else if (cfg.wrap_tall_labels && row_span > 1) {
     lv_label_set_long_mode(s.text_lbl, LV_LABEL_LONG_WRAP);
@@ -990,6 +1051,7 @@ inline void refresh_card_layout(BtnSlot &s, const ParsedCfg &p,
   display_apply_main_width(s.icon_lbl, display);
   control_modal_register_card_label(s);
   display_apply_slot_text_width(s, display);
+  if (espcontrol::cards::flights_driver_refresh_layout(s, context, display)) return;
   if (espcontrol::cards::weather_driver_matches(context) &&
       (p.precision == "wind" || p.precision == "rainfall" || weather_metric_mode(p.precision) || espcontrol::cards::weather_driver_shows_forecast(p))) {
     espcontrol::cards::weather_driver_refresh_layout(s, p, context, display, row_span, col_span);
@@ -998,8 +1060,10 @@ inline void refresh_card_layout(BtnSlot &s, const ParsedCfg &p,
   if (espcontrol::cards::navigation_driver_refresh_layout(
         s, p, context, cfg)) return;
 
+  const lv_coord_t label_max_height = cfg.label_lines > 0 && s.text_lbl
+    ? lv_obj_get_style_max_height(s.text_lbl, LV_PART_MAIN) : LV_COORD_MAX;
   if (espcontrol::cards::numeric_selectable_driver_refresh_layout(
-        s, p, context)) return;
+        s, p, context, display, label_max_height)) return;
 
   if (espcontrol::cards::climate_control_driver_refresh_layout(
         s, p, context, display, row_span, col_span)) return;
@@ -1038,7 +1102,7 @@ inline void grid_refresh_layout(
   // When the grid shape changes, LVGL can otherwise lay out children that
   // still point at now-invalid cells from the previous descriptor.
   for (int i = 0; i < NS; i++)
-    lv_obj_add_flag(slots[i].btn, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slots[i].btn, true);
   configure_grid_layout(main_page_obj, NS, COLS);
   int ROWS = (NS + COLS - 1) / COLS;
 
@@ -1060,7 +1124,7 @@ inline void grid_refresh_layout(
     int idx = order.positions[pos];
     if (idx < 1 || idx > NS) continue;
     auto &s = slots[idx - 1];
-    lv_obj_clear_flag(s.btn, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.btn, false);
     int col = pos % COLS, row = pos / COLS;
     int row_span = order.row_span[idx - 1] > 0 ? order.row_span[idx - 1] : 1;
     int col_span = order.col_span[idx - 1] > 0 ? order.col_span[idx - 1] : 1;
@@ -1098,12 +1162,19 @@ inline bool grid_card_uses_secondary_surface(
 }
 
 inline bool grid_card_uses_sensor_surface(
-    const espcontrol::cards::Context &context, const ParsedCfg &config) {
+    const espcontrol::cards::Context &context, const ParsedCfg &config, bool custom_background) {
   using Driver = espcontrol::card_runtime::CardDriverId;
+  if (custom_background) {
+    if (context.runtime.driver != Driver::SENSOR || config.sensor.empty() ||
+        espcontrol::cards::sensor_driver_is_local(config, context)) return false;
+    const auto colors = parse_sensor_color_rules(cfg_option_value(config.options, SENSOR_COLOR_RULES_OPTION));
+    return !colors.rules.empty() && colors.fallback == UINT32_MAX;
+  }
   switch (context.runtime.driver) {
     case Driver::SENSOR:
     case Driver::STATUS_ENTITY:
     case Driver::WEATHER:
+    case Driver::FLIGHTS:
     case Driver::DATE_TIME:
       return true;
     case Driver::IMAGE:
@@ -1135,7 +1206,7 @@ inline void grid_phase1(
   int COLS = cfg.cols > 0 ? cfg.cols : 1;
   if (COLS > MAX_GRID_SLOTS) COLS = MAX_GRID_SLOTS;
   for (int i = 0; i < NS; i++)
-    lv_obj_add_flag(slots[i].btn, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slots[i].btn, true);
   configure_grid_layout(main_page_obj, NS, COLS);
   int ROWS = (NS + COLS - 1) / COLS;
   if (NS != cfg.num_slots) {
@@ -1191,7 +1262,7 @@ inline void grid_phase1(
     if (idx < 1 || idx > NS) continue;
     auto &s = slots[idx - 1];
     std::string scfg = s.config->state;
-    lv_obj_clear_flag(s.btn, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(s.btn, false);
     int col = pos % COLS, row = pos / COLS;
     int row_span = order.row_span[idx - 1] > 0 ? order.row_span[idx - 1] : 1;
     int col_span = order.col_span[idx - 1] > 0 ? order.col_span[idx - 1] : 1;
@@ -1207,7 +1278,7 @@ inline void grid_phase1(
     const bool custom_background = card_palette_for_config(palette, p, display).custom_background;
     neutral_buttons[idx - 1] = context.family != espcontrol::cards::Family::IMAGE &&
         espcontrol::cards::media_driver_theme_owned_surface(context, p);
-    sensor_surfaces[idx - 1] = !custom_background && grid_card_uses_sensor_surface(context, p);
+    sensor_surfaces[idx - 1] = grid_card_uses_sensor_surface(context, p, custom_background);
     secondary_surfaces[idx - 1] = grid_card_uses_secondary_surface(context, p);
     display_apply_main_width(s.icon_lbl, display);
     display_apply_slot_text_width(s, display);
@@ -1340,9 +1411,9 @@ inline bool grid_refresh_subpage_layouts(
         visible_cards[card.index - 1];
       if (card.button != nullptr) {
         if (visible) {
-          lv_obj_clear_flag(card.button, LV_OBJ_FLAG_HIDDEN);
+          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card.button, false);
         } else {
-          lv_obj_add_flag(card.button, LV_OBJ_FLAG_HIDDEN);
+          espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card.button, true);
         }
       }
     }
@@ -1465,6 +1536,16 @@ inline void grid_prepare_timer_visual_reset(lv_obj_t *owner) {
       auto *timer = static_cast<TimerCardCtx *>(allocation.ptr);
       if (lv_obj_get_user_data(owner) == timer) lv_obj_set_user_data(owner, nullptr);
       timer->detach();
+    }
+  }
+}
+
+inline void grid_prepare_flights_visual_reset(lv_obj_t *owner) {
+  for (const auto &allocation : grid_runtime_allocations()) {
+    if (allocation.owner == owner &&
+        allocation.deleter == grid_delete_runtime_ptr<FlightsCardCtx>) {
+      auto *flights = static_cast<FlightsCardCtx *>(allocation.ptr);
+      flights->detach();
     }
   }
 }
@@ -2058,6 +2139,7 @@ inline void grid_phase2(
     if (espcontrol::cards::media_driver_bind_main(
           s, p, context, media_environment)) continue;
     if (espcontrol::cards::timer_driver_bind_data(s, p, context)) continue;
+    if (espcontrol::cards::flights_driver_bind_data(s, p, context)) continue;
     if (bind_basic_sensor_card(s, p, context, card_palette, col_span)) continue;
     espcontrol::cards::ToggleDriverState toggle_state;
     toggle_state.has_sensor = &has_sensor[idx - 1];
@@ -2169,7 +2251,7 @@ inline void grid_phase2(
     lv_obj_set_style_pad_right(sub_scr, mp_pad_right, LV_PART_MAIN);
     lv_obj_set_style_pad_row(sub_scr, mp_pad_row, LV_PART_MAIN);
     lv_obj_set_style_pad_column(sub_scr, mp_pad_col, LV_PART_MAIN);
-    lv_obj_clear_flag(sub_scr, LV_OBJ_FLAG_SCROLLABLE);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(sub_scr, false);
     clock_bar_clear_responsive_grid_cards(sub_scr);
 
     lv_obj_t *back_btn = create_grid_card_button(
@@ -2250,7 +2332,7 @@ inline void grid_phase2(
           si + 1, bn, sub_slot, sb,
           context.family != espcontrol::cards::Family::IMAGE &&
               espcontrol::cards::media_driver_theme_owned_surface(context, sb_cfg),
-          !card_palette.custom_background && grid_card_uses_sensor_surface(context, sb_cfg),
+          grid_card_uses_sensor_surface(context, sb_cfg, card_palette.custom_background),
           grid_card_uses_secondary_surface(context, sb_cfg));
       display_apply_main_width(sub_slot.icon_lbl, display);
       display_apply_slot_text_width(sub_slot, display);
@@ -2307,6 +2389,8 @@ inline void grid_phase2(
             sub_slot, sb_cfg, context, [&](const std::string &entity_id) {
               add_parent_indicator(entity_id, timer_card_state_active_ref);
             })) continue;
+      if (espcontrol::cards::flights_driver_bind_data(
+            sub_slot, sb_cfg, context)) continue;
       if (bind_basic_sensor_card(sub_slot, sb_cfg, context, card_palette, cs)) continue;
       espcontrol::cards::BasicActionSubpageEnvironment action_environment;
       action_environment.grid_config = &cfg;
@@ -2604,14 +2688,20 @@ inline void grid_phase3(
     ha_subscribe_state(
       presence_entity,
       std::function<void(esphome::StringRef)>(
-        [presence_detected_ptr, wake_callback, sleep_callback](esphome::StringRef state) {
-          if (state == "on") {
-            *presence_detected_ptr = true;
+        [presence_detected_ptr, wake_callback, sleep_callback,
+         has_presence_state = false](esphome::StringRef state) mutable {
+          const bool detected = state == "on";
+          if (!detected && state != "off") return;
+          // A reconnect or refresh can replay the current state after touch wake.
+          // Only the initial state and actual changes may request wake or sleep.
+          if (has_presence_state && detected == *presence_detected_ptr) return;
+          has_presence_state = true;
+          *presence_detected_ptr = detected;
+          if (detected) {
             lv_disp_trig_activity(NULL);
             if (wake_callback) wake_callback();
-          } else if (state == "off") {
-            *presence_detected_ptr = false;
-            if (sleep_callback) sleep_callback();
+          } else if (sleep_callback) {
+            sleep_callback();
           }
         }),
       HA_SUBSCRIPTION_SCOPE_PHASE3

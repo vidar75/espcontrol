@@ -97,11 +97,7 @@ struct lv_obj_t {
   int width = 480;
   void *user_data = nullptr;
 };
-constexpr int MAX_GRID_SLOTS = 25;
-inline int bounded_grid_slots(int num_slots) {
-  if (num_slots < 0) return 0;
-  return num_slots > MAX_GRID_SLOTS ? MAX_GRID_SLOTS : num_slots;
-}
+#include "button_grid_limits.h"
 struct BtnSlot {
   esphome::text::Text *config = nullptr;
   lv_obj_t *btn = nullptr;
@@ -178,6 +174,11 @@ inline void lv_obj_clear_state(lv_obj_t *, int) {}
 inline bool lv_obj_has_state(lv_obj_t *, int) { return false; }
 inline void lv_obj_add_flag(lv_obj_t *obj, int flag) { if (obj) obj->flags |= flag; }
 inline void lv_obj_clear_flag(lv_obj_t *obj, int flag) { if (obj) obj->flags &= ~flag; }
+using lv_obj_flag_t = int;
+inline void lv_obj_set_flag(lv_obj_t *obj, lv_obj_flag_t flag, bool enabled) {
+  if (enabled) lv_obj_add_flag(obj, flag);
+  else lv_obj_clear_flag(obj, flag);
+}
 inline bool lv_obj_has_flag(lv_obj_t *obj, int flag) { return obj && (obj->flags & flag); }
 inline uint32_t lv_obj_get_child_cnt(lv_obj_t *) { return 0; }
 inline lv_obj_t *lv_obj_get_child(lv_obj_t *, uint32_t) { return nullptr; }
@@ -1075,12 +1076,16 @@ def main() -> int:
     with TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         shutil.copy2(PARSER_HEADER, tmp_path / "button_grid_config_parser.h")
+        shutil.copy2(PARSER_HEADER.with_name("button_grid_config_options.h"), tmp_path / "button_grid_config_options.h")
         shutil.copy2(PARSER_HEADER.parent / "config_field_decode.h", tmp_path / "config_field_decode.h")
+        shutil.copy2(PARSER_HEADER.with_name("sensor_colour_casefold_generated.h"), tmp_path / "sensor_colour_casefold_generated.h")
         shutil.copy2(PARSER_HEADER.with_name("i18n_generated.h"), tmp_path / "i18n_generated.h")
         shutil.copy2(DISPLAY_COLOR_HEADER, tmp_path / "display_color.h")
         shutil.copy2(MEDIA_CONFIG_HEADER, tmp_path / "button_grid_media_config.h")
+        shutil.copy2(MEDIA_CONFIG_HEADER.with_name("media_card_mode.h"), tmp_path / "media_card_mode.h")
         shutil.copy2(ROOT / "components" / "espcontrol" / "temperature_unit.h", tmp_path / "temperature_unit.h")
         shutil.copy2(ROOT / "components" / "espcontrol" / "sun_calc.h", tmp_path / "sun_calc.h")
+        shutil.copy2(ROOT / "components" / "espcontrol" / "timezone_offset.h", tmp_path / "timezone_offset.h")
         shutil.copy2(DISPLAY_COLOR_HEADER, tmp_path / "display_color.h")
         shutil.copy2(SCREEN_LOCK_STATE_HEADER, tmp_path / "screen_lock_state.h")
         shutil.copy2(SCREEN_LOCK_STATE_HEADER.with_name("screensaver_pin.h"), tmp_path / "screensaver_pin.h")
@@ -1112,10 +1117,14 @@ def main() -> int:
         shutil.copy2(DISPLAY_MODE_CONTROLLER_HEADER, tmp_path / "display_mode_controller.h")
         shutil.copy2(LAYOUT_HEADER, tmp_path / "button_grid_layout.h")
         shutil.copy2(LIMITS_HEADER, tmp_path / "button_grid_limits.h")
+        for name in ("button_grid_order_parser.h", "device_ui_limits.h", "device_ui_limits_generated.h", "display_utf8_case.h", "ha_state_limits.h"):
+            shutil.copy2(LIMITS_HEADER.parent / name, tmp_path / name)
         shutil.copy2(STRING_HEADER, tmp_path / "button_grid_string.h")
         shutil.copy2(STRING_HEADER.parent / "camera_refresh_policy.h", tmp_path / "camera_refresh_policy.h")
         shutil.copy2(STRING_HEADER.parent / "media_control_tabs.h", tmp_path / "media_control_tabs.h")
         shutil.copy2(DISPLAY_TEXT_HEADER, tmp_path / "display_text.h")
+        shutil.copy2(CLOCK_BAR_HEADER.with_name("lvgl_object_flags.h"), tmp_path / "lvgl_object_flags.h")
+        (tmp_path / "lvgl.h").write_text("#define LVGL_VERSION_MINOR 5\n", encoding="utf-8")
         lvgl_stub = tmp_path / "esphome" / "components" / "lvgl" / "lvgl_esphome.h"
         lvgl_stub.parent.mkdir(parents=True, exist_ok=True)
         lvgl_stub.write_text("", encoding="utf-8")

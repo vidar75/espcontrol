@@ -1,6 +1,9 @@
 #pragma once
 
+#include "lvgl_object_flags.h"
+
 #include <cstdint>
+#include "button_grid_card_sublabel.h"
 #include "rainfall_display.h"
 
 // Forecast widgets exist only on configured forecast cards. The modal allocates
@@ -28,13 +31,14 @@ inline std::string weather_daily_temperature(float value, const char *unit) {
   return text;
 }
 inline std::string weather_daily_temperature_range(const espcontrol::weather::Day &day, const char *unit) {
-  return weather_daily_temperature(day.high, unit) + "\u00B0/" + weather_daily_temperature(day.low, unit) + "\u00B0";
+  const auto high = weather_daily_temperature(day.high, unit) + "\u00B0";
+  const auto low = weather_daily_temperature(day.low, unit) + "\u00B0";
+  return display_forecast_low_first() ? low + "/" + high : high + "/" + low;
 }
 inline std::string weather_daily_weekday_label(const espcontrol::weather::Day &day) {
-  static const char *const weekdays[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
   const int index = espcontrol::weather::weekday(day.date);
   if (index < 0 || index >= 7) return "";
-  return espcontrol_i18n(std::string(weekdays[index]));
+  return espcontrol_i18n(std::string(espcontrol::weather::WEEKDAY_LABELS[index]));
 }
 inline std::string weather_daily_date_label(const espcontrol::weather::Day &day,
                                            const espcontrol::weather::Forecast &forecast) {
@@ -56,7 +60,7 @@ inline lv_obj_t *weather_daily_label(lv_obj_t *parent, const lv_font_t *font) {
   lv_obj_set_style_text_color(label, lv_color_hex(current_theme().text_primary), LV_PART_MAIN);
   lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
   lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
-  lv_obj_clear_flag(label, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(label, false);
   apply_text_width_compensation(label);
   return label;
 }
@@ -64,13 +68,13 @@ inline int weather_daily_minimum_width(const lv_font_t *font, const lv_font_t *i
   lv_point_t measured;
   lv_text_get_size(&measured, "-188\u00B0", font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
   int width = std::max(static_cast<int>(measured.x), static_cast<int>(lv_font_get_line_height(icon_font)));
-  static const char *const labels[] = {"Today", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
-  for (const char *key : labels) {
-    if (!include_today && std::strcmp(key, "Today") == 0) continue;
+  auto measure_label = [&](const char *key) {
     const auto text = espcontrol_i18n(std::string(key));
     lv_text_get_size(&measured, text.c_str(), font, 0, 0, LV_COORD_MAX, LV_TEXT_FLAG_NONE);
     width = std::max(width, static_cast<int>(measured.x));
-  }
+  };
+  if (include_today) measure_label("Today");
+  for (const char *key : espcontrol::weather::WEEKDAY_LABELS) measure_label(key);
   return width + padding;
 }
 inline int weather_daily_day_gap(const lv_font_t *font) {
@@ -103,25 +107,25 @@ inline void weather_daily_render_card(WeatherDailyCard *card) {
       lv_obj_clean(card->root);
       card->columns.clear();
     }
-    lv_obj_add_flag(card->root, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card->root, true);
     lv_label_set_display_text(card->placeholder_icon, card->source->loading
       ? find_icon("Weather Cloudy Clock") : weather_icon_for_state("unavailable"));
-    lv_obj_clear_flag(card->placeholder_icon, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card->placeholder_icon, false);
     const char *status_key = card->source->loading ? "Loading" : "Forecast unavailable";
     lv_label_set_display_text(card->caption, espcontrol_i18n(std::string(status_key)).c_str());
     return;
   }
-  lv_obj_add_flag(card->placeholder_icon, LV_OBJ_FLAG_HIDDEN);
-  lv_obj_clear_flag(card->root, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card->placeholder_icon, true);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(card->root, false);
   const int font_height = lv_font_get_line_height(card->font);
   const int temperature_height = lv_font_get_line_height(card->temperature_font);
-  const int day_gap = weather_daily_day_gap(card->font);
   const int icon_height = lv_font_get_line_height(card->icon_font);
   const size_t available_days = card->view == WeatherForecastView::DAILY ? forecast.count : 1;
   const int minimum_day_width = weather_daily_forecast_minimum_width(card->font, card->icon_font,
     card->temperature_font, forecast, first, available_days);
   // Stale status belongs in the details modal; it must not change card geometry.
   const int content_height = height;
+  const int day_gap = weather_daily_day_gap(card->font);
   const int row_gap = std::max(8, font_height / 2);
   const int minimum_height = icon_height + font_height + temperature_height + 4;
   const auto layout = espcontrol::weather::card_layout(width, content_height, minimum_day_width,
@@ -172,8 +176,12 @@ inline void weather_daily_render_card(WeatherDailyCard *card) {
     lv_obj_set_width(col.icon, cell_width);
     lv_obj_set_pos(col.icon, x, icon_y);
     lv_obj_set_width(col.day, cell_width); lv_obj_set_width(col.high, cell_width);
+    // Forecast columns budget one line per label. Ellipsize within the row
+    // when a localized label or a reading is wider than the available column.
+    lv_obj_set_height(col.day, font_height);
+    lv_obj_set_height(col.high, temperature_height);
     lv_obj_set_pos(col.day, x, text_top);
-    lv_obj_set_pos(col.high, x, text_top + font_height + 2);
+    lv_obj_set_pos(col.high, x, text_top + font_height + CARD_SUBLABEL_GAP);
     std::string date = card->view == WeatherForecastView::TOMORROW
       ? espcontrol_i18n(std::string("Tomorrow")) : weather_daily_date_label(day, forecast);
     // Columns may be created after the card foreground was synchronized.
@@ -186,9 +194,7 @@ inline void weather_daily_render_card(WeatherDailyCard *card) {
     const auto high = card->view == WeatherForecastView::RAINFALL
       ? espcontrol::rainfall::amount(day.precipitation, forecast.precipitation_unit)
       : weather_daily_temperature_range(day, forecast.temperature_unit);
-    // Blend secondary text with the card surface instead of painting opaque grey.
-    lv_obj_set_style_text_color(col.high, foreground, LV_PART_MAIN);
-    lv_obj_set_style_text_opa(col.high, LV_OPA_70, LV_PART_MAIN);
+    apply_card_sublabel_style(col.high, card->owner, card->temperature_font);
     lv_label_set_display_text(col.high, high.c_str());
   }
 }
@@ -221,14 +227,14 @@ inline void weather_daily_reset_cards() {
 }
 inline void weather_daily_unavailable_slot(BtnSlot &slot) {
   lv_label_set_display_text(slot.text_lbl, espcontrol_i18n(std::string("Forecast unavailable")).c_str());
-  lv_obj_clear_flag(slot.text_lbl, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slot.text_lbl, false);
   lv_label_set_display_text(slot.icon_lbl, weather_icon_for_state("unavailable"));
-  lv_obj_clear_flag(slot.icon_lbl, LV_OBJ_FLAG_HIDDEN);
-  lv_obj_clear_flag(slot.btn, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slot.icon_lbl, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(slot.btn, false);
 }
 inline void weather_daily_setup(BtnSlot &slot, const ParsedCfg &config,
                                 const DisplayProfile &display) {
-  if (!espcontrol::weather::entity_id_safe(config.entity) || weather_daily_cards().size() >= 16) {
+  if (!espcontrol::weather::entity_id_safe(config.entity) || weather_daily_cards().size() >= espcontrol::weather::MAX_CARDS) {
     weather_daily_unavailable_slot(slot); return;
   }
   auto *source = weather_daily_acquire_source(config.entity);
@@ -257,8 +263,8 @@ inline void weather_daily_setup(BtnSlot &slot, const ParsedCfg &config,
   lv_obj_set_style_bg_opa(card->root, LV_OPA_TRANSP, LV_PART_MAIN);
   lv_obj_set_style_border_width(card->root, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(card->root, 0, LV_PART_MAIN);
-  lv_obj_clear_flag(card->root, LV_OBJ_FLAG_SCROLLABLE);
-  lv_obj_clear_flag(card->root, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(card->root, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(card->root, false);
   weather_daily_cards().push_back(card);
   lv_obj_add_event_cb(card->root, [](lv_event_t *event) {
     auto *card = static_cast<WeatherDailyCard *>(lv_event_get_user_data(event));

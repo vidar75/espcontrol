@@ -21,6 +21,13 @@ export function continuousCornerPath(width: number, height: number, radius: numb
     return path + " Z";
 }
 
+function resizeHandleOffset(radius: number, continuous: boolean): number {
+    const diagonalCut = continuous ? 2 * radius * (1 - 2 ** -.25) : radius * (1 - Math.SQRT1_2);
+    // The fixed mark reaches 11.25px from the corner on the diagonal.
+    // Allow room for its 5px stroke if a larger card corner cuts further in.
+    return Math.max(2, Math.ceil(diagonalCut + 2.5 * Math.SQRT1_2 - 11.25));
+}
+
 interface PreviewCorners {
     radius: number;
     emptyRadius: number;
@@ -34,7 +41,7 @@ export function syncPreviewCorners(screen: HTMLElement, radius: number, emptyRad
     let corners = previews.get(screen);
     if (!corners) {
         let cards = new Set<HTMLElement>();
-        const cache = new Map<string, { clip: string; edge: string }>();
+        const cache = new Map<string, { clip: string; edge: string; handleOffset: string }>();
         const edges = new WeakMap<SVGSVGElement, string>();
         const refresh = () => {
             const next = new Set(screen.querySelectorAll<HTMLElement>(".sp-btn,.sp-empty-cell"));
@@ -56,11 +63,15 @@ export function syncPreviewCorners(screen: HTMLElement, radius: number, emptyRad
                 if (shape === undefined) {
                     const path = settings.enabled ? continuousCornerPath(width, height, nominal) : "";
                     const edge = path ? `<path d="${path}"/>` : `<rect width="${width}" height="${height}" rx="${nominal}"/>`;
-                    shape = { clip: path ? `path("${path}")` : "", edge };
+                    const radius = Math.min(nominal, width / 2, height / 2);
+                    shape = { clip: path ? `path("${path}")` : "", edge, handleOffset: `${resizeHandleOffset(radius, !!path)}px` };
                     if (cache.size >= 64) cache.clear();
                     cache.set(key, shape);
                 }
                 if (card.style.clipPath !== shape.clip) card.style.clipPath = shape.clip;
+                if (!empty && card.style.getPropertyValue("--resize-handle-offset") !== shape.handleOffset) {
+                    card.style.setProperty("--resize-handle-offset", shape.handleOffset);
+                }
                 let outline = card.querySelector<SVGSVGElement>(":scope > .sp-card-outline");
                 if (!outline) {
                     outline = document.createElementNS("http://www.w3.org/2000/svg", "svg");

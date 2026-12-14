@@ -1,3 +1,5 @@
+#include "lvgl_flag_stubs.h"
+
 // Exercise the production widget ownership and resizing against a small LVGL
 // object/event model. Physical font rendering remains a device test.
 #include <cassert>
@@ -35,11 +37,11 @@ struct lv_obj_t {
   ~lv_obj_t() { --live; }
 };
 int lv_obj_t::live = 0;
-constexpr int LV_PART_MAIN=0, LV_STATE_DISABLED=1, LV_TEXT_ALIGN_CENTER=0, LV_LABEL_LONG_DOT=0, LV_LABEL_LONG_WRAP=1;
+constexpr int LV_PART_MAIN=0, LV_TEXT_ALIGN_CENTER=0, LV_LABEL_LONG_DOT=0;
 using lv_text_align_t=int;
 constexpr int LV_TEXT_ALIGN_LEFT=1, LV_TEXT_ALIGN_RIGHT=2;
-constexpr int LV_ALIGN_TOP_MID=0, LV_ALIGN_TOP_LEFT=0, LV_ALIGN_BOTTOM_RIGHT=0, LV_ALIGN_BOTTOM_LEFT=0;
-constexpr int LV_OPA_10=25, LV_OPA_70=178, LV_OPA_COVER=255;
+constexpr int LV_ALIGN_TOP_MID=0, LV_ALIGN_TOP_LEFT=0;
+constexpr int LV_OPA_70=178;
 constexpr int LV_OPA_TRANSP=0, LV_OBJ_FLAG_SCROLLABLE=1, LV_OBJ_FLAG_CLICKABLE=2, LV_COORD_MAX=32767, LV_TEXT_FLAG_NONE=0;
 constexpr int LV_OBJ_FLAG_HIDDEN=4, LV_OBJ_FLAG_USER_2=1<<28;
 constexpr int LV_EVENT_ALL=0, LV_EVENT_DELETE=1, LV_EVENT_SIZE_CHANGED=2, LV_EVENT_CLICKED=3, LV_EVENT_STYLE_CHANGED=4;
@@ -102,6 +104,9 @@ std::string translated_today;
 std::string espcontrol_i18n(const std::string &s){return s=="Today" && !translated_today.empty()?translated_today:s;}
 bool use_fahrenheit=false;
 const char *display_temperature_unit_symbol(){return use_fahrenheit?"°F":"°C";}
+static bool forecast_low_first=false;
+bool display_forecast_low_first(){return forecast_low_first;}
+void set_display_forecast_low_first(bool v){forecast_low_first=v;}
 float convert_temperature_value_for_display_float(float v,const char *unit){
   const bool fahrenheit=std::string(unit)=="°F";
   if(use_fahrenheit && !fahrenheit)return v*9.0f/5.0f+32.0f;
@@ -259,6 +264,12 @@ int main(){
     assert(placeholder_icon->flags & LV_OBJ_FLAG_HIDDEN);
     assert(!(card->root->flags & LV_OBJ_FLAG_HIDDEN));
     assert(card->columns.front().day->text=="Today" && card->columns.front().high->text=="19°/10°");
+    set_display_forecast_low_first(true);
+    weather_daily_render_card(card);
+    assert(card->columns.front().high->text=="10°/19°");
+    set_display_forecast_low_first(false);
+    weather_daily_render_card(card);
+    assert(card->columns.front().high->text=="19°/10°");
     card->view=WeatherForecastView::RAINFALL;
     weather_daily_render_card(card);
     assert(card->columns.size()==1 && card->columns.front().day->text=="Rainfall");
@@ -508,12 +519,13 @@ int main(){
   small_font.line_height=12;font.line_height=16;icons.line_height=32;summary_font.line_height=24;measured_font_pixels=0;
   modal_top_padding=0;modal_bottom_padding=0;modal_back=40;modal_inset=10;
   wide_card->source->forecast=saved_week;wide_card->source->stale=false;
-  screen_width=480;screen_height=480;modal_width=436;
+  screen_width=720;screen_height=720;modal_width=676;
   auto &rain_day=wide_card->source->forecast.days[0];
   rain_day.precipitation=2.4f;rain_day.wind=0;rain_day.humidity=82.4f;
   weather_daily_open_modal(wide_card);
   auto &metrics=weather_daily_modal();
-  assert(metrics.columns[0].conditions->text.find("2.4 mm")!=std::string::npos);
+  assert(metrics.columns[0].temperature->text=="Temp. 18°/10°");
+  assert(metrics.columns[0].conditions->text.find("Precipitation 2.4 mm")!=std::string::npos);
   assert(metrics.columns[0].conditions->text.find("0 km/h")!=std::string::npos);
   assert(metrics.columns[0].conditions->text.find("2.4 mm")!=std::string::npos);
   const auto first_tile=metrics.columns[0].button;

@@ -55,6 +55,7 @@ uint32_t lv_color_hex(uint32_t rgb) { return rgb; }
 void theme_set_content_background(lv_obj_t *, bool) {}
 uint32_t current_grid_sensor_surface_color() { return current_theme().surface_sensor; }
 uint32_t current_grid_sensor_color() { return current_theme().surface_secondary; }
+uint32_t current_grid_correct_color(uint32_t rgb) { return rgb; }
 void lv_obj_set_style_bg_color(lv_obj_t *obj, uint32_t rgb, int selector) { obj->background[selector] = rgb; }
 void lv_obj_set_style_text_color(lv_obj_t *obj, uint32_t rgb, int selector) { obj->text[selector] = rgb; }
 constexpr int LV_GRAD_DIR_HOR = 1;
@@ -170,19 +171,18 @@ void lv_draw_label(lv_layer_t *layer, lv_draw_label_dsc_t *descriptor, lv_area_t
 }
 '''
 grid = (headers / "button_grid_grid.h").read_text()
-layout = (headers / "button_grid_layout.h").read_text()
-source += "\n" + "\n".join(re.findall(r"^constexpr char CARD_SIZE_.*?;$", layout, re.MULTILINE))
 
 groups = (
-    ("button_grid_slider_contrast.h", "", ("slider_text_contrast_event_cb",)),
+    ("button_grid_slider_contrast.h", "", ("slider_text_contrast_event", "slider_text_contrast_event_cb")),
     ("button_grid_display.h", "", ("display_correct_color",)),
-    ("button_grid_layout.h", "", ("grid_token_has_span_suffix", "parse_hex_color", "apply_button_colors", "apply_button_on_pattern", "apply_card_descendant_text_color", "sync_card_checked_text_color", "card_text_contrast_event_cb", "bind_card_text_contrast_events", "set_card_checked_state")),
+    ("button_grid_layout.h", "", ("parse_hex_color", "apply_button_colors", "apply_button_on_pattern", "apply_card_descendant_text_color", "sync_card_checked_text_color", "card_text_contrast_event_cb", "bind_card_text_contrast_events", "set_card_checked_state")),
     ("button_grid_grid.h", "", ("card_palette_for_config",)),
-    ("button_grid_subpages.h", "", ("get_subpage_order", "subpage_back_token_span", "get_subpage_back_label", "get_subpage_back_color")),
     ("button_grid_grid.h", "", ("apply_subpage_back_colors",)),
-    ("button_grid_sensor_driver.h", "espcontrol::cards", ("sensor_driver_apply_background",)),
+    ("button_grid_sensor_driver.h", "espcontrol::cards", ("sensor_driver_is_local", "sensor_driver_apply_background")),
+    ("button_grid_grid.h", "", ("grid_card_uses_sensor_surface",)),
     ("button_grid_weather_driver.h", "espcontrol::cards", ("weather_driver_apply_background",)),
-    ("button_grid_subscriptions.h", "", ("apply_sensor_active_color", "subscribe_sensor_text_card_value", "subscribe_sensor_icon_state")),
+    ("clock_bar.h", "", ("format_fixed_decimal",)),
+    ("button_grid_subscriptions.h", "", ("apply_sensor_background", "apply_sensor_active_color", "apply_sensor_color_rules", "subscribe_sensor_color_rules", "subscribe_sensor_value", "subscribe_sensor_text_card_value", "subscribe_sensor_icon_state")),
     ("button_grid_status_entity_driver.h", "espcontrol::cards", ("status_entity_driver_matches", "status_entity_driver_state_active", "status_entity_driver_active_color_enabled", "status_entity_driver_bind_data")),
     ("button_grid_alarm.h", "", ("alarm_theme_off_color", "alarm_set_card_state_colors")),
     ("button_grid_media.h", "", ("media_cover_art_apply_theme", "media_control_refresh_speaker_row")),
@@ -526,6 +526,147 @@ int main() {
       }
     }
   }
+  // A conditional Action card uses the normal Action surface and retains its pressed colour.
+  {
+    lv_obj_t button, label;
+    button.children = {&label};
+    apply_button_colors(&button, true, 0xFFAA00, true, current_theme().surface_card);
+    const auto config = parse_cfg("script.ac;AC;Flash;Auto;script.turn_on;;action;;"
+      "color_rules=1/climate.office/eq/cool/3C64DE/na/888888");
+    auto rules = action_card_color_rules(config, action_card_state_entity(config));
+    assert(rules.entity == "climate.office");
+    subscribe_sensor_color_rules(&button, std::move(rules), UINT32_MAX, false);
+    const auto &update = subscriptions.at("climate.office");
+    for (const auto &[state, background] : std::vector<std::pair<const char *, uint32_t>>{
+        {"cool", 0x3C64DE}, {"off", current_theme().surface_card}, {"unavailable", 0x888888}}) {
+      update(esphome::StringRef(state));
+      assert(button.background[0] == background);
+      assert(button.background[LV_STATE_PRESSED] == 0xFFAA00);
+    }
+    subscriptions.erase("climate.office");
+  }
+  // Colour the unrounded reading, while keeping the value, unit and foreground in sync.
+  const auto threshold_config = parse_cfg(
+    "sensor.room;Room;Auto;Auto;sensor.room;%;sensor;;"
+    "active_color,threshold_colors=35/65/000000/FFFFFF/EA3323");
+  const auto thresholds = sensor_color_rules(threshold_config.options);
+  assert(thresholds.rules.size() == 3);
+  for (uint32_t custom : {UINT32_MAX, uint32_t{0x6633B9}}) {
+    lv_obj_t button, label, value, unit;
+    button.children = {&label, &value, &unit};
+    subscribe_sensor_value(&value, threshold_config.sensor, 0, &unit, "%",
+                           &button, true, 0xFFAA00, true, custom, thresholds.rules);
+    const auto &update = subscriptions.at(threshold_config.sensor);
+    struct Reading { const char *state; const char *display; uint32_t background; };
+    const Reading readings[] = {
+      {"34.9", "35", 0x000000}, {"35", "35", 0xFFFFFF}, {"48", "48", 0xFFFFFF},
+      {"65", "65", 0xFFFFFF}, {"65.1", "65", 0xEA3323}, {"unavailable", "", 0},
+      {"48garbage", "", 0}, {"nan", "", 0}, {"48", "48", 0xFFFFFF},
+    };
+    for (const auto &reading : readings) {
+      update(esphome::StringRef(reading.state));
+      const bool valid = reading.display[0] != '\0';
+      const uint32_t bg = valid ? reading.background :
+        (custom == UINT32_MAX ? current_grid_sensor_surface_color() : custom);
+      const uint32_t fg = valid || custom != UINT32_MAX
+        ? display_text_color_for_bg(bg) : current_theme().text_primary;
+      assert(button.background[0] == bg);
+      assert(value.content == reading.display && unit.content == (valid ? "%" : ""));
+      assert(label.text[0] == fg && value.text[0] == fg && unit.text[0] == fg);
+    }
+    subscriptions.erase(threshold_config.sensor);
+  }
+  {
+    lv_obj_t tile, reading, unit;
+    auto rules = sensor_color_rules("color_rules=1/sensor.battery_flow/lt/-1000/EA3323/in/-1000/-1/EED146/gt/0/64AD54");
+    subscribe_sensor_value(&reading, "sensor.battery_charge", 0, &unit, "%", &tile);
+    subscribe_sensor_color_rules(&tile, std::move(rules), 0x123456);
+    subscriptions.at("sensor.battery_charge")(esphome::StringRef("73"));
+    const auto &change = subscriptions.at("sensor.battery_flow");
+    for (const auto &[state, color] : std::vector<std::pair<const char *, uint32_t>>{
+      {"0", 0x123456}, {"-1001", 0xEA3323}, {"-1000", 0xEED146}, {"-1", 0xEED146},
+      {"-0.5", 0x123456}, {"1", 0x64AD54}, {"unavailable", 0x123456},
+    }) {
+      change(esphome::StringRef(state));
+      assert(tile.background[0] == color);
+      assert(reading.content == "73" && unit.content == "%");
+    }
+    change(esphome::StringRef("5"));
+    subscriptions.at("sensor.battery_charge")(esphome::StringRef("74"));
+    assert(tile.background[0] == 0x64AD54 && reading.content == "74");
+    subscriptions.erase("sensor.battery_charge");
+    subscriptions.erase("sensor.battery_flow");
+  }
+  {
+    lv_obj_t tile, label;
+    const auto dryer = parse_cfg(
+      ";Dryer;Auto;Auto;sensor.dryer;;sensor;text;color_rules=1//eq/running%252Fwarm/64AD54/na/EA3323,"
+      "state_labels,state_input=running/warm,state_output=Drying");
+    auto rules = sensor_color_rules(dryer.options);
+    subscribe_sensor_text_card_value(&label, dryer, &tile, false, 0, true, 0x123456, rules.rules);
+    subscriptions.at("sensor.dryer")(esphome::StringRef("running/warm"));
+    assert(tile.background[0] == 0x64AD54 && label.content == "Drying");
+    subscriptions.at("sensor.dryer")(esphome::StringRef("stopped"));
+    assert(tile.background[0] == 0x123456 && label.content == "Stopped");
+    subscriptions.at("sensor.dryer")(esphome::StringRef("unavailable"));
+    assert(tile.background[0] == 0xEA3323);
+    auto reported = sensor_color_rules("color_rules=1/sensor.tile_colour/rgb");
+    subscribe_sensor_color_rules(&tile, std::move(reported), 0x123456);
+    subscriptions.at("sensor.tile_colour")(esphome::StringRef("#0012ab"));
+    assert(tile.background[0] == 0x0012AB);
+    subscriptions.at("sensor.tile_colour")(esphome::StringRef("0x000000"));
+    assert(tile.background[0] == 0);
+    subscriptions.at("sensor.tile_colour")(esphome::StringRef("invalid"));
+    assert(tile.background[0] == 0x123456);
+    subscriptions.erase("sensor.dryer");
+    subscriptions.erase("sensor.tile_colour");
+  }
+  {
+    const auto saved = parse_cfg(
+      ";Sensor;Auto;Auto;sensor.sample;;sensor;time;"
+      "color_rules=2//theme/gt/30/EA3323,card_off_color=8F28AB");
+    assert(card_palette_for_config(CardPalette{}, saved, DisplayProfile{}).custom_background);
+    for (const auto surface : {espcontrol::cards::Surface::MAIN_GRID, espcontrol::cards::Surface::SUBPAGE}) {
+      const auto context = card_runtime_context(saved, surface);
+      assert(grid_card_uses_sensor_surface(context, saved, true));
+      auto custom = saved;
+      custom.options = "color_rules=2//000000/gt/30/EA3323,card_off_color=8F28AB";
+      assert(!grid_card_uses_sensor_surface(context, custom, true));
+      custom.options = "card_off_color=8F28AB";
+      assert(!grid_card_uses_sensor_surface(context, custom, true));
+      assert(grid_card_uses_sensor_surface(context, custom, false));
+    }
+    const auto missing = parse_sensor_color_rules("2///eq/unknown/EED146/ci/UNAVAILABLE/FFFFFF/na/EA3323");
+    assert(sensor_color_for_state(missing.rules, "unknown", true) == 0xEED146);
+    assert(sensor_color_for_state(missing.rules, "Unavailable", true) == 0xFFFFFF);
+    assert(sensor_color_for_state(missing.rules, "", true) == 0xEA3323);
+  }
+  {
+    const auto config = parse_cfg(
+      ";Sensor;Auto;Auto;sensor.sample;;sensor;icon;"
+      "color_rules=2//000000/num/60/EA3323/ci/Straße/64AD54/eq/READY/FFFFFF");
+    const auto rules = sensor_color_rules(config.options);
+    assert(rules.fallback == 0 && rules.rules.size() == 3);
+    assert(parse_sensor_color_rules("2//theme/lt/0/EA3323").fallback == UINT32_MAX);
+    assert(parse_sensor_color_rules("2//invalid/lt/0/EA3323").rules.empty());
+    assert(parse_sensor_color_rules("1//num/60/EA3323").rules.empty());
+    lv_obj_t tile, label;
+    tile.children = {&label};
+    for (const auto &[state, color] : std::vector<std::pair<const char *, uint32_t>>{
+      {"6e1", 0xEA3323}, {"60.1", 0x000000}, {" STRASSE ", 0x64AD54},
+      {"READY", 0xFFFFFF}, {"ready", 0x000000}, {"unavailable", 0x000000},
+    }) {
+      apply_sensor_color_rules(&tile, rules.rules, esphome::StringRef(state), *rules.fallback);
+      assert(tile.background[0] == color);
+      assert(label.text[0] == display_text_color_for_bg(color));
+    }
+    for (const ThemePalette *theme : {&LIGHT_THEME, &DARK_THEME}) {
+      set_active_theme_palette(*theme);
+      apply_sensor_color_rules(&tile, rules.rules, esphome::StringRef("unavailable"), UINT32_MAX);
+      assert(tile.background[0] == current_grid_sensor_surface_color());
+      assert(label.text[0] == current_theme().text_primary);
+    }
+  }
   // Icon Sensors use the same unknown treatment while preserving configured icons.
   for (bool active_colour : {false, true}) {
     ParsedCfg config;
@@ -600,7 +741,7 @@ with tempfile.TemporaryDirectory(prefix="card-colour-rendering-") as directory:
     cpp = Path(directory) / "test.cpp"
     binary = Path(directory) / "test"
     cpp.write_text(source)
-    subprocess.run([sys.argv[1] if len(sys.argv) > 1 else "c++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+    subprocess.run([sys.argv[1] if len(sys.argv) > 1 else "c++", "-std=c++17", "-include", str(Path(__file__).with_name("lvgl_flag_stubs.h")), "-Wall", "-Wextra", "-Werror",
                     "-I" + str(root / "tests/firmware/stubs"), "-I" + str(headers), str(cpp), "-o", str(binary)], check=True)
     subprocess.run([str(binary)], check=True)
 print("Card colour rendering checks passed: main/subpage sensor backgrounds, state updates, contrast, defaults and display correction.")

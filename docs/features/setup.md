@@ -51,12 +51,16 @@ To choose another type for a new card, close its settings and start again from t
 | Move a card | Drag it to another position. An occupied card moves to the next available slot. |
 | Resize a card | Hover over it and drag the bottom-right handle. Release to save, or press **Escape** to cancel. |
 | Rename a card | Click its title, type a name, and press **Enter**. Press **Escape** or click away to cancel. |
-| Select several cards | On Home or a subpage, drag a box from the margin around the preview or a gap between cards. Cards touched by the box highlight as you drag. Hold **Shift** to add cards, **Command** or **Ctrl** to toggle cards, or press **Escape** to cancel. Release, then right-click a selected card for group actions. |
+| Select several cards | On Home or a subpage, drag a box from the page margin on either side of the preview or a gap between cards. Cards touched by the box highlight as you drag. Hold **Shift** to add cards, **Command** or **Ctrl** to toggle cards, or press **Escape** to cancel. Release, then right-click a selected card for group actions. |
+| Delete cards | Select one or more cards and press **Delete** (**Backspace** also works). |
+| Duplicate cards | Right-click a selected card and choose **Duplicate** or **Duplicate N Cards**. The copies appear in available spaces on the same page. |
 | Change its colour | Right-click the card and open **Change Colour**, or edit **Custom Colours**. |
 | Copy between pages | Right-click and choose **Cut** or **Copy**, then **Paste** in an empty slot on the destination page. |
 | Copy to another panel | Use **Copy Code** and **Paste Code**; follow the [transfer steps](/features/subpages#copying-cards-between-controllers). |
 
 Sizes depend on the card type, panel, and orientation. The handle snaps to supported sizes that fit. If nearby cards cannot move to make room, the size change is not applied. Live text such as dates and sensor readings cannot be renamed directly.
+
+To draft moves or resizes with a local AI assistant, see [Arrange an EspControl Dashboard with AI](/guides/ai-layout-setup).
 
 ## Organise Controls into Subpages
 

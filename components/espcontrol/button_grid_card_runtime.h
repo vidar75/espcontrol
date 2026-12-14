@@ -33,6 +33,7 @@ inline Family family_for_runtime_type(espcontrol::card_runtime::CardTypeId type)
     case Type::ALARM: return Family::ALARM;
     case Type::ALARM_ACTION: return Family::ALARM_ACTION;
     case Type::TIMER: return Family::TIMER;
+    case Type::FLIGHTS: return Family::FLIGHTS;
     case Type::CALENDAR:
     case Type::CLOCK:
     case Type::TIMEZONE: return Family::DATE_TIME;
@@ -267,6 +268,14 @@ constexpr const char *card_runtime_option_name_time_unit() {
   return CARD_CONTRACT_OPTION_NAME_TIME_UNIT;
 }
 
+constexpr const char *card_runtime_option_name_threshold_colors() {
+  return CARD_CONTRACT_OPTION_NAME_THRESHOLD_COLORS;
+}
+
+constexpr const char *card_runtime_option_name_color_rules() {
+  return CARD_CONTRACT_OPTION_NAME_COLOR_RULES;
+}
+
 constexpr const char *card_runtime_option_name_state_low_label() {
   return CARD_CONTRACT_OPTION_NAME_STATE_LOW_LABEL;
 }
@@ -353,6 +362,9 @@ constexpr const char *card_runtime_option_name_playlist_content_type() {
 
 constexpr const char *card_runtime_option_name_playlist_player_source() {
   return CARD_CONTRACT_OPTION_NAME_PLAYLIST_PLAYER_SOURCE;
+}
+constexpr const char *card_runtime_option_name_playlist_player_label() {
+  return CARD_CONTRACT_OPTION_NAME_PLAYLIST_PLAYER_LABEL;
 }
 
 inline bool card_runtime_large_numbers_supported(const std::string &type,
@@ -540,6 +552,14 @@ inline const char *card_runtime_image_modal_mode_default() {
 
 inline bool card_runtime_light_control_tab_valid(const std::string &tab) {
   return card_contract_light_control_tab_valid(tab);
+}
+
+inline const char *card_runtime_supporting_information_default(std::string_view type) {
+  if (type == "light_control") return CARD_CONTRACT_LIGHT_CONTROL_SUPPORTING_INFORMATION_DEFAULT;
+  if (type == "fan_control") return CARD_CONTRACT_FAN_CONTROL_SUPPORTING_INFORMATION_DEFAULT;
+  if (type == "timer") return CARD_CONTRACT_TIMER_SUPPORTING_INFORMATION_DEFAULT;
+  if (type == "media") return CARD_CONTRACT_MEDIA_SUPPORTING_INFORMATION_DEFAULT;
+  return "";
 }
 
 inline const char *card_runtime_light_control_tabs_default() {

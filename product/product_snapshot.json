@@ -10,9 +10,9 @@
   },
   "summary": {
     "deviceProfiles": 10,
-    "cardTypes": 44,
-    "entityNames": 116,
-    "icons": 500,
+    "cardTypes": 45,
+    "entityNames": 119,
+    "icons": 504,
     "structuralIcons": 28,
     "compatibilityFixtureGroups": 2
   },
@@ -64,47 +64,19 @@
           }
         },
         "topbar": {
-          "height": 4.4,
-          "padding": "0.39cqw",
-          "fontSize": 1.95
+          "padding": "0.39cqw"
         },
         "grid": {
-          "top": 4.4,
-          "compactTop": 0.49,
-          "left": 0.49,
-          "right": 0.49,
-          "bottom": 0.49,
-          "gap": 0.976562,
           "fr": "1fr"
         },
-        "cardCurveRadii": {
-          "Small": 8,
-          "Medium": 20,
-          "Large": 24
-        },
         "btn": {
-          "radius": 3.125,
-          "padding": 1.37,
-          "iconSize": 4.69,
-          "labelSize": 1.8,
-          "coverArtTitleSize": 7.421875,
-          "coverArtArtistSize": 3.90625,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.757812
-        },
-        "emptyCell": {
-          "radius": 3.125
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 1,
           "right": 1,
           "fontSize": 1.6
-        },
-        "subpageBadge": {
-          "bottom": 1,
-          "right": 1,
-          "fontSize": 2
         },
         "continuousCorners": true
       },
@@ -219,7 +191,7 @@
           "esp32C6FirmwareUpdate": true,
           "ethernetSelectable": true,
           "backlightPwmFrequency": {
-            "wifi": "1000Hz",
+            "wifi": "20000Hz",
             "ethernet": "20000Hz"
           },
           "apiOpenModalAction": true
@@ -276,47 +248,19 @@
           }
         },
         "topbar": {
-          "height": 4.4,
-          "padding": "0.39cqw",
-          "fontSize": 1.95
+          "padding": "0.39cqw"
         },
         "grid": {
-          "top": 4.4,
-          "compactTop": 0.49,
-          "left": 0.49,
-          "right": 0.49,
-          "bottom": 0.49,
-          "gap": 0.976562,
           "fr": "1fr"
         },
-        "cardCurveRadii": {
-          "Small": 8,
-          "Medium": 20,
-          "Large": 24
-        },
         "btn": {
-          "radius": 3.125,
-          "padding": 1.37,
-          "iconSize": 4.69,
-          "labelSize": 1.8,
-          "coverArtTitleSize": 7.421875,
-          "coverArtArtistSize": 3.90625,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.757812
-        },
-        "emptyCell": {
-          "radius": 3.125
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 1,
           "right": 1,
           "fontSize": 1.6
-        },
-        "subpageBadge": {
-          "bottom": 1,
-          "right": 1,
-          "fontSize": 2
         },
         "continuousCorners": true
       },
@@ -431,7 +375,7 @@
           "esp32C6FirmwareUpdate": true,
           "ethernetSelectable": true,
           "backlightPwmFrequency": {
-            "wifi": "1000Hz",
+            "wifi": "20000Hz",
             "ethernet": "20000Hz"
           },
           "apiOpenModalAction": true
@@ -487,42 +431,19 @@
           }
         },
         "topbar": {
-          "height": 12,
-          "padding": "2.9cqw 0.59cqw 0.9cqw",
-          "fontSize": 4.5
+          "padding": "2.9cqw 0.59cqw 0.9cqw"
         },
         "grid": {
-          "top": 12.5,
-          "compactTop": 1.5,
-          "left": 1.5,
-          "right": 1.5,
-          "bottom": 1.5,
-          "gap": 2.916667,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 6.666667,
-          "padding": 4.375,
-          "iconSize": 14,
-          "labelSize": 5.5,
-          "coverArtTitleSize": 7.375,
-          "coverArtArtistSize": 5,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 5.208333
-        },
-        "emptyCell": {
-          "radius": 6.666667
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 1.52,
           "right": 1.52,
           "fontSize": 3.22
-        },
-        "subpageBadge": {
-          "bottom": 1.52,
-          "right": 1.52,
-          "fontSize": 4.03
         },
         "continuousCorners": true
       },
@@ -688,42 +609,19 @@
           }
         },
         "topbar": {
-          "height": 12,
-          "padding": "2.9cqw 0.59cqw 0.9cqw",
-          "fontSize": 4.5
+          "padding": "2.9cqw 0.59cqw 0.9cqw"
         },
         "grid": {
-          "top": 12.5,
-          "compactTop": 1.5,
-          "left": 1.5,
-          "right": 1.5,
-          "bottom": 1.5,
-          "gap": 2.916667,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 6.666667,
-          "padding": 4.375,
-          "iconSize": 14,
-          "labelSize": 5.5,
-          "coverArtTitleSize": 7.375,
-          "coverArtArtistSize": 5,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 5.208333
-        },
-        "emptyCell": {
-          "radius": 6.666667
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 1.52,
           "right": 1.52,
           "fontSize": 3.22
-        },
-        "subpageBadge": {
-          "bottom": 1.52,
-          "right": 1.52,
-          "fontSize": 4.03
         },
         "continuousCorners": true
       },
@@ -889,42 +787,19 @@
           }
         },
         "topbar": {
-          "height": 3.59,
-          "padding": "0.47cqw",
-          "fontSize": 1.72
+          "padding": "0.47cqw"
         },
         "grid": {
-          "top": 4.7,
-          "compactTop": 0.39,
-          "left": 0.39,
-          "right": 0.39,
-          "bottom": 0.39,
-          "gap": 0.78125,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 1.71875,
-          "padding": 1.41,
-          "iconSize": 4.1,
-          "labelSize": 1.88,
-          "coverArtTitleSize": 6.875,
-          "coverArtArtistSize": 3.125,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.5625
-        },
-        "emptyCell": {
-          "radius": 1.71875
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 0.86,
           "right": 0.86,
           "fontSize": 1.41
-        },
-        "subpageBadge": {
-          "bottom": 0.86,
-          "right": 0.86,
-          "fontSize": 1.56
         },
         "continuousCorners": true
       },
@@ -1016,6 +891,7 @@
             "sensor_value_font": "font_number_value",
             "padding": "18px",
             "radius": "22px",
+            "card_curve_large_radius": "32px",
             "main_page_card_gap": "\"10\"",
             "main_page_pad_top": "\"46\"",
             "main_page_compact_pad_top": "\"5\"",
@@ -1088,42 +964,19 @@
           }
         },
         "topbar": {
-          "height": 3.59,
-          "padding": "0.47cqw",
-          "fontSize": 1.72
+          "padding": "0.47cqw"
         },
         "grid": {
-          "top": 4.7,
-          "compactTop": 0.39,
-          "left": 0.39,
-          "right": 0.39,
-          "bottom": 0.39,
-          "gap": 0.78125,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 1.71875,
-          "padding": 1.41,
-          "iconSize": 4.1,
-          "labelSize": 1.88,
-          "coverArtTitleSize": 6.875,
-          "coverArtArtistSize": 3.125,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.5625
-        },
-        "emptyCell": {
-          "radius": 1.71875
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 0.86,
           "right": 0.86,
           "fontSize": 1.41
-        },
-        "subpageBadge": {
-          "bottom": 0.86,
-          "right": 0.86,
-          "fontSize": 1.56
         },
         "continuousCorners": true
       },
@@ -1215,6 +1068,7 @@
             "sensor_value_font": "font_number_value",
             "padding": "18px",
             "radius": "22px",
+            "card_curve_large_radius": "32px",
             "main_page_card_gap": "\"10\"",
             "main_page_pad_top": "\"46\"",
             "main_page_compact_pad_top": "\"5\"",
@@ -1286,42 +1140,19 @@
           "slots": 18
         },
         "topbar": {
-          "height": 3.59,
-          "padding": "0.47cqw",
-          "fontSize": 1.72
+          "padding": "0.47cqw"
         },
         "grid": {
-          "top": 4.7,
-          "compactTop": 0.39,
-          "left": 0.39,
-          "right": 0.39,
-          "bottom": 0.39,
-          "gap": 0.78125,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 1.71875,
-          "padding": 1.41,
-          "iconSize": 4.1,
-          "labelSize": 1.88,
-          "coverArtTitleSize": 6.875,
-          "coverArtArtistSize": 3.125,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.5625
-        },
-        "emptyCell": {
-          "radius": 1.71875
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 0.86,
           "right": 0.86,
           "fontSize": 1.41
-        },
-        "subpageBadge": {
-          "bottom": 0.86,
-          "right": 0.86,
-          "fontSize": 1.56
         },
         "continuousCorners": true
       },
@@ -1413,6 +1244,7 @@
             "sensor_value_font": "font_number_value",
             "padding": "18px",
             "radius": "22px",
+            "card_curve_large_radius": "32px",
             "main_page_card_gap": "\"10\"",
             "main_page_pad_top": "\"46\"",
             "main_page_compact_pad_top": "\"5\"",
@@ -1482,42 +1314,19 @@
           "aspect": "1/1"
         },
         "topbar": {
-          "height": 8.0,
-          "padding": "1.25cqw 0.83cqw 0.83cqw",
-          "fontSize": 3.75
+          "padding": "1.25cqw 0.83cqw 0.83cqw"
         },
         "grid": {
-          "top": 8.33,
-          "compactTop": 0.83,
-          "left": 1.04,
-          "right": 1.04,
-          "bottom": 0.83,
-          "gap": 2.083333,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 4.861111,
-          "padding": 2.92,
-          "iconSize": 9.58,
-          "labelSize": 3.96,
-          "coverArtTitleSize": 14.583333,
-          "coverArtArtistSize": 8.333333,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 3.75
-        },
-        "emptyCell": {
-          "radius": 4.861111
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 2.08,
           "right": 2.08,
           "fontSize": 3.33
-        },
-        "subpageBadge": {
-          "bottom": 2.08,
-          "right": 2.08,
-          "fontSize": 4
         },
         "continuousCorners": true
       },
@@ -1693,43 +1502,19 @@
           "aspect": "1/1"
         },
         "topbar": {
-          "height": 8.0,
-          "padding": "1.25cqw 0.83cqw 0.83cqw",
-          "fontSize": 3.75
+          "padding": "1.25cqw 0.83cqw 0.83cqw"
         },
         "grid": {
-          "top": 8.33,
-          "compactTop": 0.83,
-          "left": 1.04,
-          "right": 1.04,
-          "bottom": 0.83,
-          "gap": 2.083333,
           "fr": "1fr"
         },
         "btn": {
-          "radius": 5.416667,
-          "padding": 2.92,
-          "iconSize": 9.58,
-          "labelSize": 4.583333,
-          "mediaTitleSize": 7.083333,
-          "coverArtTitleSize": 14.583333,
-          "coverArtArtistSize": 8.333333,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 3.75
-        },
-        "emptyCell": {
-          "radius": 5.416667
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 2.08,
           "right": 2.08,
           "fontSize": 3.33
-        },
-        "subpageBadge": {
-          "bottom": 2.08,
-          "right": 2.08,
-          "fontSize": 4
         },
         "continuousCorners": true
       },
@@ -1895,47 +1680,19 @@
           }
         },
         "topbar": {
-          "height": 4.4,
-          "padding": "0.39cqw",
-          "fontSize": 1.95
+          "padding": "0.39cqw"
         },
         "grid": {
-          "top": 4.4,
-          "compactTop": 0.49,
-          "left": 0.49,
-          "right": 0.49,
-          "bottom": 0.49,
-          "gap": 0.976562,
           "fr": "1fr"
         },
-        "cardCurveRadii": {
-          "Small": 8,
-          "Medium": 20,
-          "Large": 24
-        },
         "btn": {
-          "radius": 3.125,
-          "padding": 1.37,
-          "iconSize": 4.69,
-          "labelSize": 1.8,
-          "coverArtTitleSize": 7.421875,
-          "coverArtArtistSize": 3.90625,
           "labelLines": 2,
-          "labelLinesDouble": 3,
-          "smallTextSize": 1.757812
-        },
-        "emptyCell": {
-          "radius": 3.125
+          "labelLinesDouble": 3
         },
         "sensorBadge": {
           "top": 1,
           "right": 1,
           "fontSize": 1.6
-        },
-        "subpageBadge": {
-          "bottom": 1,
-          "right": 1,
-          "fontSize": 2
         },
         "continuousCorners": true
       },
@@ -2050,7 +1807,7 @@
           "esp32C6FirmwareUpdate": true,
           "ethernetSelectable": true,
           "backlightPwmFrequency": {
-            "wifi": "1000Hz",
+            "wifi": "20000Hz",
             "ethernet": "20000Hz"
           },
           "apiOpenModalAction": true
@@ -2151,7 +1908,8 @@
         "weather",
         "image",
         "wifi_qr",
-        "timer"
+        "timer",
+        "flights"
       ],
       "capabilities": [
         "informationOnly",
@@ -2642,7 +2400,7 @@
             "numericControl": false,
             "modal": false,
             "runtimeAllocation": true,
-            "subpage": false
+            "subpage": true
           }
         },
         "timezone": {
@@ -2716,6 +2474,18 @@
             "runtimeAllocation": true,
             "subpage": true
           }
+        },
+        "flights": {
+          "driver": "flights",
+          "capabilities": {
+            "informationOnly": true,
+            "subscriptions": true,
+            "actions": false,
+            "numericControl": false,
+            "modal": false,
+            "runtimeAllocation": true,
+            "subpage": true
+          }
         }
       }
     },
@@ -2731,7 +2501,20 @@
         "domains": [
           "timer"
         ],
-        "options": [],
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status",
+              "finishes_at"
+            ],
+            "defaultValue": "status",
+            "omitDefault": true
+          }
+        ],
         "default": {
           "entity": "",
           "label": "",
@@ -2754,6 +2537,17 @@
           "fan"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "reading"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "large_numbers",
             "label": "Large Active Display Numbers",
@@ -2851,6 +2645,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "large_numbers",
             "on_pattern",
             "confirm_off",
@@ -2889,6 +2684,17 @@
           "select"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "reading"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "large_numbers",
             "label": "Large State Numbers",
@@ -3043,6 +2849,25 @@
                 "operator": "present"
               }
             ]
+          },
+          {
+            "name": "color_rules",
+            "label": "Conditional colours",
+            "kind": "text",
+            "omitDefault": true,
+            "applicability": [
+              {
+                "source": "field",
+                "name": "sensor",
+                "operator": "in",
+                "value": [
+                  "local",
+                  "input_select.select_option",
+                  "select.select_option"
+                ],
+                "negate": true
+              }
+            ]
           }
         ],
         "normalization": {
@@ -3084,6 +2909,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "state_entity",
             "state_unit",
             "state_precision",
@@ -3092,7 +2918,8 @@
             "confirm_on",
             "confirm_message",
             "confirm_yes",
-            "confirm_no"
+            "confirm_no",
+            "color_rules"
           ],
           "optionHook": "normalize_action_options",
           "migrationActions": [
@@ -3121,6 +2948,24 @@
           "vacuum"
         ],
         "options": [
+          {
+            "name": "battery_entity",
+            "label": "Battery sensor",
+            "kind": "text",
+            "omitDefault": true
+          },
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status",
+              "battery"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "vacuum_mode",
             "label": "Type",
@@ -3190,7 +3035,10 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": [],
+          "canonicalOptionOrder": [
+            "supporting_information",
+            "battery_entity"
+          ],
           "migrationActions": [
             "legacy_vacuum_start",
             "legacy_vacuum_dock"
@@ -3229,6 +3077,24 @@
           "lawn_mower"
         ],
         "options": [
+          {
+            "name": "battery_entity",
+            "label": "Battery sensor",
+            "kind": "text",
+            "omitDefault": true
+          },
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status",
+              "battery"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "lawn_mower_mode",
             "label": "Type",
@@ -3279,7 +3145,10 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information",
+            "battery_entity"
+          ]
         },
         "default": {
           "entity": "",
@@ -3480,6 +3349,19 @@
         }
       },
       "alarm_action": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          }
+        ],
         "label": "Alarm",
         "allowInSubpage": true,
         "pickerKey": "alarm",
@@ -3523,7 +3405,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": [],
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ],
           "optionHook": "normalize_security_options"
         },
         "default": {
@@ -3725,7 +3609,10 @@
               "label",
               "status",
               "actual",
-              "target"
+              "target",
+              "off",
+              "fan_mode",
+              "preset"
             ],
             "defaultValue": "label",
             "omitDefault": true
@@ -3748,7 +3635,8 @@
             "kind": "choice",
             "values": [
               "1",
-              "0.5"
+              "0.5",
+              "0.1"
             ],
             "defaultValue": "1",
             "omitDefault": true
@@ -3848,7 +3736,10 @@
               "label",
               "status",
               "actual",
-              "target"
+              "target",
+              "off",
+              "fan_mode",
+              "preset"
             ],
             "defaultValue": "label",
             "omitDefault": true
@@ -3871,7 +3762,8 @@
             "kind": "choice",
             "values": [
               "1",
-              "0.5"
+              "0.5",
+              "0.1"
             ],
             "defaultValue": "1",
             "omitDefault": true
@@ -3970,6 +3862,18 @@
         ],
         "options": [
           {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status",
+              "position"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
+          {
             "name": "cover_mode",
             "label": "Type",
             "kind": "choice",
@@ -3997,6 +3901,19 @@
             "min": 0,
             "max": 100,
             "step": 1
+          },
+          {
+            "name": "label_display",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "position",
+              "off",
+              "tilt",
+              "status"
+            ],
+            "defaultValue": "position",
+            "omitDefault": true
           },
           {
             "name": "cover_tabs",
@@ -4048,6 +3965,8 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
+            "label_display",
             "cover_tabs"
           ],
           "optionHook": "normalize_access_options"
@@ -4085,6 +4004,12 @@
           {
             "name": "active_color",
             "label": "Lit When Open",
+            "kind": "flag",
+            "omitDefault": true
+          },
+          {
+            "name": "show_status",
+            "label": "Show Status",
             "kind": "flag",
             "omitDefault": true
           }
@@ -4126,7 +4051,8 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
-            "active_color"
+            "active_color",
+            "show_status"
           ],
           "optionHook": "normalize_occupancy_options"
         },
@@ -4154,6 +4080,12 @@
           {
             "name": "active_color",
             "label": "Lit When Detected",
+            "kind": "flag",
+            "omitDefault": true
+          },
+          {
+            "name": "show_status",
+            "label": "Show Status",
             "kind": "flag",
             "omitDefault": true
           }
@@ -4194,7 +4126,8 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
-            "active_color"
+            "active_color",
+            "show_status"
           ],
           "optionHook": "normalize_occupancy_options"
         },
@@ -4211,6 +4144,20 @@
         }
       },
       "fan_direction": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status",
+              "title"
+            ],
+            "defaultValue": "title",
+            "omitDefault": true
+          }
+        ],
         "label": "Fans",
         "allowInSubpage": true,
         "pickerKey": "fan_speed",
@@ -4251,7 +4198,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4266,6 +4215,19 @@
         }
       },
       "fan_oscillate": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          }
+        ],
         "label": "Fans",
         "allowInSubpage": true,
         "pickerKey": "fan_speed",
@@ -4306,7 +4268,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4321,6 +4285,19 @@
         }
       },
       "fan_preset": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "show",
+              "off"
+            ],
+            "defaultValue": "show",
+            "omitDefault": true
+          }
+        ],
         "label": "Fans",
         "allowInSubpage": true,
         "pickerKey": "fan_speed",
@@ -4361,7 +4338,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4376,6 +4355,19 @@
         }
       },
       "fan_speed": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "show",
+              "off"
+            ],
+            "defaultValue": "show",
+            "omitDefault": true
+          }
+        ],
         "label": "Fans",
         "allowInSubpage": true,
         "domains": [
@@ -4415,7 +4407,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4437,6 +4431,19 @@
           "fan"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "speed",
+              "preset",
+              "power"
+            ],
+            "defaultValue": "speed",
+            "omitDefault": true
+          },
           {
             "name": "fan_light_entity",
             "label": "Light Entity",
@@ -4495,6 +4502,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "fan_light_entity",
             "fan_tabs"
           ],
@@ -4513,6 +4521,19 @@
         }
       },
       "fan_switch": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          }
+        ],
         "label": "Fans",
         "allowInSubpage": true,
         "pickerKey": "fan_speed",
@@ -4553,7 +4574,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4790,6 +4813,17 @@
         "domains": [],
         "options": [
           {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
+          {
             "name": "internal_mode",
             "label": "Mode",
             "kind": "choice",
@@ -4843,7 +4877,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4858,6 +4894,19 @@
         }
       },
       "light_brightness": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "show",
+              "off"
+            ],
+            "defaultValue": "show",
+            "omitDefault": true
+          }
+        ],
         "label": "Lights",
         "allowInSubpage": true,
         "domains": [
@@ -4895,7 +4944,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4910,6 +4961,19 @@
         }
       },
       "light_switch": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          }
+        ],
         "label": "Lights",
         "allowInSubpage": true,
         "pickerKey": "light_brightness",
@@ -4948,7 +5012,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -4963,6 +5029,19 @@
         }
       },
       "light_temperature": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "show",
+              "off"
+            ],
+            "defaultValue": "show",
+            "omitDefault": true
+          }
+        ],
         "label": "Lights",
         "allowInSubpage": true,
         "pickerKey": "light_brightness",
@@ -5013,7 +5092,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -5036,6 +5117,19 @@
           "light"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "brightness",
+              "temperature",
+              "power"
+            ],
+            "defaultValue": "brightness",
+            "omitDefault": true
+          },
           {
             "name": "light_tabs",
             "label": "Visible Tabs",
@@ -5084,6 +5178,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "light_tabs"
           ],
           "optionHook": "normalize_light_control_options"
@@ -5107,6 +5202,17 @@
           "lock"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "status"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "lock_mode",
             "label": "Type",
@@ -5155,7 +5261,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "behavior": {
           "lock": {
@@ -5188,6 +5296,22 @@
           "media_player"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "state",
+              "group",
+              "source",
+              "player",
+              "media_type",
+              "track_title"
+            ],
+            "defaultValue": "state",
+            "omitDefault": true
+          },
           {
             "name": "media_mode",
             "label": "Type",
@@ -5450,6 +5574,20 @@
             ]
           },
           {
+            "name": "playlist_player_label",
+            "label": "Destination Player Name",
+            "kind": "text",
+            "omitDefault": true,
+            "applicability": [
+              {
+                "source": "field",
+                "name": "sensor",
+                "operator": "equals",
+                "value": "playlist"
+              }
+            ]
+          },
+          {
             "name": "large_numbers",
             "label": "Large Media Numbers",
             "kind": "flag",
@@ -5505,6 +5643,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "label_display",
             "number_display",
             "cover_art_details",
@@ -5516,6 +5655,7 @@
             "playlist_content_id",
             "playlist_content_type",
             "playlist_player_source",
+            "playlist_player_label",
             "large_numbers"
           ],
           "optionHook": "normalize_media_options"
@@ -5683,6 +5823,12 @@
         "domains": [],
         "options": [
           {
+            "name": "show_status",
+            "label": "Show Status",
+            "kind": "flag",
+            "omitDefault": true
+          },
+          {
             "name": "screensaver_on_lock",
             "label": "Screensaver on lock",
             "kind": "flag",
@@ -5724,7 +5870,8 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
-            "screensaver_on_lock"
+            "screensaver_on_lock",
+            "show_status"
           ]
         },
         "default": {
@@ -5816,6 +5963,17 @@
         ],
         "options": [
           {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "reading"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
+          {
             "name": "large_numbers",
             "label": "Large Sensor Numbers",
             "kind": "flag",
@@ -5889,6 +6047,54 @@
                 "time"
               ]
             }
+          },
+          {
+            "name": "threshold_colors",
+            "label": "Threshold colours",
+            "kind": "text",
+            "omitDefault": true,
+            "applicability": [
+              {
+                "source": "field",
+                "name": "precision",
+                "operator": "in",
+                "value": [
+                  "icon",
+                  "text",
+                  "time"
+                ],
+                "negate": true
+              },
+              {
+                "source": "field",
+                "name": "sensor",
+                "operator": "equals",
+                "value": "local",
+                "negate": true
+              }
+            ],
+            "supportedWhen": {
+              "precisionNot": [
+                "icon",
+                "text",
+                "time"
+              ]
+            }
+          },
+          {
+            "name": "color_rules",
+            "label": "Conditional colours",
+            "kind": "text",
+            "omitDefault": true,
+            "applicability": [
+              {
+                "source": "field",
+                "name": "sensor",
+                "operator": "equals",
+                "value": "local",
+                "negate": true
+              }
+            ]
           },
           {
             "name": "state_labels",
@@ -6043,9 +6249,12 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "large_numbers",
             "time_unit",
             "active_color",
+            "threshold_colors",
+            "color_rules",
             "state_labels",
             "state_input",
             "state_output",
@@ -6074,6 +6283,19 @@
         }
       },
       "local_sensor": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "reading"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          }
+        ],
         "label": "Local Sensor",
         "allowInSubpage": true,
         "pickerKey": "sensor",
@@ -6095,6 +6317,19 @@
         }
       },
       "slider": {
+        "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "show",
+              "off"
+            ],
+            "defaultValue": "show",
+            "omitDefault": true
+          }
+        ],
         "label": "Slider",
         "allowInSubpage": true,
         "domains": [
@@ -6135,7 +6370,9 @@
             }
           },
           "unknownOptions": "drop",
-          "canonicalOptionOrder": []
+          "canonicalOptionOrder": [
+            "supporting_information"
+          ]
         },
         "default": {
           "entity": "",
@@ -6151,9 +6388,20 @@
       },
       "subpage": {
         "label": "Subpage",
-        "allowInSubpage": false,
+        "allowInSubpage": true,
         "domains": [],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "reading"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "subpage_kind",
             "label": "Subpage Type",
@@ -6226,6 +6474,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "subpage_kind",
             "large_numbers"
           ],
@@ -6332,6 +6581,19 @@
           "input_number"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "temperature",
+              "apparent_temperature",
+              "humidity"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "weather_mode",
             "label": "Type",
@@ -6510,6 +6772,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "wind_source",
             "rainfall_source",
             "pressure_source",
@@ -6541,6 +6804,18 @@
           "image"
         ],
         "options": [
+          {
+            "name": "supporting_information",
+            "label": "Supporting Information",
+            "kind": "choice",
+            "values": [
+              "off",
+              "age",
+              "image_age"
+            ],
+            "defaultValue": "off",
+            "omitDefault": true
+          },
           {
             "name": "image_label",
             "label": "Show Label",
@@ -6632,6 +6907,7 @@
           },
           "unknownOptions": "drop",
           "canonicalOptionOrder": [
+            "supporting_information",
             "image_label",
             "image_icon",
             "image_modal_mode",
@@ -6877,6 +7153,100 @@
           "unit": "",
           "type": "weather",
           "precision": "tomorrow",
+          "options": ""
+        }
+      },
+      "flights": {
+        "label": "Flights",
+        "allowInSubpage": true,
+        "domains": [
+          "sensor"
+        ],
+        "options": [
+          {
+            "name": "area",
+            "label": "Area view",
+            "kind": "choice",
+            "values": [
+              "current",
+              "entered",
+              "exited"
+            ],
+            "defaultValue": "current",
+            "omitDefault": true
+          },
+          {
+            "name": "title_source",
+            "label": "Title source",
+            "kind": "choice",
+            "values": [
+              "view",
+              "sensor"
+            ],
+            "defaultValue": "view",
+            "omitDefault": true
+          },
+          {
+            "name": "icon_source",
+            "label": "Icon source",
+            "kind": "choice",
+            "values": [
+              "auto",
+              "custom"
+            ],
+            "defaultValue": "auto",
+            "omitDefault": true
+          }
+        ],
+        "normalization": {
+          "fields": {
+            "entity": {
+              "policy": "keep"
+            },
+            "label": {
+              "policy": "keep"
+            },
+            "icon": {
+              "policy": "default_if_empty",
+              "value": "Travel"
+            },
+            "icon_on": {
+              "policy": "default",
+              "value": "Auto"
+            },
+            "sensor": {
+              "policy": "clear"
+            },
+            "unit": {
+              "policy": "clear"
+            },
+            "type": {
+              "policy": "default",
+              "value": "flights"
+            },
+            "precision": {
+              "policy": "clear"
+            },
+            "options": {
+              "policy": "keep"
+            }
+          },
+          "unknownOptions": "drop",
+          "canonicalOptionOrder": [
+            "area",
+            "title_source",
+            "icon_source"
+          ]
+        },
+        "default": {
+          "entity": "",
+          "label": "Current in area",
+          "icon": "Travel",
+          "icon_on": "Auto",
+          "sensor": "",
+          "unit": "",
+          "type": "flights",
+          "precision": "",
           "options": ""
         }
       }
@@ -7158,7 +7528,8 @@
       "screensaver": "SS",
       "webhook": "WH",
       "internal": "I",
-      "subpage": "G"
+      "subpage": "G",
+      "flights": "FL"
     }
   },
   "entityNames": {
@@ -7413,6 +7784,14 @@
         ]
       },
       {
+        "key": "screen_forecast_order",
+        "domain": "select",
+        "name": "Screen: Forecast Order",
+        "groups": [
+          "settings"
+        ]
+      },
+      {
         "key": "indoor_temp_entity",
         "domain": "text",
         "name": "Indoor Temp Entity",
@@ -7586,6 +7965,19 @@
           "screen_saver__cover_art_playback_control",
           "screen_saver_cover_art_playback_control",
           "cover_art_playback_control_enabled"
+        ],
+        "groups": [
+          "settings"
+        ]
+      },
+      {
+        "key": "screen_saver_cover_art_track_controls",
+        "domain": "switch",
+        "name": "Screen Saver: Cover Art Track Controls",
+        "objectIds": [
+          "screen_saver__cover_art_track_controls",
+          "screen_saver_cover_art_track_controls",
+          "cover_art_track_controls_enabled"
         ],
         "groups": [
           "settings"
@@ -7928,6 +8320,14 @@
           "screen__language",
           "screen_language"
         ],
+        "groups": [
+          "settings"
+        ]
+      },
+      {
+        "key": "screen_volume_increment",
+        "domain": "select",
+        "name": "Screen: Volume Increment",
         "groups": [
           "settings"
         ]
@@ -9469,6 +9869,11 @@
         "mdi": "lightbulb-on-50"
       },
       {
+        "name": "Lightbulb in Circle",
+        "codepoint": "F1A52",
+        "mdi": "lightbulb-on-50"
+      },
+      {
         "name": "Lightbulb On Outline",
         "codepoint": "F06E9",
         "mdi": "lightbulb-on-outline"
@@ -9645,8 +10050,8 @@
       },
       {
         "name": "Oven",
-        "codepoint": "F04DE",
-        "mdi": "stove"
+        "codepoint": "F4081",
+        "mdi": "material-symbol-oven"
       },
       {
         "name": "Palette",
@@ -11097,6 +11502,21 @@
         "name": "Wired Camera",
         "codepoint": "F407D",
         "mdi": "material-symbol-nest-cam-wired-stand"
+      },
+      {
+        "name": "Travel",
+        "codepoint": "F407E",
+        "mdi": "material-symbol-travel"
+      },
+      {
+        "name": "Connecting Airports",
+        "codepoint": "F407F",
+        "mdi": "material-symbol-connecting-airports"
+      },
+      {
+        "name": "Airplane Mode Inactive",
+        "codepoint": "F4080",
+        "mdi": "material-symbol-airplanemode-inactive"
       }
     ],
     "domain_defaults": {

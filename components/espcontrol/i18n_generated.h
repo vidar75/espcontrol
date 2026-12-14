@@ -68,6 +68,7 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Vysouší";
   if (std::strcmp(text, "Dust") == 0) return "Prach";
   if (std::strcmp(text, "Enter Pin") == 0) return "Zadejte PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Ověřování PINu";
   if (std::strcmp(text, "Error") == 0) return "Chyba";
   if (std::strcmp(text, "Exceptional") == 0) return "Výjimečné";
   if (std::strcmp(text, "Fan") == 0) return "Ventilátor";
@@ -102,6 +103,16 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Nízký cíl";
   if (std::strcmp(text, "Media") == 0) return "Média";
   if (std::strcmp(text, "Media Control") == 0) return "Ovládání médií";
+  if (std::strcmp(text, "Music") == 0) return "Hudba";
+  if (std::strcmp(text, "Artist") == 0) return "Interpret";
+  if (std::strcmp(text, "Channel") == 0) return "Kanál";
+  if (std::strcmp(text, "Episode") == 0) return "Epizoda";
+  if (std::strcmp(text, "TV Show") == 0) return "Televizní pořad";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Aplikace";
+  if (std::strcmp(text, "Media Source") == 0) return "Zdroj médií";
+  if (std::strcmp(text, "Web URL") == 0) return "Webová adresa";
+  if (std::strcmp(text, "Custom") == 0) return "Vlastní";
   if (std::strcmp(text, "Cover Art") == 0) return "Obal alba";
   if (std::strcmp(text, "Medium") == 0) return "Střední";
   if (std::strcmp(text, "Mode") == 0) return "Režim";
@@ -147,6 +158,7 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Částečně sněží";
   if (std::strcmp(text, "Pause") == 0) return "Pozastavit";
   if (std::strcmp(text, "Paused") == 0) return "Pozastaveno";
+  if (std::strcmp(text, "Running") == 0) return "Běží";
   if (std::strcmp(text, "Pending") == 0) return "Čeká";
   if (std::strcmp(text, "Permanenthold") == 0) return "Trvalé podržení";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN nebyl přijat";
@@ -267,6 +279,17 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noc";
   if (std::strcmp(text, "Timer") == 0) return "Časovač";
   if (std::strcmp(text, "Confirm") == 0) return "Potvrdit";
+  if (std::strcmp(text, "Flights") == 0) return "Lety";
+  if (std::strcmp(text, "Current in area") == 0) return "Aktuálně v oblasti";
+  if (std::strcmp(text, "Entered area") == 0) return "Vstoupily do oblasti";
+  if (std::strcmp(text, "Exited area") == 0) return "Opustily oblast";
+  if (std::strcmp(text, "No flights") == 0) return "Žádné lety";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Data o letech nejsou k dispozici";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Neznámé letadlo";
+  if (std::strcmp(text, "Climbing") == 0) return "Stoupá";
+  if (std::strcmp(text, "Descending") == 0) return "Klesá";
+  if (std::strcmp(text, "Level") == 0) return "Vodorovně";
+  if (std::strcmp(text, "On the ground") == 0) return "Na zemi";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi pro hosty";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Stav Wi-Fi se nezměnil";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Připojte se k WiFi hotspotu";
@@ -278,6 +301,8 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Déšť";
   if (std::strcmp(text, "Rain chance") == 0) return "Pravděpodobnost deště";
   if (std::strcmp(text, "Rainfall") == 0) return "Srážky";
+  if (std::strcmp(text, "Precipitation") == 0) return "Srážky";
+  if (std::strcmp(text, "Temp.") == 0) return "Tepl.";
   if (std::strcmp(text, "Wind") == 0) return "Vítr";
   if (std::strcmp(text, "Air Pressure") == 0) return "Tlak vzduchu";
   if (std::strcmp(text, "Visibility") == 0) return "Dohlednost";
@@ -302,6 +327,11 @@ inline const char *espcontrol_i18n_cs(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Zkontrolujte toto zařízení v Home Assistant\nkvůli šifrovacímu klíči nebo upozornění na připojení";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Nastavení > Zařízení a služby\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Aktuálně";
+  if (std::strcmp(text, "Locked") == 0) return "Zamčeno";
+  if (std::strcmp(text, "Unlocked") == 0) return "Odemčeno";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Neseskupeno";
+  if (std::strcmp(text, "Detected") == 0) return "Zjištěno";
+  if (std::strcmp(text, "Clear") == 0) return "Čisto";
   return text;
 }
 
@@ -358,6 +388,7 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Tørrer";
   if (std::strcmp(text, "Dust") == 0) return "Støv";
   if (std::strcmp(text, "Enter Pin") == 0) return "Indtast PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Tjekker PIN";
   if (std::strcmp(text, "Error") == 0) return "Fejl";
   if (std::strcmp(text, "Exceptional") == 0) return "Ekstraordinær";
   if (std::strcmp(text, "Fan") == 0) return "Ventilator";
@@ -392,6 +423,14 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Lavt mål";
   if (std::strcmp(text, "Media") == 0) return "Medie";
   if (std::strcmp(text, "Media Control") == 0) return "Mediestyring";
+  if (std::strcmp(text, "Music") == 0) return "Musik";
+  if (std::strcmp(text, "Artist") == 0) return "Kunstner";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "TV Show") == 0) return "Tv-serie";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Mediekilde";
+  if (std::strcmp(text, "Web URL") == 0) return "Webadresse";
+  if (std::strcmp(text, "Custom") == 0) return "Brugerdefineret";
   if (std::strcmp(text, "Playlist") == 0) return "Afspilningsliste";
   if (std::strcmp(text, "Cover Art") == 0) return "Albumcover";
   if (std::strcmp(text, "Medium") == 0) return "Mellem";
@@ -436,6 +475,7 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Partly Snow And Rain") == 0) return "Delvist sne og regn";
   if (std::strcmp(text, "Partly Snowy") == 0) return "Delvist sne";
   if (std::strcmp(text, "Paused") == 0) return "Sat på pause";
+  if (std::strcmp(text, "Running") == 0) return "Kører";
   if (std::strcmp(text, "Pending") == 0) return "Afventer";
   if (std::strcmp(text, "Permanenthold") == 0) return "Permanent fastholdelse";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN blev ikke accepteret";
@@ -551,6 +591,17 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Daytime") == 0) return "Dagtid";
   if (std::strcmp(text, "Nighttime") == 0) return "Nattetid";
   if (std::strcmp(text, "Confirm") == 0) return "Bekræft";
+  if (std::strcmp(text, "Flights") == 0) return "Fly";
+  if (std::strcmp(text, "Current in area") == 0) return "I området nu";
+  if (std::strcmp(text, "Entered area") == 0) return "Ankommet til området";
+  if (std::strcmp(text, "Exited area") == 0) return "Forladt området";
+  if (std::strcmp(text, "No flights") == 0) return "Ingen flyvninger";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Flydata er ikke tilgængelige";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Ukendt fly";
+  if (std::strcmp(text, "Climbing") == 0) return "Stiger";
+  if (std::strcmp(text, "Descending") == 0) return "Daler";
+  if (std::strcmp(text, "Level") == 0) return "Vandret";
+  if (std::strcmp(text, "On the ground") == 0) return "På jorden";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Gæste-Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wi-Fi blev ikke ændret";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Opret forbindelse til WiFi-hotspottet";
@@ -562,6 +613,7 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Regn";
   if (std::strcmp(text, "Rain chance") == 0) return "Risiko for regn";
   if (std::strcmp(text, "Rainfall") == 0) return "Nedbør";
+  if (std::strcmp(text, "Precipitation") == 0) return "Nedbør";
   if (std::strcmp(text, "Wind") == 0) return "Vind";
   if (std::strcmp(text, "Air Pressure") == 0) return "Lufttryk";
   if (std::strcmp(text, "Visibility") == 0) return "Sigtbarhed";
@@ -586,6 +638,11 @@ inline const char *espcontrol_i18n_da(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Kontrollér denne enhed i Home Assistant\nfor en krypteringsnøgle eller forbindelsesadvarsel";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Indstillinger > Enheder og tjenester\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Lige nu";
+  if (std::strcmp(text, "Locked") == 0) return "Låst";
+  if (std::strcmp(text, "Unlocked") == 0) return "Låst op";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Ikke grupperet";
+  if (std::strcmp(text, "Detected") == 0) return "Registreret";
+  if (std::strcmp(text, "Clear") == 0) return "Klart";
   return text;
 }
 
@@ -643,6 +700,7 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Trocknet";
   if (std::strcmp(text, "Dust") == 0) return "Staub";
   if (std::strcmp(text, "Enter Pin") == 0) return "PIN eingeben";
+  if (std::strcmp(text, "Checking PIN") == 0) return "PIN wird geprüft";
   if (std::strcmp(text, "Error") == 0) return "Fehler";
   if (std::strcmp(text, "Exceptional") == 0) return "Außergewöhnlich";
   if (std::strcmp(text, "Fan") == 0) return "Lüfter";
@@ -677,6 +735,14 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Niedriger Zielwert";
   if (std::strcmp(text, "Media") == 0) return "Medien";
   if (std::strcmp(text, "Media Control") == 0) return "Mediensteuerung";
+  if (std::strcmp(text, "Music") == 0) return "Musik";
+  if (std::strcmp(text, "Artist") == 0) return "Künstler";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "TV Show") == 0) return "Fernsehserie";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Medienquelle";
+  if (std::strcmp(text, "Web URL") == 0) return "Webadresse";
+  if (std::strcmp(text, "Custom") == 0) return "Benutzerdefiniert";
   if (std::strcmp(text, "Playlist") == 0) return "Wiedergabeliste";
   if (std::strcmp(text, "Cover Art") == 0) return "Albumcover";
   if (std::strcmp(text, "Medium") == 0) return "Mittel";
@@ -717,6 +783,7 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Partly Snow And Rain") == 0) return "Teilweise Schnee und Regen";
   if (std::strcmp(text, "Partly Snowy") == 0) return "Teilweise Schnee";
   if (std::strcmp(text, "Paused") == 0) return "Pausiert";
+  if (std::strcmp(text, "Running") == 0) return "Läuft";
   if (std::strcmp(text, "Pending") == 0) return "Ausstehend";
   if (std::strcmp(text, "Permanenthold") == 0) return "Dauerhaft halten";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN wurde nicht akzeptiert";
@@ -832,6 +899,17 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Daytime") == 0) return "Tagsüber";
   if (std::strcmp(text, "Nighttime") == 0) return "Nachts";
   if (std::strcmp(text, "Confirm") == 0) return "Bestätigen";
+  if (std::strcmp(text, "Flights") == 0) return "Flüge";
+  if (std::strcmp(text, "Current in area") == 0) return "Derzeit im Gebiet";
+  if (std::strcmp(text, "Entered area") == 0) return "Ins Gebiet eingeflogen";
+  if (std::strcmp(text, "Exited area") == 0) return "Aus dem Gebiet ausgeflogen";
+  if (std::strcmp(text, "No flights") == 0) return "Keine Flüge";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Flugdaten nicht verfügbar";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Unbekanntes Flugzeug";
+  if (std::strcmp(text, "Climbing") == 0) return "Steigt";
+  if (std::strcmp(text, "Descending") == 0) return "Sinkt";
+  if (std::strcmp(text, "Level") == 0) return "Reiseflug";
+  if (std::strcmp(text, "On the ground") == 0) return "Am Boden";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Gast-WLAN";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "WLAN wurde nicht geändert";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Verbinde dich mit dem WLAN-Hotspot";
@@ -843,6 +921,7 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Regen";
   if (std::strcmp(text, "Rain chance") == 0) return "Regenwahrscheinlichkeit";
   if (std::strcmp(text, "Rainfall") == 0) return "Niederschlag";
+  if (std::strcmp(text, "Precipitation") == 0) return "Niederschlag";
   if (std::strcmp(text, "Air Pressure") == 0) return "Luftdruck";
   if (std::strcmp(text, "Visibility") == 0) return "Sichtweite";
   if (std::strcmp(text, "Humidity") == 0) return "Luftfeuchtigkeit";
@@ -865,6 +944,11 @@ inline const char *espcontrol_i18n_de(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Dieses Gerät in Home Assistant auf einen\nVerschlüsselungsschlüssel oder Verbindungshinweis prüfen";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Einstellungen > Geräte & Dienste\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Aktuell";
+  if (std::strcmp(text, "Locked") == 0) return "Verriegelt";
+  if (std::strcmp(text, "Unlocked") == 0) return "Entriegelt";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Nicht gruppiert";
+  if (std::strcmp(text, "Detected") == 0) return "Erkannt";
+  if (std::strcmp(text, "Clear") == 0) return "Frei";
   return text;
 }
 
@@ -922,6 +1006,7 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Secando";
   if (std::strcmp(text, "Dust") == 0) return "Polvo";
   if (std::strcmp(text, "Enter Pin") == 0) return "Introducir PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Verificando PIN";
   if (std::strcmp(text, "Exceptional") == 0) return "Excepcional";
   if (std::strcmp(text, "Fan") == 0) return "Ventilador";
   if (std::strcmp(text, "Fog") == 0) return "Niebla";
@@ -955,6 +1040,19 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Objetivo bajo";
   if (std::strcmp(text, "Media") == 0) return "Multimedia";
   if (std::strcmp(text, "Media Control") == 0) return "Control multimedia";
+  if (std::strcmp(text, "Music") == 0) return "Música";
+  if (std::strcmp(text, "Album") == 0) return "Álbum";
+  if (std::strcmp(text, "Artist") == 0) return "Artista";
+  if (std::strcmp(text, "Channel") == 0) return "Canal";
+  if (std::strcmp(text, "Episode") == 0) return "Episodio";
+  if (std::strcmp(text, "Podcast") == 0) return "Pódcast";
+  if (std::strcmp(text, "TV Show") == 0) return "Serie de TV";
+  if (std::strcmp(text, "Video") == 0) return "Vídeo";
+  if (std::strcmp(text, "Movie") == 0) return "Película";
+  if (std::strcmp(text, "App") == 0) return "Aplicación";
+  if (std::strcmp(text, "Media Source") == 0) return "Fuente multimedia";
+  if (std::strcmp(text, "Web URL") == 0) return "Dirección web";
+  if (std::strcmp(text, "Custom") == 0) return "Personalizado";
   if (std::strcmp(text, "Playlist") == 0) return "Lista de reproducción";
   if (std::strcmp(text, "Cover Art") == 0) return "Portada";
   if (std::strcmp(text, "Medium") == 0) return "Medio";
@@ -1000,6 +1098,7 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(text, "Pause") == 0) return "Pausa";
   if (std::strcmp(text, "Paused") == 0) return "En pausa";
+  if (std::strcmp(text, "Running") == 0) return "En marcha";
   if (std::strcmp(text, "Pending") == 0) return "Pendiente";
   if (std::strcmp(text, "Permanenthold") == 0) return "Retención permanente";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN no aceptado";
@@ -1119,6 +1218,17 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noche";
   if (std::strcmp(text, "Timer") == 0) return "Temporizador";
   if (std::strcmp(text, "Confirm") == 0) return "Confirmar";
+  if (std::strcmp(text, "Flights") == 0) return "Vuelos";
+  if (std::strcmp(text, "Current in area") == 0) return "Ahora en la zona";
+  if (std::strcmp(text, "Entered area") == 0) return "Entraron en la zona";
+  if (std::strcmp(text, "Exited area") == 0) return "Salieron de la zona";
+  if (std::strcmp(text, "No flights") == 0) return "No hay vuelos";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Datos de vuelo no disponibles";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Avión desconocido";
+  if (std::strcmp(text, "Climbing") == 0) return "Ascendiendo";
+  if (std::strcmp(text, "Descending") == 0) return "Descendiendo";
+  if (std::strcmp(text, "Level") == 0) return "Nivelado";
+  if (std::strcmp(text, "On the ground") == 0) return "En tierra";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi de invitados";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "El Wi-Fi no ha cambiado";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Conéctate al punto de acceso WiFi";
@@ -1130,6 +1240,7 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Lluvia";
   if (std::strcmp(text, "Rain chance") == 0) return "Probabilidad de lluvia";
   if (std::strcmp(text, "Rainfall") == 0) return "Precipitación";
+  if (std::strcmp(text, "Precipitation") == 0) return "Precipitación";
   if (std::strcmp(text, "Wind") == 0) return "Viento";
   if (std::strcmp(text, "Air Pressure") == 0) return "Presión atmosférica";
   if (std::strcmp(text, "Visibility") == 0) return "Visibilidad";
@@ -1154,6 +1265,11 @@ inline const char *espcontrol_i18n_es(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Revisa este dispositivo en Home Assistant\npor una clave de cifrado o alerta de conexión";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Ajustes > Dispositivos y servicios\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Ahora";
+  if (std::strcmp(text, "Locked") == 0) return "Bloqueado";
+  if (std::strcmp(text, "Unlocked") == 0) return "Desbloqueado";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Sin agrupar";
+  if (std::strcmp(text, "Detected") == 0) return "Detectado";
+  if (std::strcmp(text, "Clear") == 0) return "Despejado";
   return text;
 }
 
@@ -1213,6 +1329,7 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Kuivaa";
   if (std::strcmp(text, "Dust") == 0) return "Pöly";
   if (std::strcmp(text, "Enter Pin") == 0) return "Syötä PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Tarkistetaan PIN";
   if (std::strcmp(text, "Error") == 0) return "Virhe";
   if (std::strcmp(text, "Exceptional") == 0) return "Poikkeuksellinen";
   if (std::strcmp(text, "Fan") == 0) return "Tuuletin";
@@ -1246,6 +1363,17 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Matala";
   if (std::strcmp(text, "Low target") == 0) return "Alaraja";
   if (std::strcmp(text, "Media Control") == 0) return "Median ohjaus";
+  if (std::strcmp(text, "Music") == 0) return "Musiikki";
+  if (std::strcmp(text, "Album") == 0) return "Albumi";
+  if (std::strcmp(text, "Artist") == 0) return "Artisti";
+  if (std::strcmp(text, "Channel") == 0) return "Kanava";
+  if (std::strcmp(text, "Episode") == 0) return "Jakso";
+  if (std::strcmp(text, "TV Show") == 0) return "TV-ohjelma";
+  if (std::strcmp(text, "Movie") == 0) return "Elokuva";
+  if (std::strcmp(text, "App") == 0) return "Sovellus";
+  if (std::strcmp(text, "Media Source") == 0) return "Medialähde";
+  if (std::strcmp(text, "Web URL") == 0) return "Verkko-osoite";
+  if (std::strcmp(text, "Custom") == 0) return "Mukautettu";
   if (std::strcmp(text, "Playlist") == 0) return "Soittolista";
   if (std::strcmp(text, "Cover Art") == 0) return "Kansikuva";
   if (std::strcmp(text, "Medium") == 0) return "Keskitaso";
@@ -1292,6 +1420,7 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Paikoin lumisadetta";
   if (std::strcmp(text, "Pause") == 0) return "Tauko";
   if (std::strcmp(text, "Paused") == 0) return "Keskeytetty";
+  if (std::strcmp(text, "Running") == 0) return "Käynnissä";
   if (std::strcmp(text, "Pending") == 0) return "Odottaa";
   if (std::strcmp(text, "Permanenthold") == 0) return "Pysyvä pito";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN-koodia ei hyväksytty";
@@ -1411,6 +1540,17 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Yö";
   if (std::strcmp(text, "Timer") == 0) return "Ajastin";
   if (std::strcmp(text, "Confirm") == 0) return "Vahvista";
+  if (std::strcmp(text, "Flights") == 0) return "Lennot";
+  if (std::strcmp(text, "Current in area") == 0) return "Nyt alueella";
+  if (std::strcmp(text, "Entered area") == 0) return "Saapuneet alueelle";
+  if (std::strcmp(text, "Exited area") == 0) return "Poistuneet alueelta";
+  if (std::strcmp(text, "No flights") == 0) return "Ei lentoja";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Lentotiedot eivät ole saatavilla";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Tuntematon kone";
+  if (std::strcmp(text, "Climbing") == 0) return "Nousee";
+  if (std::strcmp(text, "Descending") == 0) return "Laskee";
+  if (std::strcmp(text, "Level") == 0) return "Vaakalento";
+  if (std::strcmp(text, "On the ground") == 0) return "Maassa";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Vieras-Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wi-Fi ei muuttunut";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Yhdistä WiFi-tukiasemaan";
@@ -1422,6 +1562,8 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Sade";
   if (std::strcmp(text, "Rain chance") == 0) return "Sateen todennäköisyys";
   if (std::strcmp(text, "Rainfall") == 0) return "Sademäärä";
+  if (std::strcmp(text, "Precipitation") == 0) return "Sade";
+  if (std::strcmp(text, "Temp.") == 0) return "Lämpöt.";
   if (std::strcmp(text, "Wind") == 0) return "Tuuli";
   if (std::strcmp(text, "Air Pressure") == 0) return "Ilmanpaine";
   if (std::strcmp(text, "Visibility") == 0) return "Näkyvyys";
@@ -1446,6 +1588,11 @@ inline const char *espcontrol_i18n_fi(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Tarkista tämä laite Home Assistantissa\nsalausavaimen tai yhteysilmoituksen varalta";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Asetukset > Laitteet ja palvelut\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Nyt";
+  if (std::strcmp(text, "Locked") == 0) return "Lukittu";
+  if (std::strcmp(text, "Unlocked") == 0) return "Avattu";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Ryhmittämätön";
+  if (std::strcmp(text, "Detected") == 0) return "Havaittu";
+  if (std::strcmp(text, "Clear") == 0) return "Vapaa";
   return text;
 }
 
@@ -1500,6 +1647,7 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Déshumidification";
   if (std::strcmp(text, "Dust") == 0) return "Poussière";
   if (std::strcmp(text, "Enter Pin") == 0) return "Saisir le PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Vérification du PIN";
   if (std::strcmp(text, "Error") == 0) return "Erreur";
   if (std::strcmp(text, "Exceptional") == 0) return "Exceptionnel";
   if (std::strcmp(text, "Fan") == 0) return "Ventilateur";
@@ -1534,6 +1682,17 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Cible basse";
   if (std::strcmp(text, "Media") == 0) return "Média";
   if (std::strcmp(text, "Media Control") == 0) return "Contrôle multimédia";
+  if (std::strcmp(text, "Music") == 0) return "Musique";
+  if (std::strcmp(text, "Artist") == 0) return "Artiste";
+  if (std::strcmp(text, "Channel") == 0) return "Chaîne";
+  if (std::strcmp(text, "Episode") == 0) return "Épisode";
+  if (std::strcmp(text, "TV Show") == 0) return "Série TV";
+  if (std::strcmp(text, "Video") == 0) return "Vidéo";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Application";
+  if (std::strcmp(text, "Media Source") == 0) return "Source multimédia";
+  if (std::strcmp(text, "Web URL") == 0) return "Adresse web";
+  if (std::strcmp(text, "Custom") == 0) return "Personnalisé";
   if (std::strcmp(text, "Playlist") == 0) return "Liste de lecture";
   if (std::strcmp(text, "Cover Art") == 0) return "Pochette";
   if (std::strcmp(text, "Medium") == 0) return "Moyen";
@@ -1575,6 +1734,7 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Partly Snow And Rain") == 0) return "Neige et pluie éparses";
   if (std::strcmp(text, "Partly Snowy") == 0) return "Partiellement neigeux";
   if (std::strcmp(text, "Paused") == 0) return "En pause";
+  if (std::strcmp(text, "Running") == 0) return "En cours";
   if (std::strcmp(text, "Pending") == 0) return "En attente";
   if (std::strcmp(text, "Permanenthold") == 0) return "Maintien permanent";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN refusé";
@@ -1693,6 +1853,17 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Nuit";
   if (std::strcmp(text, "Timer") == 0) return "Minuteur";
   if (std::strcmp(text, "Confirm") == 0) return "Confirmer";
+  if (std::strcmp(text, "Flights") == 0) return "Vols";
+  if (std::strcmp(text, "Current in area") == 0) return "Dans la zone";
+  if (std::strcmp(text, "Entered area") == 0) return "Entrés dans la zone";
+  if (std::strcmp(text, "Exited area") == 0) return "Sortis de la zone";
+  if (std::strcmp(text, "No flights") == 0) return "Aucun vol";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Données de vol indisponibles";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Avion inconnu";
+  if (std::strcmp(text, "Climbing") == 0) return "En montée";
+  if (std::strcmp(text, "Descending") == 0) return "En descente";
+  if (std::strcmp(text, "Level") == 0) return "En palier";
+  if (std::strcmp(text, "On the ground") == 0) return "Au sol";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi invité";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Le Wi-Fi n’a pas changé";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Connectez-vous au point d’accès WiFi";
@@ -1704,6 +1875,7 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Pluie";
   if (std::strcmp(text, "Rain chance") == 0) return "Risque de pluie";
   if (std::strcmp(text, "Rainfall") == 0) return "Précipitations";
+  if (std::strcmp(text, "Precipitation") == 0) return "Précipitations";
   if (std::strcmp(text, "Wind") == 0) return "Vent";
   if (std::strcmp(text, "Air Pressure") == 0) return "Pression atmosphérique";
   if (std::strcmp(text, "Visibility") == 0) return "Visibilité";
@@ -1728,6 +1900,11 @@ inline const char *espcontrol_i18n_fr(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Vérifiez cet appareil dans Home Assistant\npour une clé de chiffrement ou une alerte de connexion";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Paramètres > Appareils et services\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Actuellement";
+  if (std::strcmp(text, "Locked") == 0) return "Verrouillé";
+  if (std::strcmp(text, "Unlocked") == 0) return "Déverrouillé";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Non groupé";
+  if (std::strcmp(text, "Detected") == 0) return "Détecté";
+  if (std::strcmp(text, "Clear") == 0) return "Libre";
   return text;
 }
 
@@ -1787,6 +1964,7 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "מייבש";
   if (std::strcmp(text, "Dust") == 0) return "אבק";
   if (std::strcmp(text, "Enter Pin") == 0) return "הזינו קוד";
+  if (std::strcmp(text, "Checking PIN") == 0) return "בדיקת קוד PIN";
   if (std::strcmp(text, "Error") == 0) return "שגיאה";
   if (std::strcmp(text, "Exceptional") == 0) return "חריג";
   if (std::strcmp(text, "Fan") == 0) return "מאוורר";
@@ -1821,6 +1999,19 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "יעד תחתון";
   if (std::strcmp(text, "Media") == 0) return "מדיה";
   if (std::strcmp(text, "Media Control") == 0) return "בקרת מדיה";
+  if (std::strcmp(text, "Music") == 0) return "מוזיקה";
+  if (std::strcmp(text, "Album") == 0) return "אלבום";
+  if (std::strcmp(text, "Artist") == 0) return "אמן";
+  if (std::strcmp(text, "Channel") == 0) return "ערוץ";
+  if (std::strcmp(text, "Episode") == 0) return "פרק";
+  if (std::strcmp(text, "Podcast") == 0) return "פודקאסט";
+  if (std::strcmp(text, "TV Show") == 0) return "תוכנית טלוויזיה";
+  if (std::strcmp(text, "Video") == 0) return "וידאו";
+  if (std::strcmp(text, "Movie") == 0) return "סרט";
+  if (std::strcmp(text, "App") == 0) return "יישום";
+  if (std::strcmp(text, "Media Source") == 0) return "מקור מדיה";
+  if (std::strcmp(text, "Web URL") == 0) return "כתובת אינטרנט";
+  if (std::strcmp(text, "Custom") == 0) return "מותאם אישית";
   if (std::strcmp(text, "Playlist") == 0) return "רשימת השמעה";
   if (std::strcmp(text, "Cover Art") == 0) return "עטיפת אלבום";
   if (std::strcmp(text, "Medium") == 0) return "בינוני";
@@ -1867,6 +2058,7 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "שלג מקומי";
   if (std::strcmp(text, "Pause") == 0) return "השהיה";
   if (std::strcmp(text, "Paused") == 0) return "מושהה";
+  if (std::strcmp(text, "Running") == 0) return "פועל";
   if (std::strcmp(text, "Pending") == 0) return "בהמתנה";
   if (std::strcmp(text, "Permanenthold") == 0) return "קיבוע תמידי";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "הקוד לא התקבל";
@@ -1987,6 +2179,17 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "לילה";
   if (std::strcmp(text, "Timer") == 0) return "טיימר";
   if (std::strcmp(text, "Confirm") == 0) return "לאישור";
+  if (std::strcmp(text, "Flights") == 0) return "טיסות";
+  if (std::strcmp(text, "Current in area") == 0) return "כעת באזור";
+  if (std::strcmp(text, "Entered area") == 0) return "נכנסו לאזור";
+  if (std::strcmp(text, "Exited area") == 0) return "יצאו מהאזור";
+  if (std::strcmp(text, "No flights") == 0) return "אין טיסות";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "נתוני טיסה אינם זמינים";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "מטוס לא ידוע";
+  if (std::strcmp(text, "Climbing") == 0) return "מטפס";
+  if (std::strcmp(text, "Descending") == 0) return "יורד";
+  if (std::strcmp(text, "Level") == 0) return "בגובה קבוע";
+  if (std::strcmp(text, "On the ground") == 0) return "על הקרקע";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "רשת אורחים";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "מצב ה-WiFi לא השתנה";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "התחברו לנקודת הגישה של WiFi";
@@ -1998,6 +2201,8 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "גשם";
   if (std::strcmp(text, "Rain chance") == 0) return "סיכוי לגשם";
   if (std::strcmp(text, "Rainfall") == 0) return "כמות משקעים";
+  if (std::strcmp(text, "Precipitation") == 0) return "משקעים";
+  if (std::strcmp(text, "Temp.") == 0) return "טמפ׳";
   if (std::strcmp(text, "Wind") == 0) return "רוח";
   if (std::strcmp(text, "Air Pressure") == 0) return "לחץ אוויר";
   if (std::strcmp(text, "Visibility") == 0) return "ראות";
@@ -2022,6 +2227,11 @@ inline const char *espcontrol_i18n_he(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "בדקו את המכשיר ב-Home Assistant\nלאיתור מפתח הצפנה או התראת חיבור";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "הגדרות > מכשירים ושירותים\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "כעת";
+  if (std::strcmp(text, "Locked") == 0) return "נעול";
+  if (std::strcmp(text, "Unlocked") == 0) return "לא נעול";
+  if (std::strcmp(text, "Ungrouped") == 0) return "לא מקובץ";
+  if (std::strcmp(text, "Detected") == 0) return "זוהה";
+  if (std::strcmp(text, "Clear") == 0) return "פנוי";
   return text;
 }
 
@@ -2081,6 +2291,7 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Szárítás folyamatban";
   if (std::strcmp(text, "Dust") == 0) return "Por";
   if (std::strcmp(text, "Enter Pin") == 0) return "PIN megadása";
+  if (std::strcmp(text, "Checking PIN") == 0) return "PIN ellenőrzése";
   if (std::strcmp(text, "Error") == 0) return "Hiba";
   if (std::strcmp(text, "Exceptional") == 0) return "Rendkívüli";
   if (std::strcmp(text, "Fan") == 0) return "Ventilátor";
@@ -2115,6 +2326,17 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Alacsony célérték";
   if (std::strcmp(text, "Media") == 0) return "Média";
   if (std::strcmp(text, "Media Control") == 0) return "Médiavezérlés";
+  if (std::strcmp(text, "Music") == 0) return "Zene";
+  if (std::strcmp(text, "Artist") == 0) return "Előadó";
+  if (std::strcmp(text, "Channel") == 0) return "Csatorna";
+  if (std::strcmp(text, "Episode") == 0) return "Epizód";
+  if (std::strcmp(text, "TV Show") == 0) return "Tévéműsor";
+  if (std::strcmp(text, "Video") == 0) return "Videó";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Alkalmazás";
+  if (std::strcmp(text, "Media Source") == 0) return "Médiaforrás";
+  if (std::strcmp(text, "Web URL") == 0) return "Webcím";
+  if (std::strcmp(text, "Custom") == 0) return "Egyéni";
   if (std::strcmp(text, "Playlist") == 0) return "Lejátszási lista";
   if (std::strcmp(text, "Cover Art") == 0) return "Albumborító";
   if (std::strcmp(text, "Medium") == 0) return "Közepes";
@@ -2159,6 +2381,7 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Helyenként havazás";
   if (std::strcmp(text, "Pause") == 0) return "Szünet";
   if (std::strcmp(text, "Paused") == 0) return "Szüneteltetve";
+  if (std::strcmp(text, "Running") == 0) return "Fut";
   if (std::strcmp(text, "Pending") == 0) return "Függőben";
   if (std::strcmp(text, "Permanenthold") == 0) return "Állandó tartás";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "A PIN nem lett elfogadva";
@@ -2279,6 +2502,17 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Éjszaka";
   if (std::strcmp(text, "Timer") == 0) return "Időzítő";
   if (std::strcmp(text, "Confirm") == 0) return "Megerősítés";
+  if (std::strcmp(text, "Flights") == 0) return "Járatok";
+  if (std::strcmp(text, "Current in area") == 0) return "Jelenleg a területen";
+  if (std::strcmp(text, "Entered area") == 0) return "Beléptek a területre";
+  if (std::strcmp(text, "Exited area") == 0) return "Elhagyták a területet";
+  if (std::strcmp(text, "No flights") == 0) return "Nincsenek járatok";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "A járatadatok nem érhetők el";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Ismeretlen repülőgép";
+  if (std::strcmp(text, "Climbing") == 0) return "Emelkedik";
+  if (std::strcmp(text, "Descending") == 0) return "Süllyed";
+  if (std::strcmp(text, "Level") == 0) return "Vízszintes";
+  if (std::strcmp(text, "On the ground") == 0) return "A földön";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Vendég Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "A Wi-Fi állapota nem változott";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Csatlakozzon a WiFi-hotspothoz";
@@ -2290,6 +2524,8 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Eső";
   if (std::strcmp(text, "Rain chance") == 0) return "Eső valószínűsége";
   if (std::strcmp(text, "Rainfall") == 0) return "Csapadék";
+  if (std::strcmp(text, "Precipitation") == 0) return "Csapadék";
+  if (std::strcmp(text, "Temp.") == 0) return "Hőm.";
   if (std::strcmp(text, "Wind") == 0) return "Szél";
   if (std::strcmp(text, "Air Pressure") == 0) return "Légnyomás";
   if (std::strcmp(text, "Visibility") == 0) return "Látótávolság";
@@ -2314,6 +2550,11 @@ inline const char *espcontrol_i18n_hu(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Ellenőrizze ezt az eszközt a Home Assistantban:\ntitkosítási kulcs vagy kapcsolati figyelmeztetés";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Beállítások > Eszközök és szolgáltatások\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Jelenleg";
+  if (std::strcmp(text, "Locked") == 0) return "Zárva";
+  if (std::strcmp(text, "Unlocked") == 0) return "Nyitva";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Nincs csoportban";
+  if (std::strcmp(text, "Detected") == 0) return "Észlelve";
+  if (std::strcmp(text, "Clear") == 0) return "Szabad";
   return text;
 }
 
@@ -2371,6 +2612,7 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Deumidificazione";
   if (std::strcmp(text, "Dust") == 0) return "Polvere";
   if (std::strcmp(text, "Enter Pin") == 0) return "Inserisci PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Verifica PIN";
   if (std::strcmp(text, "Error") == 0) return "Errore";
   if (std::strcmp(text, "Exceptional") == 0) return "Eccezionale";
   if (std::strcmp(text, "Fan") == 0) return "Ventola";
@@ -2404,6 +2646,15 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Basso";
   if (std::strcmp(text, "Low target") == 0) return "Target basso";
   if (std::strcmp(text, "Media Control") == 0) return "Controllo multimediale";
+  if (std::strcmp(text, "Music") == 0) return "Musica";
+  if (std::strcmp(text, "Artist") == 0) return "Artista";
+  if (std::strcmp(text, "Channel") == 0) return "Canale";
+  if (std::strcmp(text, "Episode") == 0) return "Episodio";
+  if (std::strcmp(text, "TV Show") == 0) return "Serie TV";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Sorgente multimediale";
+  if (std::strcmp(text, "Web URL") == 0) return "Indirizzo web";
+  if (std::strcmp(text, "Custom") == 0) return "Personalizzato";
   if (std::strcmp(text, "Cover Art") == 0) return "Copertina";
   if (std::strcmp(text, "Medium") == 0) return "Medio";
   if (std::strcmp(text, "Mode") == 0) return "Modalità";
@@ -2448,6 +2699,7 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Neve a tratti";
   if (std::strcmp(text, "Pause") == 0) return "Pausa";
   if (std::strcmp(text, "Paused") == 0) return "In pausa";
+  if (std::strcmp(text, "Running") == 0) return "In corso";
   if (std::strcmp(text, "Pending") == 0) return "In attesa";
   if (std::strcmp(text, "Permanenthold") == 0) return "Fisso";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN non accettato";
@@ -2564,6 +2816,17 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Daytime") == 0) return "Giorno";
   if (std::strcmp(text, "Nighttime") == 0) return "Notte";
   if (std::strcmp(text, "Confirm") == 0) return "Confermare";
+  if (std::strcmp(text, "Flights") == 0) return "Voli";
+  if (std::strcmp(text, "Current in area") == 0) return "Ora nell’area";
+  if (std::strcmp(text, "Entered area") == 0) return "Entrati nell’area";
+  if (std::strcmp(text, "Exited area") == 0) return "Usciti dall’area";
+  if (std::strcmp(text, "No flights") == 0) return "Nessun volo";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Dati di volo non disponibili";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Aereo sconosciuto";
+  if (std::strcmp(text, "Climbing") == 0) return "In salita";
+  if (std::strcmp(text, "Descending") == 0) return "In discesa";
+  if (std::strcmp(text, "Level") == 0) return "In quota";
+  if (std::strcmp(text, "On the ground") == 0) return "A terra";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi ospiti";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Il Wi-Fi non è cambiato";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Connettiti all’hotspot WiFi";
@@ -2575,6 +2838,7 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Pioggia";
   if (std::strcmp(text, "Rain chance") == 0) return "Probabilità di pioggia";
   if (std::strcmp(text, "Rainfall") == 0) return "Precipitazioni";
+  if (std::strcmp(text, "Precipitation") == 0) return "Precipitazioni";
   if (std::strcmp(text, "Wind") == 0) return "Vento";
   if (std::strcmp(text, "Air Pressure") == 0) return "Pressione atmosferica";
   if (std::strcmp(text, "Visibility") == 0) return "Visibilità";
@@ -2599,6 +2863,11 @@ inline const char *espcontrol_i18n_it(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Controlla questo dispositivo in Home Assistant\nper una chiave di crittografia o un avviso di connessione";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Impostazioni > Dispositivi e servizi\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Attualmente";
+  if (std::strcmp(text, "Locked") == 0) return "Bloccato";
+  if (std::strcmp(text, "Unlocked") == 0) return "Sbloccato";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Non raggruppato";
+  if (std::strcmp(text, "Detected") == 0) return "Rilevato";
+  if (std::strcmp(text, "Clear") == 0) return "Libero";
   return text;
 }
 
@@ -2655,6 +2924,7 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Tørker";
   if (std::strcmp(text, "Dust") == 0) return "Støv";
   if (std::strcmp(text, "Enter Pin") == 0) return "Skriv inn PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Sjekker PIN";
   if (std::strcmp(text, "Error") == 0) return "Feil";
   if (std::strcmp(text, "Exceptional") == 0) return "Eksepsjonelt";
   if (std::strcmp(text, "Fan") == 0) return "Vifte";
@@ -2688,6 +2958,14 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Lav";
   if (std::strcmp(text, "Low target") == 0) return "Lavt mål";
   if (std::strcmp(text, "Media Control") == 0) return "Mediekontroll";
+  if (std::strcmp(text, "Music") == 0) return "Musikk";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "Podcast") == 0) return "Podkast";
+  if (std::strcmp(text, "TV Show") == 0) return "TV-serie";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Mediekilde";
+  if (std::strcmp(text, "Web URL") == 0) return "Nettadresse";
+  if (std::strcmp(text, "Custom") == 0) return "Egendefinert";
   if (std::strcmp(text, "Playlist") == 0) return "Spilleliste";
   if (std::strcmp(text, "Cover Art") == 0) return "Albumomslag";
   if (std::strcmp(text, "Medium") == 0) return "Middels";
@@ -2733,6 +3011,7 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Partly Snow And Rain") == 0) return "Delvis snø og regn";
   if (std::strcmp(text, "Partly Snowy") == 0) return "Delvis snø";
   if (std::strcmp(text, "Paused") == 0) return "Pauset";
+  if (std::strcmp(text, "Running") == 0) return "Kjører";
   if (std::strcmp(text, "Pending") == 0) return "Venter";
   if (std::strcmp(text, "Permanenthold") == 0) return "Permanent holding";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN ble ikke godtatt";
@@ -2851,6 +3130,17 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Nattetid";
   if (std::strcmp(text, "Timer") == 0) return "Tidtaker";
   if (std::strcmp(text, "Confirm") == 0) return "Bekreft";
+  if (std::strcmp(text, "Flights") == 0) return "Fly";
+  if (std::strcmp(text, "Current in area") == 0) return "I området nå";
+  if (std::strcmp(text, "Entered area") == 0) return "Kommet inn i området";
+  if (std::strcmp(text, "Exited area") == 0) return "Forlatt området";
+  if (std::strcmp(text, "No flights") == 0) return "Ingen flyvninger";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Flydata er ikke tilgjengelig";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Ukjent fly";
+  if (std::strcmp(text, "Climbing") == 0) return "Stiger";
+  if (std::strcmp(text, "Descending") == 0) return "Synker";
+  if (std::strcmp(text, "Level") == 0) return "Vannrett";
+  if (std::strcmp(text, "On the ground") == 0) return "På bakken";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Gjeste-Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wi-Fi ble ikke endret";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Koble til WiFi-hotspotet";
@@ -2862,6 +3152,7 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Regn";
   if (std::strcmp(text, "Rain chance") == 0) return "Sjanse for regn";
   if (std::strcmp(text, "Rainfall") == 0) return "Nedbør";
+  if (std::strcmp(text, "Precipitation") == 0) return "Nedbør";
   if (std::strcmp(text, "Wind") == 0) return "Vind";
   if (std::strcmp(text, "Air Pressure") == 0) return "Lufttrykk";
   if (std::strcmp(text, "Visibility") == 0) return "Sikt";
@@ -2886,6 +3177,11 @@ inline const char *espcontrol_i18n_nb(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Sjekk denne enheten i Home Assistant\nfor en krypteringsnøkkel eller et tilkoblingsvarsel";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Innstillinger > Enheter og tjenester\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Nå";
+  if (std::strcmp(text, "Locked") == 0) return "Låst";
+  if (std::strcmp(text, "Unlocked") == 0) return "Låst opp";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Ikke gruppert";
+  if (std::strcmp(text, "Detected") == 0) return "Registrert";
+  if (std::strcmp(text, "Clear") == 0) return "Klart";
   return text;
 }
 
@@ -2944,6 +3240,7 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Drogen";
   if (std::strcmp(text, "Dust") == 0) return "Stof";
   if (std::strcmp(text, "Enter Pin") == 0) return "Voer pincode in";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Pincode controleren";
   if (std::strcmp(text, "Error") == 0) return "Fout";
   if (std::strcmp(text, "Exceptional") == 0) return "Uitzonderlijk";
   if (std::strcmp(text, "Fan") == 0) return "Ventilator";
@@ -2977,6 +3274,15 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Laag";
   if (std::strcmp(text, "Low target") == 0) return "Laag doel";
   if (std::strcmp(text, "Media Control") == 0) return "Mediabediening";
+  if (std::strcmp(text, "Music") == 0) return "Muziek";
+  if (std::strcmp(text, "Artist") == 0) return "Artiest";
+  if (std::strcmp(text, "Channel") == 0) return "Kanaal";
+  if (std::strcmp(text, "Episode") == 0) return "Aflevering";
+  if (std::strcmp(text, "TV Show") == 0) return "Tv-serie";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Mediabron";
+  if (std::strcmp(text, "Web URL") == 0) return "Webadres";
+  if (std::strcmp(text, "Custom") == 0) return "Aangepast";
   if (std::strcmp(text, "Playlist") == 0) return "Afspeellijst";
   if (std::strcmp(text, "Cover Art") == 0) return "Albumhoes";
   if (std::strcmp(text, "Medium") == 0) return "Gemiddeld";
@@ -3023,6 +3329,7 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Plaatselijk sneeuw";
   if (std::strcmp(text, "Pause") == 0) return "Pauze";
   if (std::strcmp(text, "Paused") == 0) return "Gepauzeerd";
+  if (std::strcmp(text, "Running") == 0) return "Actief";
   if (std::strcmp(text, "Pending") == 0) return "In afwachting";
   if (std::strcmp(text, "Permanenthold") == 0) return "Permanent vasthouden";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "Pincode is niet geaccepteerd";
@@ -3138,6 +3445,17 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Daytime") == 0) return "Overdag";
   if (std::strcmp(text, "Nighttime") == 0) return "Nacht";
   if (std::strcmp(text, "Confirm") == 0) return "Bevestigen";
+  if (std::strcmp(text, "Flights") == 0) return "Vluchten";
+  if (std::strcmp(text, "Current in area") == 0) return "Nu in het gebied";
+  if (std::strcmp(text, "Entered area") == 0) return "Gebied binnengekomen";
+  if (std::strcmp(text, "Exited area") == 0) return "Gebied verlaten";
+  if (std::strcmp(text, "No flights") == 0) return "Geen vluchten";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Vluchtgegevens niet beschikbaar";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Onbekend vliegtuig";
+  if (std::strcmp(text, "Climbing") == 0) return "Stijgend";
+  if (std::strcmp(text, "Descending") == 0) return "Dalend";
+  if (std::strcmp(text, "Level") == 0) return "Horizontaal";
+  if (std::strcmp(text, "On the ground") == 0) return "Aan de grond";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Gastwifi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wifi is niet gewijzigd";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Maak verbinding met de WiFi-hotspot";
@@ -3149,6 +3467,7 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Regen";
   if (std::strcmp(text, "Rain chance") == 0) return "Kans op regen";
   if (std::strcmp(text, "Rainfall") == 0) return "Neerslag";
+  if (std::strcmp(text, "Precipitation") == 0) return "Neerslag";
   if (std::strcmp(text, "Air Pressure") == 0) return "Luchtdruk";
   if (std::strcmp(text, "Visibility") == 0) return "Zicht";
   if (std::strcmp(text, "Humidity") == 0) return "Luchtvochtigheid";
@@ -3171,6 +3490,11 @@ inline const char *espcontrol_i18n_nl(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Controleer dit apparaat in Home Assistant\nop een encryptiesleutel of verbindingsmelding";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Instellingen > Apparaten & diensten\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Momenteel";
+  if (std::strcmp(text, "Locked") == 0) return "Vergrendeld";
+  if (std::strcmp(text, "Unlocked") == 0) return "Ontgrendeld";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Niet gegroepeerd";
+  if (std::strcmp(text, "Detected") == 0) return "Gedetecteerd";
+  if (std::strcmp(text, "Clear") == 0) return "Vrij";
   return text;
 }
 
@@ -3227,6 +3551,7 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Osusza";
   if (std::strcmp(text, "Dust") == 0) return "Pył";
   if (std::strcmp(text, "Enter Pin") == 0) return "Wpisz PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Sprawdzanie PIN-u";
   if (std::strcmp(text, "Error") == 0) return "Błąd";
   if (std::strcmp(text, "Exceptional") == 0) return "Wyjątkowe";
   if (std::strcmp(text, "Fan") == 0) return "Wentylator";
@@ -3260,6 +3585,17 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Niski";
   if (std::strcmp(text, "Low target") == 0) return "Niski cel";
   if (std::strcmp(text, "Media Control") == 0) return "Sterowanie multimediami";
+  if (std::strcmp(text, "Music") == 0) return "Muzyka";
+  if (std::strcmp(text, "Artist") == 0) return "Wykonawca";
+  if (std::strcmp(text, "Channel") == 0) return "Kanał";
+  if (std::strcmp(text, "Episode") == 0) return "Odcinek";
+  if (std::strcmp(text, "TV Show") == 0) return "Program telewizyjny";
+  if (std::strcmp(text, "Video") == 0) return "Wideo";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Aplikacja";
+  if (std::strcmp(text, "Media Source") == 0) return "Źródło multimediów";
+  if (std::strcmp(text, "Web URL") == 0) return "Adres WWW";
+  if (std::strcmp(text, "Custom") == 0) return "Niestandardowe";
   if (std::strcmp(text, "Playlist") == 0) return "Playlista";
   if (std::strcmp(text, "Cover Art") == 0) return "Okładka";
   if (std::strcmp(text, "Medium") == 0) return "Średni";
@@ -3306,6 +3642,7 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Częściowo śnieżnie";
   if (std::strcmp(text, "Pause") == 0) return "Pauza";
   if (std::strcmp(text, "Paused") == 0) return "Wstrzymane";
+  if (std::strcmp(text, "Running") == 0) return "W toku";
   if (std::strcmp(text, "Pending") == 0) return "Oczekujące";
   if (std::strcmp(text, "Permanenthold") == 0) return "Stałe podtrzymanie";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN nie został zaakceptowany";
@@ -3424,6 +3761,17 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noc";
   if (std::strcmp(text, "Timer") == 0) return "Minutnik";
   if (std::strcmp(text, "Confirm") == 0) return "Potwierdzić";
+  if (std::strcmp(text, "Flights") == 0) return "Loty";
+  if (std::strcmp(text, "Current in area") == 0) return "Obecnie w obszarze";
+  if (std::strcmp(text, "Entered area") == 0) return "Wleciały do obszaru";
+  if (std::strcmp(text, "Exited area") == 0) return "Wyleciały z obszaru";
+  if (std::strcmp(text, "No flights") == 0) return "Brak lotów";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Dane lotów niedostępne";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Nieznany samolot";
+  if (std::strcmp(text, "Climbing") == 0) return "Wznosi się";
+  if (std::strcmp(text, "Descending") == 0) return "Zniża się";
+  if (std::strcmp(text, "Level") == 0) return "Lot poziomy";
+  if (std::strcmp(text, "On the ground") == 0) return "Na ziemi";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi dla gości";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Stan Wi-Fi nie zmienił się";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Połącz się z hotspotem WiFi";
@@ -3435,6 +3783,7 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Deszcz";
   if (std::strcmp(text, "Rain chance") == 0) return "Prawdopodobieństwo deszczu";
   if (std::strcmp(text, "Rainfall") == 0) return "Opady";
+  if (std::strcmp(text, "Precipitation") == 0) return "Opady";
   if (std::strcmp(text, "Wind") == 0) return "Wiatr";
   if (std::strcmp(text, "Air Pressure") == 0) return "Ciśnienie atmosferyczne";
   if (std::strcmp(text, "Visibility") == 0) return "Widoczność";
@@ -3459,6 +3808,11 @@ inline const char *espcontrol_i18n_pl(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Sprawdź to urządzenie w Home Assistant:\nklucz szyfrowania lub alert połączenia";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Ustawienia > Urządzenia i usługi\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Obecnie";
+  if (std::strcmp(text, "Locked") == 0) return "Zablokowany";
+  if (std::strcmp(text, "Unlocked") == 0) return "Odblokowany";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Bez grupy";
+  if (std::strcmp(text, "Detected") == 0) return "Wykryto";
+  if (std::strcmp(text, "Clear") == 0) return "Brak obecności";
   return text;
 }
 
@@ -3515,6 +3869,7 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Secando";
   if (std::strcmp(text, "Dust") == 0) return "Poeira";
   if (std::strcmp(text, "Enter Pin") == 0) return "Inserir PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Verificando PIN";
   if (std::strcmp(text, "Error") == 0) return "Erro";
   if (std::strcmp(text, "Exceptional") == 0) return "Excepcional";
   if (std::strcmp(text, "Fan") == 0) return "Ventilador";
@@ -3549,6 +3904,18 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Alvo baixo";
   if (std::strcmp(text, "Media") == 0) return "Mídia";
   if (std::strcmp(text, "Media Control") == 0) return "Controle de mídia";
+  if (std::strcmp(text, "Music") == 0) return "Música";
+  if (std::strcmp(text, "Album") == 0) return "Álbum";
+  if (std::strcmp(text, "Artist") == 0) return "Artista";
+  if (std::strcmp(text, "Channel") == 0) return "Canal";
+  if (std::strcmp(text, "Episode") == 0) return "Episódio";
+  if (std::strcmp(text, "TV Show") == 0) return "Programa de TV";
+  if (std::strcmp(text, "Video") == 0) return "Vídeo";
+  if (std::strcmp(text, "Movie") == 0) return "Filme";
+  if (std::strcmp(text, "App") == 0) return "Aplicativo";
+  if (std::strcmp(text, "Media Source") == 0) return "Fonte de mídia";
+  if (std::strcmp(text, "Web URL") == 0) return "Endereço web";
+  if (std::strcmp(text, "Custom") == 0) return "Personalizado";
   if (std::strcmp(text, "Playlist") == 0) return "Lista de reprodução";
   if (std::strcmp(text, "Cover Art") == 0) return "Capa do álbum";
   if (std::strcmp(text, "Medium") == 0) return "Médio";
@@ -3595,6 +3962,7 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(text, "Pause") == 0) return "Pausa";
   if (std::strcmp(text, "Paused") == 0) return "Pausado";
+  if (std::strcmp(text, "Running") == 0) return "Em andamento";
   if (std::strcmp(text, "Pending") == 0) return "Pendente";
   if (std::strcmp(text, "Permanenthold") == 0) return "Retenção permanente";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN não aceito";
@@ -3713,6 +4081,17 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noite";
   if (std::strcmp(text, "Timer") == 0) return "Temporizador";
   if (std::strcmp(text, "Confirm") == 0) return "Confirmar";
+  if (std::strcmp(text, "Flights") == 0) return "Voos";
+  if (std::strcmp(text, "Current in area") == 0) return "Agora na área";
+  if (std::strcmp(text, "Entered area") == 0) return "Entraram na área";
+  if (std::strcmp(text, "Exited area") == 0) return "Saíram da área";
+  if (std::strcmp(text, "No flights") == 0) return "Nenhum voo";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Dados de voo indisponíveis";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Aeronave desconhecida";
+  if (std::strcmp(text, "Climbing") == 0) return "Subindo";
+  if (std::strcmp(text, "Descending") == 0) return "Descendo";
+  if (std::strcmp(text, "Level") == 0) return "Nivelado";
+  if (std::strcmp(text, "On the ground") == 0) return "No solo";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi de convidados";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "O Wi-Fi não mudou";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Conecte-se ao ponto de acesso WiFi";
@@ -3724,6 +4103,7 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Chuva";
   if (std::strcmp(text, "Rain chance") == 0) return "Probabilidade de chuva";
   if (std::strcmp(text, "Rainfall") == 0) return "Precipitação";
+  if (std::strcmp(text, "Precipitation") == 0) return "Precipitação";
   if (std::strcmp(text, "Wind") == 0) return "Vento";
   if (std::strcmp(text, "Air Pressure") == 0) return "Pressão atmosférica";
   if (std::strcmp(text, "Visibility") == 0) return "Visibilidade";
@@ -3748,6 +4128,11 @@ inline const char *espcontrol_i18n_pt_br(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Verifique este dispositivo no Home Assistant\nquanto a uma chave de criptografia ou alerta de conexão";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Configurações > Dispositivos e serviços\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Agora";
+  if (std::strcmp(text, "Locked") == 0) return "Trancado";
+  if (std::strcmp(text, "Unlocked") == 0) return "Destrancado";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Sem grupo";
+  if (std::strcmp(text, "Detected") == 0) return "Detectado";
+  if (std::strcmp(text, "Clear") == 0) return "Livre";
   return text;
 }
 
@@ -3805,6 +4190,7 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "A secar";
   if (std::strcmp(text, "Dust") == 0) return "Pó";
   if (std::strcmp(text, "Enter Pin") == 0) return "Introduzir PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "A verificar PIN";
   if (std::strcmp(text, "Error") == 0) return "Erro";
   if (std::strcmp(text, "Exceptional") == 0) return "Excecional";
   if (std::strcmp(text, "Fan") == 0) return "Ventoinha";
@@ -3839,6 +4225,18 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Alvo baixo";
   if (std::strcmp(text, "Media") == 0) return "Multimédia";
   if (std::strcmp(text, "Media Control") == 0) return "Controlo multimédia";
+  if (std::strcmp(text, "Music") == 0) return "Música";
+  if (std::strcmp(text, "Album") == 0) return "Álbum";
+  if (std::strcmp(text, "Artist") == 0) return "Artista";
+  if (std::strcmp(text, "Channel") == 0) return "Canal";
+  if (std::strcmp(text, "Episode") == 0) return "Episódio";
+  if (std::strcmp(text, "TV Show") == 0) return "Programa de televisão";
+  if (std::strcmp(text, "Video") == 0) return "Vídeo";
+  if (std::strcmp(text, "Movie") == 0) return "Filme";
+  if (std::strcmp(text, "App") == 0) return "Aplicação";
+  if (std::strcmp(text, "Media Source") == 0) return "Fonte multimédia";
+  if (std::strcmp(text, "Web URL") == 0) return "Endereço web";
+  if (std::strcmp(text, "Custom") == 0) return "Personalizado";
   if (std::strcmp(text, "Playlist") == 0) return "Lista de reprodução";
   if (std::strcmp(text, "Cover Art") == 0) return "Capa do álbum";
   if (std::strcmp(text, "Medium") == 0) return "Médio";
@@ -3885,6 +4283,7 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(text, "Pause") == 0) return "Pausa";
   if (std::strcmp(text, "Paused") == 0) return "Em pausa";
+  if (std::strcmp(text, "Running") == 0) return "Em execução";
   if (std::strcmp(text, "Pending") == 0) return "Pendente";
   if (std::strcmp(text, "Permanenthold") == 0) return "Retenção permanente";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN não aceite";
@@ -4003,6 +4402,17 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noite";
   if (std::strcmp(text, "Timer") == 0) return "Temporizador";
   if (std::strcmp(text, "Confirm") == 0) return "Confirmar";
+  if (std::strcmp(text, "Flights") == 0) return "Voos";
+  if (std::strcmp(text, "Current in area") == 0) return "Agora na área";
+  if (std::strcmp(text, "Entered area") == 0) return "Entraram na área";
+  if (std::strcmp(text, "Exited area") == 0) return "Saíram da área";
+  if (std::strcmp(text, "No flights") == 0) return "Nenhum voo";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Dados de voo indisponíveis";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Aeronave desconhecida";
+  if (std::strcmp(text, "Climbing") == 0) return "A subir";
+  if (std::strcmp(text, "Descending") == 0) return "A descer";
+  if (std::strcmp(text, "Level") == 0) return "Nivelado";
+  if (std::strcmp(text, "On the ground") == 0) return "Em terra";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi de convidados";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "O Wi-Fi não mudou";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Ligue-se ao ponto de acesso WiFi";
@@ -4014,6 +4424,7 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Chuva";
   if (std::strcmp(text, "Rain chance") == 0) return "Probabilidade de chuva";
   if (std::strcmp(text, "Rainfall") == 0) return "Precipitação";
+  if (std::strcmp(text, "Precipitation") == 0) return "Precipitação";
   if (std::strcmp(text, "Wind") == 0) return "Vento";
   if (std::strcmp(text, "Air Pressure") == 0) return "Pressão atmosférica";
   if (std::strcmp(text, "Visibility") == 0) return "Visibilidade";
@@ -4038,6 +4449,11 @@ inline const char *espcontrol_i18n_pt(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Verifique este dispositivo no Home Assistant\nquanto a uma chave de encriptação ou alerta de ligação";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Definições > Dispositivos e serviços\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Atualmente";
+  if (std::strcmp(text, "Locked") == 0) return "Trancado";
+  if (std::strcmp(text, "Unlocked") == 0) return "Destrancado";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Sem grupo";
+  if (std::strcmp(text, "Detected") == 0) return "Detetado";
+  if (std::strcmp(text, "Clear") == 0) return "Livre";
   return text;
 }
 
@@ -4097,6 +4513,7 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Se usucă";
   if (std::strcmp(text, "Dust") == 0) return "Praf";
   if (std::strcmp(text, "Enter Pin") == 0) return "Introdu PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Verificare PIN";
   if (std::strcmp(text, "Error") == 0) return "Eroare";
   if (std::strcmp(text, "Exceptional") == 0) return "Excepțional";
   if (std::strcmp(text, "Fan") == 0) return "Ventilator";
@@ -4130,6 +4547,15 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Scăzut";
   if (std::strcmp(text, "Low target") == 0) return "Țintă scăzută";
   if (std::strcmp(text, "Media Control") == 0) return "Control media";
+  if (std::strcmp(text, "Music") == 0) return "Muzică";
+  if (std::strcmp(text, "Channel") == 0) return "Canal";
+  if (std::strcmp(text, "Episode") == 0) return "Episod";
+  if (std::strcmp(text, "TV Show") == 0) return "Emisiune TV";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Aplicație";
+  if (std::strcmp(text, "Media Source") == 0) return "Sursă media";
+  if (std::strcmp(text, "Web URL") == 0) return "Adresă web";
+  if (std::strcmp(text, "Custom") == 0) return "Personalizat";
   if (std::strcmp(text, "Playlist") == 0) return "Listă de redare";
   if (std::strcmp(text, "Cover Art") == 0) return "Copertă album";
   if (std::strcmp(text, "Medium") == 0) return "Mediu";
@@ -4175,6 +4601,7 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Parțial ninsoare";
   if (std::strcmp(text, "Pause") == 0) return "Pauză";
   if (std::strcmp(text, "Paused") == 0) return "În pauză";
+  if (std::strcmp(text, "Running") == 0) return "În desfășurare";
   if (std::strcmp(text, "Pending") == 0) return "În așteptare";
   if (std::strcmp(text, "Permanenthold") == 0) return "Menținere permanentă";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN-ul nu a fost acceptat";
@@ -4295,6 +4722,17 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noapte";
   if (std::strcmp(text, "Timer") == 0) return "Temporizator";
   if (std::strcmp(text, "Confirm") == 0) return "Confirmați";
+  if (std::strcmp(text, "Flights") == 0) return "Zboruri";
+  if (std::strcmp(text, "Current in area") == 0) return "Acum în zonă";
+  if (std::strcmp(text, "Entered area") == 0) return "Au intrat în zonă";
+  if (std::strcmp(text, "Exited area") == 0) return "Au ieșit din zonă";
+  if (std::strcmp(text, "No flights") == 0) return "Niciun zbor";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Datele de zbor nu sunt disponibile";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Aeronavă necunoscută";
+  if (std::strcmp(text, "Climbing") == 0) return "Urcă";
+  if (std::strcmp(text, "Descending") == 0) return "Coboară";
+  if (std::strcmp(text, "Level") == 0) return "Palier";
+  if (std::strcmp(text, "On the ground") == 0) return "La sol";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi pentru oaspeți";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Starea Wi-Fi nu s-a schimbat";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Conectați-vă la hotspotul WiFi";
@@ -4306,6 +4744,7 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Ploaie";
   if (std::strcmp(text, "Rain chance") == 0) return "Probabilitate de ploaie";
   if (std::strcmp(text, "Rainfall") == 0) return "Precipitații";
+  if (std::strcmp(text, "Precipitation") == 0) return "Precipitații";
   if (std::strcmp(text, "Wind") == 0) return "Vânt";
   if (std::strcmp(text, "Air Pressure") == 0) return "Presiune atmosferică";
   if (std::strcmp(text, "Visibility") == 0) return "Vizibilitate";
@@ -4330,6 +4769,11 @@ inline const char *espcontrol_i18n_ro(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Verificați acest dispozitiv în Home Assistant\npentru o cheie de criptare sau o alertă de conexiune";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Setări > Dispozitive și servicii\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Acum";
+  if (std::strcmp(text, "Locked") == 0) return "Încuiat";
+  if (std::strcmp(text, "Unlocked") == 0) return "Descuiat";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Negrupat";
+  if (std::strcmp(text, "Detected") == 0) return "Detectat";
+  if (std::strcmp(text, "Clear") == 0) return "Liber";
   return text;
 }
 
@@ -4388,6 +4832,7 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Осушается";
   if (std::strcmp(text, "Dust") == 0) return "Пыль";
   if (std::strcmp(text, "Enter Pin") == 0) return "Введите PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Проверка PIN";
   if (std::strcmp(text, "Error") == 0) return "Ошибка";
   if (std::strcmp(text, "Exceptional") == 0) return "Особые условия";
   if (std::strcmp(text, "Fan") == 0) return "Вентилятор";
@@ -4422,6 +4867,19 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Нижняя цель";
   if (std::strcmp(text, "Media") == 0) return "Медиа";
   if (std::strcmp(text, "Media Control") == 0) return "Управление медиа";
+  if (std::strcmp(text, "Music") == 0) return "Музыка";
+  if (std::strcmp(text, "Album") == 0) return "Альбом";
+  if (std::strcmp(text, "Artist") == 0) return "Исполнитель";
+  if (std::strcmp(text, "Channel") == 0) return "Канал";
+  if (std::strcmp(text, "Episode") == 0) return "Эпизод";
+  if (std::strcmp(text, "Podcast") == 0) return "Подкаст";
+  if (std::strcmp(text, "TV Show") == 0) return "Телепередача";
+  if (std::strcmp(text, "Video") == 0) return "Видео";
+  if (std::strcmp(text, "Movie") == 0) return "Фильм";
+  if (std::strcmp(text, "App") == 0) return "Приложение";
+  if (std::strcmp(text, "Media Source") == 0) return "Источник медиа";
+  if (std::strcmp(text, "Web URL") == 0) return "Веб-адрес";
+  if (std::strcmp(text, "Custom") == 0) return "Пользовательский";
   if (std::strcmp(text, "Playlist") == 0) return "Плейлист";
   if (std::strcmp(text, "Cover Art") == 0) return "Обложка";
   if (std::strcmp(text, "Medium") == 0) return "Средняя";
@@ -4468,6 +4926,7 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Местами снег";
   if (std::strcmp(text, "Pause") == 0) return "Пауза";
   if (std::strcmp(text, "Paused") == 0) return "Приостановлено";
+  if (std::strcmp(text, "Running") == 0) return "Идёт";
   if (std::strcmp(text, "Pending") == 0) return "Ожидание";
   if (std::strcmp(text, "Permanenthold") == 0) return "Постоянное удержание";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN не принят";
@@ -4588,6 +5047,17 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Ночь";
   if (std::strcmp(text, "Timer") == 0) return "Таймер";
   if (std::strcmp(text, "Confirm") == 0) return "Подтвердить";
+  if (std::strcmp(text, "Flights") == 0) return "Рейсы";
+  if (std::strcmp(text, "Current in area") == 0) return "Сейчас в зоне";
+  if (std::strcmp(text, "Entered area") == 0) return "Вошли в зону";
+  if (std::strcmp(text, "Exited area") == 0) return "Покинули зону";
+  if (std::strcmp(text, "No flights") == 0) return "Нет рейсов";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Данные о рейсах недоступны";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Неизвестный самолёт";
+  if (std::strcmp(text, "Climbing") == 0) return "Набор высоты";
+  if (std::strcmp(text, "Descending") == 0) return "Снижение";
+  if (std::strcmp(text, "Level") == 0) return "Горизонтальный полёт";
+  if (std::strcmp(text, "On the ground") == 0) return "На земле";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Гостевой Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Состояние Wi-Fi не изменилось";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Подключитесь к точке доступа WiFi";
@@ -4599,6 +5069,8 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Дождь";
   if (std::strcmp(text, "Rain chance") == 0) return "Вероятность дождя";
   if (std::strcmp(text, "Rainfall") == 0) return "Осадки";
+  if (std::strcmp(text, "Precipitation") == 0) return "Осадки";
+  if (std::strcmp(text, "Temp.") == 0) return "Темп.";
   if (std::strcmp(text, "Wind") == 0) return "Ветер";
   if (std::strcmp(text, "Air Pressure") == 0) return "Атмосферное давление";
   if (std::strcmp(text, "Visibility") == 0) return "Видимость";
@@ -4623,6 +5095,11 @@ inline const char *espcontrol_i18n_ru(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Проверьте это устройство в Home Assistant:\nключ шифрования или предупреждение о подключении";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Настройки > Устройства и службы\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Сейчас";
+  if (std::strcmp(text, "Locked") == 0) return "Заперто";
+  if (std::strcmp(text, "Unlocked") == 0) return "Отперто";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Без группы";
+  if (std::strcmp(text, "Detected") == 0) return "Обнаружено";
+  if (std::strcmp(text, "Clear") == 0) return "Свободно";
   return text;
 }
 
@@ -4679,6 +5156,7 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Suší";
   if (std::strcmp(text, "Dust") == 0) return "Prach";
   if (std::strcmp(text, "Enter Pin") == 0) return "Zadajte PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Overovanie PIN-u";
   if (std::strcmp(text, "Error") == 0) return "Chyba";
   if (std::strcmp(text, "Exceptional") == 0) return "Výnimočné";
   if (std::strcmp(text, "Fan") == 0) return "Ventilátor";
@@ -4713,6 +5191,16 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Nízky cieľ";
   if (std::strcmp(text, "Media") == 0) return "Médiá";
   if (std::strcmp(text, "Media Control") == 0) return "Ovládanie médií";
+  if (std::strcmp(text, "Music") == 0) return "Hudba";
+  if (std::strcmp(text, "Artist") == 0) return "Interpret";
+  if (std::strcmp(text, "Channel") == 0) return "Kanál";
+  if (std::strcmp(text, "Episode") == 0) return "Epizóda";
+  if (std::strcmp(text, "TV Show") == 0) return "Televízna relácia";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Aplikácia";
+  if (std::strcmp(text, "Media Source") == 0) return "Zdroj médií";
+  if (std::strcmp(text, "Web URL") == 0) return "Webová adresa";
+  if (std::strcmp(text, "Custom") == 0) return "Vlastné";
   if (std::strcmp(text, "Playlist") == 0) return "Zoznam skladieb";
   if (std::strcmp(text, "Cover Art") == 0) return "Obal albumu";
   if (std::strcmp(text, "Medium") == 0) return "Stredný";
@@ -4759,6 +5247,7 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Čiastočne sneží";
   if (std::strcmp(text, "Pause") == 0) return "Pozastaviť";
   if (std::strcmp(text, "Paused") == 0) return "Pozastavené";
+  if (std::strcmp(text, "Running") == 0) return "Beží";
   if (std::strcmp(text, "Pending") == 0) return "Čaká";
   if (std::strcmp(text, "Permanenthold") == 0) return "Trvalé podržanie";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN nebol prijatý";
@@ -4879,6 +5368,17 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noc";
   if (std::strcmp(text, "Timer") == 0) return "Časovač";
   if (std::strcmp(text, "Confirm") == 0) return "Potvrdiť";
+  if (std::strcmp(text, "Flights") == 0) return "Lety";
+  if (std::strcmp(text, "Current in area") == 0) return "Aktuálne v oblasti";
+  if (std::strcmp(text, "Entered area") == 0) return "Vstúpili do oblasti";
+  if (std::strcmp(text, "Exited area") == 0) return "Opustili oblasť";
+  if (std::strcmp(text, "No flights") == 0) return "Žiadne lety";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Údaje o letoch nie sú k dispozícii";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Neznáme lietadlo";
+  if (std::strcmp(text, "Climbing") == 0) return "Stúpa";
+  if (std::strcmp(text, "Descending") == 0) return "Klesá";
+  if (std::strcmp(text, "Level") == 0) return "Vodorovne";
+  if (std::strcmp(text, "On the ground") == 0) return "Na zemi";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi pre hostí";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Stav Wi-Fi sa nezmenil";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Pripojte sa k WiFi hotspotu";
@@ -4890,6 +5390,8 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Dážď";
   if (std::strcmp(text, "Rain chance") == 0) return "Pravdepodobnosť dažďa";
   if (std::strcmp(text, "Rainfall") == 0) return "Zrážky";
+  if (std::strcmp(text, "Precipitation") == 0) return "Zrážky";
+  if (std::strcmp(text, "Temp.") == 0) return "Tepl.";
   if (std::strcmp(text, "Wind") == 0) return "Vietor";
   if (std::strcmp(text, "Air Pressure") == 0) return "Tlak vzduchu";
   if (std::strcmp(text, "Visibility") == 0) return "Dohľadnosť";
@@ -4914,6 +5416,11 @@ inline const char *espcontrol_i18n_sk(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Skontrolujte toto zariadenie v Home Assistant\npre šifrovací kľúč alebo upozornenie na pripojenie";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Nastavenia > Zariadenia a služby\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Aktuálne";
+  if (std::strcmp(text, "Locked") == 0) return "Zamknuté";
+  if (std::strcmp(text, "Unlocked") == 0) return "Odomknuté";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Nezoskupené";
+  if (std::strcmp(text, "Detected") == 0) return "Zistené";
+  if (std::strcmp(text, "Clear") == 0) return "Voľné";
   return text;
 }
 
@@ -4972,6 +5479,7 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Suši";
   if (std::strcmp(text, "Dust") == 0) return "Prah";
   if (std::strcmp(text, "Enter Pin") == 0) return "Vnesi PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Preverjanje PIN-a";
   if (std::strcmp(text, "Error") == 0) return "Napaka";
   if (std::strcmp(text, "Exceptional") == 0) return "Izjemno";
   if (std::strcmp(text, "Fan") == 0) return "Ventilator";
@@ -5006,6 +5514,17 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Nizka ciljna vrednost";
   if (std::strcmp(text, "Media") == 0) return "Predstavnost";
   if (std::strcmp(text, "Media Control") == 0) return "Nadzor predstavnosti";
+  if (std::strcmp(text, "Music") == 0) return "Glasba";
+  if (std::strcmp(text, "Artist") == 0) return "Izvajalec";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "Episode") == 0) return "Epizoda";
+  if (std::strcmp(text, "Podcast") == 0) return "Podkast";
+  if (std::strcmp(text, "TV Show") == 0) return "TV-oddaja";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Aplikacija";
+  if (std::strcmp(text, "Media Source") == 0) return "Vir predstavnosti";
+  if (std::strcmp(text, "Web URL") == 0) return "Spletni naslov";
+  if (std::strcmp(text, "Custom") == 0) return "Po meri";
   if (std::strcmp(text, "Playlist") == 0) return "Seznam predvajanja";
   if (std::strcmp(text, "Cover Art") == 0) return "Naslovnica";
   if (std::strcmp(text, "Medium") == 0) return "Srednje";
@@ -5048,6 +5567,7 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Delno snežno";
   if (std::strcmp(text, "Pause") == 0) return "Premor";
   if (std::strcmp(text, "Paused") == 0) return "Zaustavljeno";
+  if (std::strcmp(text, "Running") == 0) return "Teče";
   if (std::strcmp(text, "Pending") == 0) return "V teku";
   if (std::strcmp(text, "Permanenthold") == 0) return "Trajno zadržanje";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN ni bil sprejet";
@@ -5167,6 +5687,17 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Noč";
   if (std::strcmp(text, "Timer") == 0) return "Časovnik";
   if (std::strcmp(text, "Confirm") == 0) return "Potrdi";
+  if (std::strcmp(text, "Flights") == 0) return "Leti";
+  if (std::strcmp(text, "Current in area") == 0) return "Trenutno na območju";
+  if (std::strcmp(text, "Entered area") == 0) return "Vstopili na območje";
+  if (std::strcmp(text, "Exited area") == 0) return "Zapustili območje";
+  if (std::strcmp(text, "No flights") == 0) return "Ni letov";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Podatki o letih niso na voljo";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Neznano letalo";
+  if (std::strcmp(text, "Climbing") == 0) return "Se dviga";
+  if (std::strcmp(text, "Descending") == 0) return "Se spušča";
+  if (std::strcmp(text, "Level") == 0) return "Vodoravno";
+  if (std::strcmp(text, "On the ground") == 0) return "Na tleh";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Wi-Fi za goste";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Stanje Wi-Fi se ni spremenilo";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Povežite se z dostopno točko WiFi";
@@ -5178,6 +5709,7 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Dež";
   if (std::strcmp(text, "Rain chance") == 0) return "Verjetnost dežja";
   if (std::strcmp(text, "Rainfall") == 0) return "Padavine";
+  if (std::strcmp(text, "Precipitation") == 0) return "Padavine";
   if (std::strcmp(text, "Wind") == 0) return "Veter";
   if (std::strcmp(text, "Air Pressure") == 0) return "Zračni tlak";
   if (std::strcmp(text, "Visibility") == 0) return "Vidljivost";
@@ -5202,6 +5734,11 @@ inline const char *espcontrol_i18n_sl(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Preverite to napravo v Home Assistant\nza šifrirni ključ ali opozorilo o povezavi";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Nastavitve > Naprave in storitve\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Trenutno";
+  if (std::strcmp(text, "Locked") == 0) return "Zaklenjeno";
+  if (std::strcmp(text, "Unlocked") == 0) return "Odklenjeno";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Brez skupine";
+  if (std::strcmp(text, "Detected") == 0) return "Zaznano";
+  if (std::strcmp(text, "Clear") == 0) return "Prosto";
   return text;
 }
 
@@ -5259,6 +5796,7 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Torkar";
   if (std::strcmp(text, "Dust") == 0) return "Damm";
   if (std::strcmp(text, "Enter Pin") == 0) return "Ange PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Kontrollerar PIN";
   if (std::strcmp(text, "Error") == 0) return "Fel";
   if (std::strcmp(text, "Exceptional") == 0) return "Exceptionellt";
   if (std::strcmp(text, "Fan") == 0) return "Fläkt";
@@ -5292,6 +5830,15 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Low") == 0) return "Låg";
   if (std::strcmp(text, "Low target") == 0) return "Lågt mål";
   if (std::strcmp(text, "Media Control") == 0) return "Mediekontroll";
+  if (std::strcmp(text, "Music") == 0) return "Musik";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "Episode") == 0) return "Avsnitt";
+  if (std::strcmp(text, "Podcast") == 0) return "Podd";
+  if (std::strcmp(text, "TV Show") == 0) return "TV-serie";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "Media Source") == 0) return "Mediekälla";
+  if (std::strcmp(text, "Web URL") == 0) return "Webbadress";
+  if (std::strcmp(text, "Custom") == 0) return "Anpassad";
   if (std::strcmp(text, "Playlist") == 0) return "Spellista";
   if (std::strcmp(text, "Cover Art") == 0) return "Skivomslag";
   if (std::strcmp(text, "Medium") == 0) return "Medel";
@@ -5337,6 +5884,7 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Delvis snöigt";
   if (std::strcmp(text, "Pause") == 0) return "Paus";
   if (std::strcmp(text, "Paused") == 0) return "Pausad";
+  if (std::strcmp(text, "Running") == 0) return "Pågår";
   if (std::strcmp(text, "Pending") == 0) return "Väntar";
   if (std::strcmp(text, "Permanenthold") == 0) return "Permanent låsning";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN accepterades inte";
@@ -5454,6 +6002,17 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Daytime") == 0) return "Dagtid";
   if (std::strcmp(text, "Nighttime") == 0) return "Nattetid";
   if (std::strcmp(text, "Confirm") == 0) return "Bekräfta";
+  if (std::strcmp(text, "Flights") == 0) return "Flyg";
+  if (std::strcmp(text, "Current in area") == 0) return "I området nu";
+  if (std::strcmp(text, "Entered area") == 0) return "Anlänt till området";
+  if (std::strcmp(text, "Exited area") == 0) return "Lämnat området";
+  if (std::strcmp(text, "No flights") == 0) return "Inga flyg";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Flygdata är inte tillgängliga";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Okänt flygplan";
+  if (std::strcmp(text, "Climbing") == 0) return "Stiger";
+  if (std::strcmp(text, "Descending") == 0) return "Sjunker";
+  if (std::strcmp(text, "Level") == 0) return "Planflykt";
+  if (std::strcmp(text, "On the ground") == 0) return "På marken";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Gäst-Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wi-Fi ändrades inte";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Anslut till WiFi-hotspotten";
@@ -5465,6 +6024,7 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Regn";
   if (std::strcmp(text, "Rain chance") == 0) return "Risk för regn";
   if (std::strcmp(text, "Rainfall") == 0) return "Nederbörd";
+  if (std::strcmp(text, "Precipitation") == 0) return "Nederbörd";
   if (std::strcmp(text, "Wind") == 0) return "Vind";
   if (std::strcmp(text, "Air Pressure") == 0) return "Lufttryck";
   if (std::strcmp(text, "Visibility") == 0) return "Sikt";
@@ -5489,6 +6049,11 @@ inline const char *espcontrol_i18n_sv(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Kontrollera denna enhet i Home Assistant\nför en krypteringsnyckel eller anslutningsvarning";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Inställningar > Enheter och tjänster\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Just nu";
+  if (std::strcmp(text, "Locked") == 0) return "Låst";
+  if (std::strcmp(text, "Unlocked") == 0) return "Olåst";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Ogrupperad";
+  if (std::strcmp(text, "Detected") == 0) return "Upptäckt";
+  if (std::strcmp(text, "Clear") == 0) return "Fritt";
   return text;
 }
 
@@ -5547,6 +6112,7 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Kurutuyor";
   if (std::strcmp(text, "Dust") == 0) return "Toz";
   if (std::strcmp(text, "Enter Pin") == 0) return "PIN gir";
+  if (std::strcmp(text, "Checking PIN") == 0) return "PIN kontrolü";
   if (std::strcmp(text, "Error") == 0) return "Hata";
   if (std::strcmp(text, "Exceptional") == 0) return "Olağanüstü";
   if (std::strcmp(text, "Fog") == 0) return "Sis";
@@ -5580,6 +6146,17 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Düşük hedef";
   if (std::strcmp(text, "Media") == 0) return "Medya";
   if (std::strcmp(text, "Media Control") == 0) return "Medya kontrolü";
+  if (std::strcmp(text, "Music") == 0) return "Müzik";
+  if (std::strcmp(text, "Album") == 0) return "Albüm";
+  if (std::strcmp(text, "Artist") == 0) return "Sanatçı";
+  if (std::strcmp(text, "Channel") == 0) return "Kanal";
+  if (std::strcmp(text, "Episode") == 0) return "Bölüm";
+  if (std::strcmp(text, "TV Show") == 0) return "TV Programı";
+  if (std::strcmp(text, "Movie") == 0) return "Film";
+  if (std::strcmp(text, "App") == 0) return "Uygulama";
+  if (std::strcmp(text, "Media Source") == 0) return "Medya Kaynağı";
+  if (std::strcmp(text, "Web URL") == 0) return "Web Adresi";
+  if (std::strcmp(text, "Custom") == 0) return "Özel";
   if (std::strcmp(text, "Playlist") == 0) return "Çalma listesi";
   if (std::strcmp(text, "Cover Art") == 0) return "Albüm kapağı";
   if (std::strcmp(text, "Medium") == 0) return "Orta";
@@ -5626,6 +6203,7 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Yer yer karlı";
   if (std::strcmp(text, "Pause") == 0) return "Duraklat";
   if (std::strcmp(text, "Paused") == 0) return "Duraklatıldı";
+  if (std::strcmp(text, "Running") == 0) return "Çalışıyor";
   if (std::strcmp(text, "Pending") == 0) return "Beklemede";
   if (std::strcmp(text, "Permanenthold") == 0) return "Kalıcı tutma";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN kabul edilmedi";
@@ -5746,6 +6324,17 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Gece";
   if (std::strcmp(text, "Timer") == 0) return "Zamanlayıcı";
   if (std::strcmp(text, "Confirm") == 0) return "Onayla";
+  if (std::strcmp(text, "Flights") == 0) return "Uçuşlar";
+  if (std::strcmp(text, "Current in area") == 0) return "Şu anda bölgede";
+  if (std::strcmp(text, "Entered area") == 0) return "Bölgeye girenler";
+  if (std::strcmp(text, "Exited area") == 0) return "Bölgeden çıkanlar";
+  if (std::strcmp(text, "No flights") == 0) return "Uçuş yok";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Uçuş verileri kullanılamıyor";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Bilinmeyen uçak";
+  if (std::strcmp(text, "Climbing") == 0) return "Tırmanıyor";
+  if (std::strcmp(text, "Descending") == 0) return "Alçalıyor";
+  if (std::strcmp(text, "Level") == 0) return "Düz uçuş";
+  if (std::strcmp(text, "On the ground") == 0) return "Yerde";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Misafir Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Wi-Fi durumu değişmedi";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "WiFi erişim noktasına bağlanın";
@@ -5757,6 +6346,8 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Yağmur";
   if (std::strcmp(text, "Rain chance") == 0) return "Yağmur olasılığı";
   if (std::strcmp(text, "Rainfall") == 0) return "Yağış";
+  if (std::strcmp(text, "Precipitation") == 0) return "Yağış";
+  if (std::strcmp(text, "Temp.") == 0) return "Sıc.";
   if (std::strcmp(text, "Wind") == 0) return "Rüzgâr";
   if (std::strcmp(text, "Air Pressure") == 0) return "Hava basıncı";
   if (std::strcmp(text, "Visibility") == 0) return "Görüş mesafesi";
@@ -5781,6 +6372,11 @@ inline const char *espcontrol_i18n_tr(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Home Assistant'ta bu cihazı şifreleme anahtarı\nveya bağlantı uyarısı için kontrol edin";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Ayarlar > Cihazlar ve hizmetler\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Şu anda";
+  if (std::strcmp(text, "Locked") == 0) return "Kilitli";
+  if (std::strcmp(text, "Unlocked") == 0) return "Kilidi açık";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Gruplanmamış";
+  if (std::strcmp(text, "Detected") == 0) return "Algılandı";
+  if (std::strcmp(text, "Clear") == 0) return "Boş";
   return text;
 }
 
@@ -5840,6 +6436,7 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Drying") == 0) return "Осушується";
   if (std::strcmp(text, "Dust") == 0) return "Пил";
   if (std::strcmp(text, "Enter Pin") == 0) return "Введіть PIN";
+  if (std::strcmp(text, "Checking PIN") == 0) return "Перевірка PIN";
   if (std::strcmp(text, "Error") == 0) return "Помилка";
   if (std::strcmp(text, "Exceptional") == 0) return "Винятково";
   if (std::strcmp(text, "Fan") == 0) return "Вентилятор";
@@ -5874,6 +6471,19 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Low target") == 0) return "Низька ціль";
   if (std::strcmp(text, "Media") == 0) return "Медіа";
   if (std::strcmp(text, "Media Control") == 0) return "Керування медіа";
+  if (std::strcmp(text, "Music") == 0) return "Музика";
+  if (std::strcmp(text, "Album") == 0) return "Альбом";
+  if (std::strcmp(text, "Artist") == 0) return "Виконавець";
+  if (std::strcmp(text, "Channel") == 0) return "Канал";
+  if (std::strcmp(text, "Episode") == 0) return "Епізод";
+  if (std::strcmp(text, "Podcast") == 0) return "Подкаст";
+  if (std::strcmp(text, "TV Show") == 0) return "Телепередача";
+  if (std::strcmp(text, "Video") == 0) return "Відео";
+  if (std::strcmp(text, "Movie") == 0) return "Фільм";
+  if (std::strcmp(text, "App") == 0) return "Застосунок";
+  if (std::strcmp(text, "Media Source") == 0) return "Джерело медіа";
+  if (std::strcmp(text, "Web URL") == 0) return "Вебадреса";
+  if (std::strcmp(text, "Custom") == 0) return "Власний";
   if (std::strcmp(text, "Playlist") == 0) return "Список відтворення";
   if (std::strcmp(text, "Cover Art") == 0) return "Обкладинка";
   if (std::strcmp(text, "Medium") == 0) return "Середньо";
@@ -5920,6 +6530,7 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Partly Snowy") == 0) return "Місцями сніг";
   if (std::strcmp(text, "Pause") == 0) return "Пауза";
   if (std::strcmp(text, "Paused") == 0) return "Призупинено";
+  if (std::strcmp(text, "Running") == 0) return "Триває";
   if (std::strcmp(text, "Pending") == 0) return "Очікується";
   if (std::strcmp(text, "Permanenthold") == 0) return "Постійне утримання";
   if (std::strcmp(text, "PIN was not accepted") == 0) return "PIN не прийнято";
@@ -6040,6 +6651,17 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Nighttime") == 0) return "Ніч";
   if (std::strcmp(text, "Timer") == 0) return "Таймер";
   if (std::strcmp(text, "Confirm") == 0) return "Підтвердити";
+  if (std::strcmp(text, "Flights") == 0) return "Рейси";
+  if (std::strcmp(text, "Current in area") == 0) return "Зараз у зоні";
+  if (std::strcmp(text, "Entered area") == 0) return "Увійшли в зону";
+  if (std::strcmp(text, "Exited area") == 0) return "Покинули зону";
+  if (std::strcmp(text, "No flights") == 0) return "Немає рейсів";
+  if (std::strcmp(text, "Flight data unavailable") == 0) return "Дані про рейси недоступні";
+  if (std::strcmp(text, "Unknown aircraft") == 0) return "Невідомий літак";
+  if (std::strcmp(text, "Climbing") == 0) return "Набір висоти";
+  if (std::strcmp(text, "Descending") == 0) return "Зниження";
+  if (std::strcmp(text, "Level") == 0) return "Горизонтальний політ";
+  if (std::strcmp(text, "On the ground") == 0) return "На землі";
   if (std::strcmp(text, "Guest Wi-Fi") == 0) return "Гостьовий Wi-Fi";
   if (std::strcmp(text, "Wi-Fi did not change") == 0) return "Стан Wi-Fi не змінився";
   if (std::strcmp(text, "Connect to the WiFi hotspot") == 0) return "Підключіться до точки доступу WiFi";
@@ -6051,6 +6673,8 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Rain") == 0) return "Дощ";
   if (std::strcmp(text, "Rain chance") == 0) return "Імовірність дощу";
   if (std::strcmp(text, "Rainfall") == 0) return "Опади";
+  if (std::strcmp(text, "Precipitation") == 0) return "Опади";
+  if (std::strcmp(text, "Temp.") == 0) return "Темп.";
   if (std::strcmp(text, "Wind") == 0) return "Вітер";
   if (std::strcmp(text, "Air Pressure") == 0) return "Атмосферний тиск";
   if (std::strcmp(text, "Visibility") == 0) return "Видимість";
@@ -6075,6 +6699,11 @@ inline const char *espcontrol_i18n_uk(const char *text) {
   if (std::strcmp(text, "Check this device in Home Assistant\nfor an encryption key or connection alert") == 0) return "Перевірте цей пристрій у Home Assistant:\nключ шифрування або попередження про з’єднання";
   if (std::strcmp(text, "Settings > Devices & Services\n> ESPHome") == 0) return "Налаштування > Пристрої та служби\n> ESPHome";
   if (std::strcmp(text, "Currently") == 0) return "Зараз";
+  if (std::strcmp(text, "Locked") == 0) return "Замкнено";
+  if (std::strcmp(text, "Unlocked") == 0) return "Відімкнено";
+  if (std::strcmp(text, "Ungrouped") == 0) return "Без групи";
+  if (std::strcmp(text, "Detected") == 0) return "Виявлено";
+  if (std::strcmp(text, "Clear") == 0) return "Вільно";
   return text;
 }
 
@@ -6134,6 +6763,7 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Drying";
   if (std::strcmp(key, "dust") == 0) return "Dust";
   if (std::strcmp(key, "enter_pin") == 0) return "Enter Pin";
+  if (std::strcmp(key, "checking_pin") == 0) return "Checking PIN";
   if (std::strcmp(key, "error") == 0) return "Error";
   if (std::strcmp(key, "exceptional") == 0) return "Exceptional";
   if (std::strcmp(key, "fan") == 0) return "Fan";
@@ -6168,6 +6798,20 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Low target";
   if (std::strcmp(key, "media") == 0) return "Media";
   if (std::strcmp(key, "media_control") == 0) return "Media Control";
+  if (std::strcmp(key, "media_type_music") == 0) return "Music";
+  if (std::strcmp(key, "media_type_album") == 0) return "Album";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artist";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Channel";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episode";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Podcast";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV Show";
+  if (std::strcmp(key, "media_type_video") == 0) return "Video";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Movie";
+  if (std::strcmp(key, "media_type_app") == 0) return "App";
+  if (std::strcmp(key, "media_type_url") == 0) return "URL";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Media Source";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Web URL";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Custom";
   if (std::strcmp(key, "playlist") == 0) return "Playlist";
   if (std::strcmp(key, "cover_art") == 0) return "Cover Art";
   if (std::strcmp(key, "medium") == 0) return "Medium";
@@ -6215,6 +6859,7 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Partly Snowy";
   if (std::strcmp(key, "pause") == 0) return "Pause";
   if (std::strcmp(key, "paused") == 0) return "Paused";
+  if (std::strcmp(key, "timer_running") == 0) return "Running";
   if (std::strcmp(key, "pending") == 0) return "Pending";
   if (std::strcmp(key, "permanenthold") == 0) return "Permanenthold";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN was not accepted";
@@ -6336,6 +6981,17 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Nighttime";
   if (std::strcmp(key, "timer") == 0) return "Timer";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirm";
+  if (std::strcmp(key, "flights") == 0) return "Flights";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Current in area";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entered area";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Exited area";
+  if (std::strcmp(key, "flights_none") == 0) return "No flights";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Flight data unavailable";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Unknown aircraft";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Climbing";
+  if (std::strcmp(key, "flights_descending") == 0) return "Descending";
+  if (std::strcmp(key, "flights_level") == 0) return "Level";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "On the ground";
   if (std::strcmp(key, "guest_wifi") == 0) return "Guest Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi did not change";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Connect to the WiFi hotspot";
@@ -6347,6 +7003,8 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Rain";
   if (std::strcmp(key, "rain_chance") == 0) return "Rain chance";
   if (std::strcmp(key, "rainfall") == 0) return "Rainfall";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitation";
+  if (std::strcmp(key, "temperature_short") == 0) return "Temp.";
   if (std::strcmp(key, "wind") == 0) return "Wind";
   if (std::strcmp(key, "air_pressure") == 0) return "Air Pressure";
   if (std::strcmp(key, "visibility") == 0) return "Visibility";
@@ -6378,6 +7036,11 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Check this device in Home Assistant\nfor an encryption key or connection alert";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Settings > Devices & Services\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Currently";
+  if (std::strcmp(key, "lock_locked") == 0) return "Locked";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Unlocked";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Ungrouped";
+  if (std::strcmp(key, "presence_detected") == 0) return "Detected";
+  if (std::strcmp(key, "presence_clear") == 0) return "Clear";
   return key;
 }
 
@@ -6434,6 +7097,7 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Vysouší";
   if (std::strcmp(key, "dust") == 0) return "Prach";
   if (std::strcmp(key, "enter_pin") == 0) return "Zadejte PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Ověřování PINu";
   if (std::strcmp(key, "error") == 0) return "Chyba";
   if (std::strcmp(key, "exceptional") == 0) return "Výjimečné";
   if (std::strcmp(key, "fan") == 0) return "Ventilátor";
@@ -6468,6 +7132,16 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Nízký cíl";
   if (std::strcmp(key, "media") == 0) return "Média";
   if (std::strcmp(key, "media_control") == 0) return "Ovládání médií";
+  if (std::strcmp(key, "media_type_music") == 0) return "Hudba";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Interpret";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanál";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Epizoda";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Televizní pořad";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplikace";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Zdroj médií";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webová adresa";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Vlastní";
   if (std::strcmp(key, "cover_art") == 0) return "Obal alba";
   if (std::strcmp(key, "medium") == 0) return "Střední";
   if (std::strcmp(key, "mode") == 0) return "Režim";
@@ -6514,6 +7188,7 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Částečně sněží";
   if (std::strcmp(key, "pause") == 0) return "Pozastavit";
   if (std::strcmp(key, "paused") == 0) return "Pozastaveno";
+  if (std::strcmp(key, "timer_running") == 0) return "Běží";
   if (std::strcmp(key, "pending") == 0) return "Čeká";
   if (std::strcmp(key, "permanenthold") == 0) return "Trvalé podržení";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN nebyl přijat";
@@ -6634,6 +7309,17 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noc";
   if (std::strcmp(key, "timer") == 0) return "Časovač";
   if (std::strcmp(key, "timer_confirm") == 0) return "Potvrdit";
+  if (std::strcmp(key, "flights") == 0) return "Lety";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Aktuálně v oblasti";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Vstoupily do oblasti";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Opustily oblast";
+  if (std::strcmp(key, "flights_none") == 0) return "Žádné lety";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Data o letech nejsou k dispozici";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Neznámé letadlo";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stoupá";
+  if (std::strcmp(key, "flights_descending") == 0) return "Klesá";
+  if (std::strcmp(key, "flights_level") == 0) return "Vodorovně";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Na zemi";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi pro hosty";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Stav Wi-Fi se nezměnil";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Připojte se k WiFi hotspotu";
@@ -6645,6 +7331,8 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Déšť";
   if (std::strcmp(key, "rain_chance") == 0) return "Pravděpodobnost deště";
   if (std::strcmp(key, "rainfall") == 0) return "Srážky";
+  if (std::strcmp(key, "precipitation") == 0) return "Srážky";
+  if (std::strcmp(key, "temperature_short") == 0) return "Tepl.";
   if (std::strcmp(key, "wind") == 0) return "Vítr";
   if (std::strcmp(key, "air_pressure") == 0) return "Tlak vzduchu";
   if (std::strcmp(key, "visibility") == 0) return "Dohlednost";
@@ -6676,6 +7364,11 @@ inline const char *espcontrol_i18n_key_cs(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Zkontrolujte toto zařízení v Home Assistant\nkvůli šifrovacímu klíči nebo upozornění na připojení";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Nastavení > Zařízení a služby\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Aktuálně";
+  if (std::strcmp(key, "lock_locked") == 0) return "Zamčeno";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Odemčeno";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Neseskupeno";
+  if (std::strcmp(key, "presence_detected") == 0) return "Zjištěno";
+  if (std::strcmp(key, "presence_clear") == 0) return "Čisto";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -6732,6 +7425,7 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Tørrer";
   if (std::strcmp(key, "dust") == 0) return "Støv";
   if (std::strcmp(key, "enter_pin") == 0) return "Indtast PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Tjekker PIN";
   if (std::strcmp(key, "error") == 0) return "Fejl";
   if (std::strcmp(key, "exceptional") == 0) return "Ekstraordinær";
   if (std::strcmp(key, "fan") == 0) return "Ventilator";
@@ -6766,6 +7460,14 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Lavt mål";
   if (std::strcmp(key, "media") == 0) return "Medie";
   if (std::strcmp(key, "media_control") == 0) return "Mediestyring";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musik";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Kunstner";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Tv-serie";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Mediekilde";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webadresse";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Brugerdefineret";
   if (std::strcmp(key, "playlist") == 0) return "Afspilningsliste";
   if (std::strcmp(key, "cover_art") == 0) return "Albumcover";
   if (std::strcmp(key, "medium") == 0) return "Mellem";
@@ -6811,6 +7513,7 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "partly_snow_and_rain") == 0) return "Delvist sne og regn";
   if (std::strcmp(key, "partly_snowy") == 0) return "Delvist sne";
   if (std::strcmp(key, "paused") == 0) return "Sat på pause";
+  if (std::strcmp(key, "timer_running") == 0) return "Kører";
   if (std::strcmp(key, "pending") == 0) return "Afventer";
   if (std::strcmp(key, "permanenthold") == 0) return "Permanent fastholdelse";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN blev ikke accepteret";
@@ -6926,6 +7629,17 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "daytime") == 0) return "Dagtid";
   if (std::strcmp(key, "nighttime") == 0) return "Nattetid";
   if (std::strcmp(key, "timer_confirm") == 0) return "Bekræft";
+  if (std::strcmp(key, "flights") == 0) return "Fly";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "I området nu";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Ankommet til området";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Forladt området";
+  if (std::strcmp(key, "flights_none") == 0) return "Ingen flyvninger";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Flydata er ikke tilgængelige";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Ukendt fly";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stiger";
+  if (std::strcmp(key, "flights_descending") == 0) return "Daler";
+  if (std::strcmp(key, "flights_level") == 0) return "Vandret";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "På jorden";
   if (std::strcmp(key, "guest_wifi") == 0) return "Gæste-Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi blev ikke ændret";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Opret forbindelse til WiFi-hotspottet";
@@ -6937,6 +7651,7 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Regn";
   if (std::strcmp(key, "rain_chance") == 0) return "Risiko for regn";
   if (std::strcmp(key, "rainfall") == 0) return "Nedbør";
+  if (std::strcmp(key, "precipitation") == 0) return "Nedbør";
   if (std::strcmp(key, "wind") == 0) return "Vind";
   if (std::strcmp(key, "air_pressure") == 0) return "Lufttryk";
   if (std::strcmp(key, "visibility") == 0) return "Sigtbarhed";
@@ -6966,6 +7681,11 @@ inline const char *espcontrol_i18n_key_da(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Kontrollér denne enhed i Home Assistant\nfor en krypteringsnøgle eller forbindelsesadvarsel";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Indstillinger > Enheder og tjenester\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Lige nu";
+  if (std::strcmp(key, "lock_locked") == 0) return "Låst";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Låst op";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Ikke grupperet";
+  if (std::strcmp(key, "presence_detected") == 0) return "Registreret";
+  if (std::strcmp(key, "presence_clear") == 0) return "Klart";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -7023,6 +7743,7 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Trocknet";
   if (std::strcmp(key, "dust") == 0) return "Staub";
   if (std::strcmp(key, "enter_pin") == 0) return "PIN eingeben";
+  if (std::strcmp(key, "checking_pin") == 0) return "PIN wird geprüft";
   if (std::strcmp(key, "error") == 0) return "Fehler";
   if (std::strcmp(key, "exceptional") == 0) return "Außergewöhnlich";
   if (std::strcmp(key, "fan") == 0) return "Lüfter";
@@ -7057,6 +7778,14 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Niedriger Zielwert";
   if (std::strcmp(key, "media") == 0) return "Medien";
   if (std::strcmp(key, "media_control") == 0) return "Mediensteuerung";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musik";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Künstler";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Fernsehserie";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Medienquelle";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webadresse";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Benutzerdefiniert";
   if (std::strcmp(key, "playlist") == 0) return "Wiedergabeliste";
   if (std::strcmp(key, "cover_art") == 0) return "Albumcover";
   if (std::strcmp(key, "medium") == 0) return "Mittel";
@@ -7098,6 +7827,7 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "partly_snow_and_rain") == 0) return "Teilweise Schnee und Regen";
   if (std::strcmp(key, "partly_snowy") == 0) return "Teilweise Schnee";
   if (std::strcmp(key, "paused") == 0) return "Pausiert";
+  if (std::strcmp(key, "timer_running") == 0) return "Läuft";
   if (std::strcmp(key, "pending") == 0) return "Ausstehend";
   if (std::strcmp(key, "permanenthold") == 0) return "Dauerhaft halten";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN wurde nicht akzeptiert";
@@ -7213,6 +7943,17 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "daytime") == 0) return "Tagsüber";
   if (std::strcmp(key, "nighttime") == 0) return "Nachts";
   if (std::strcmp(key, "timer_confirm") == 0) return "Bestätigen";
+  if (std::strcmp(key, "flights") == 0) return "Flüge";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Derzeit im Gebiet";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Ins Gebiet eingeflogen";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Aus dem Gebiet ausgeflogen";
+  if (std::strcmp(key, "flights_none") == 0) return "Keine Flüge";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Flugdaten nicht verfügbar";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Unbekanntes Flugzeug";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Steigt";
+  if (std::strcmp(key, "flights_descending") == 0) return "Sinkt";
+  if (std::strcmp(key, "flights_level") == 0) return "Reiseflug";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Am Boden";
   if (std::strcmp(key, "guest_wifi") == 0) return "Gast-WLAN";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "WLAN wurde nicht geändert";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Verbinde dich mit dem WLAN-Hotspot";
@@ -7224,6 +7965,7 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Regen";
   if (std::strcmp(key, "rain_chance") == 0) return "Regenwahrscheinlichkeit";
   if (std::strcmp(key, "rainfall") == 0) return "Niederschlag";
+  if (std::strcmp(key, "precipitation") == 0) return "Niederschlag";
   if (std::strcmp(key, "air_pressure") == 0) return "Luftdruck";
   if (std::strcmp(key, "visibility") == 0) return "Sichtweite";
   if (std::strcmp(key, "humidity") == 0) return "Luftfeuchtigkeit";
@@ -7251,6 +7993,11 @@ inline const char *espcontrol_i18n_key_de(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Dieses Gerät in Home Assistant auf einen\nVerschlüsselungsschlüssel oder Verbindungshinweis prüfen";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Einstellungen > Geräte & Dienste\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Aktuell";
+  if (std::strcmp(key, "lock_locked") == 0) return "Verriegelt";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Entriegelt";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Nicht gruppiert";
+  if (std::strcmp(key, "presence_detected") == 0) return "Erkannt";
+  if (std::strcmp(key, "presence_clear") == 0) return "Frei";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -7308,6 +8055,7 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Secando";
   if (std::strcmp(key, "dust") == 0) return "Polvo";
   if (std::strcmp(key, "enter_pin") == 0) return "Introducir PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Verificando PIN";
   if (std::strcmp(key, "exceptional") == 0) return "Excepcional";
   if (std::strcmp(key, "fan") == 0) return "Ventilador";
   if (std::strcmp(key, "fog") == 0) return "Niebla";
@@ -7341,6 +8089,19 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Objetivo bajo";
   if (std::strcmp(key, "media") == 0) return "Multimedia";
   if (std::strcmp(key, "media_control") == 0) return "Control multimedia";
+  if (std::strcmp(key, "media_type_music") == 0) return "Música";
+  if (std::strcmp(key, "media_type_album") == 0) return "Álbum";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artista";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Canal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episodio";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Pódcast";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Serie de TV";
+  if (std::strcmp(key, "media_type_video") == 0) return "Vídeo";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Película";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplicación";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Fuente multimedia";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Dirección web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personalizado";
   if (std::strcmp(key, "playlist") == 0) return "Lista de reproducción";
   if (std::strcmp(key, "cover_art") == 0) return "Portada";
   if (std::strcmp(key, "medium") == 0) return "Medio";
@@ -7387,6 +8148,7 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(key, "pause") == 0) return "Pausa";
   if (std::strcmp(key, "paused") == 0) return "En pausa";
+  if (std::strcmp(key, "timer_running") == 0) return "En marcha";
   if (std::strcmp(key, "pending") == 0) return "Pendiente";
   if (std::strcmp(key, "permanenthold") == 0) return "Retención permanente";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN no aceptado";
@@ -7506,6 +8268,17 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noche";
   if (std::strcmp(key, "timer") == 0) return "Temporizador";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirmar";
+  if (std::strcmp(key, "flights") == 0) return "Vuelos";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Ahora en la zona";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entraron en la zona";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Salieron de la zona";
+  if (std::strcmp(key, "flights_none") == 0) return "No hay vuelos";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Datos de vuelo no disponibles";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Avión desconocido";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Ascendiendo";
+  if (std::strcmp(key, "flights_descending") == 0) return "Descendiendo";
+  if (std::strcmp(key, "flights_level") == 0) return "Nivelado";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "En tierra";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi de invitados";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "El Wi-Fi no ha cambiado";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Conéctate al punto de acceso WiFi";
@@ -7517,6 +8290,7 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Lluvia";
   if (std::strcmp(key, "rain_chance") == 0) return "Probabilidad de lluvia";
   if (std::strcmp(key, "rainfall") == 0) return "Precipitación";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitación";
   if (std::strcmp(key, "wind") == 0) return "Viento";
   if (std::strcmp(key, "air_pressure") == 0) return "Presión atmosférica";
   if (std::strcmp(key, "visibility") == 0) return "Visibilidad";
@@ -7547,6 +8321,11 @@ inline const char *espcontrol_i18n_key_es(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Revisa este dispositivo en Home Assistant\npor una clave de cifrado o alerta de conexión";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Ajustes > Dispositivos y servicios\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Ahora";
+  if (std::strcmp(key, "lock_locked") == 0) return "Bloqueado";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Desbloqueado";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Sin agrupar";
+  if (std::strcmp(key, "presence_detected") == 0) return "Detectado";
+  if (std::strcmp(key, "presence_clear") == 0) return "Despejado";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -7606,6 +8385,7 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Kuivaa";
   if (std::strcmp(key, "dust") == 0) return "Pöly";
   if (std::strcmp(key, "enter_pin") == 0) return "Syötä PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Tarkistetaan PIN";
   if (std::strcmp(key, "error") == 0) return "Virhe";
   if (std::strcmp(key, "exceptional") == 0) return "Poikkeuksellinen";
   if (std::strcmp(key, "fan") == 0) return "Tuuletin";
@@ -7639,6 +8419,17 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Matala";
   if (std::strcmp(key, "low_target") == 0) return "Alaraja";
   if (std::strcmp(key, "media_control") == 0) return "Median ohjaus";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musiikki";
+  if (std::strcmp(key, "media_type_album") == 0) return "Albumi";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artisti";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanava";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Jakso";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV-ohjelma";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Elokuva";
+  if (std::strcmp(key, "media_type_app") == 0) return "Sovellus";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Medialähde";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Verkko-osoite";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Mukautettu";
   if (std::strcmp(key, "playlist") == 0) return "Soittolista";
   if (std::strcmp(key, "cover_art") == 0) return "Kansikuva";
   if (std::strcmp(key, "medium") == 0) return "Keskitaso";
@@ -7686,6 +8477,7 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Paikoin lumisadetta";
   if (std::strcmp(key, "pause") == 0) return "Tauko";
   if (std::strcmp(key, "paused") == 0) return "Keskeytetty";
+  if (std::strcmp(key, "timer_running") == 0) return "Käynnissä";
   if (std::strcmp(key, "pending") == 0) return "Odottaa";
   if (std::strcmp(key, "permanenthold") == 0) return "Pysyvä pito";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN-koodia ei hyväksytty";
@@ -7805,6 +8597,17 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Yö";
   if (std::strcmp(key, "timer") == 0) return "Ajastin";
   if (std::strcmp(key, "timer_confirm") == 0) return "Vahvista";
+  if (std::strcmp(key, "flights") == 0) return "Lennot";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Nyt alueella";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Saapuneet alueelle";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Poistuneet alueelta";
+  if (std::strcmp(key, "flights_none") == 0) return "Ei lentoja";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Lentotiedot eivät ole saatavilla";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Tuntematon kone";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Nousee";
+  if (std::strcmp(key, "flights_descending") == 0) return "Laskee";
+  if (std::strcmp(key, "flights_level") == 0) return "Vaakalento";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Maassa";
   if (std::strcmp(key, "guest_wifi") == 0) return "Vieras-Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi ei muuttunut";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Yhdistä WiFi-tukiasemaan";
@@ -7816,6 +8619,8 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Sade";
   if (std::strcmp(key, "rain_chance") == 0) return "Sateen todennäköisyys";
   if (std::strcmp(key, "rainfall") == 0) return "Sademäärä";
+  if (std::strcmp(key, "precipitation") == 0) return "Sade";
+  if (std::strcmp(key, "temperature_short") == 0) return "Lämpöt.";
   if (std::strcmp(key, "wind") == 0) return "Tuuli";
   if (std::strcmp(key, "air_pressure") == 0) return "Ilmanpaine";
   if (std::strcmp(key, "visibility") == 0) return "Näkyvyys";
@@ -7847,6 +8652,11 @@ inline const char *espcontrol_i18n_key_fi(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Tarkista tämä laite Home Assistantissa\nsalausavaimen tai yhteysilmoituksen varalta";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Asetukset > Laitteet ja palvelut\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Nyt";
+  if (std::strcmp(key, "lock_locked") == 0) return "Lukittu";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Avattu";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Ryhmittämätön";
+  if (std::strcmp(key, "presence_detected") == 0) return "Havaittu";
+  if (std::strcmp(key, "presence_clear") == 0) return "Vapaa";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -7901,6 +8711,7 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Déshumidification";
   if (std::strcmp(key, "dust") == 0) return "Poussière";
   if (std::strcmp(key, "enter_pin") == 0) return "Saisir le PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Vérification du PIN";
   if (std::strcmp(key, "error") == 0) return "Erreur";
   if (std::strcmp(key, "exceptional") == 0) return "Exceptionnel";
   if (std::strcmp(key, "fan") == 0) return "Ventilateur";
@@ -7935,6 +8746,17 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Cible basse";
   if (std::strcmp(key, "media") == 0) return "Média";
   if (std::strcmp(key, "media_control") == 0) return "Contrôle multimédia";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musique";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artiste";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Chaîne";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Épisode";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Série TV";
+  if (std::strcmp(key, "media_type_video") == 0) return "Vidéo";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Application";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Source multimédia";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Adresse web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personnalisé";
   if (std::strcmp(key, "playlist") == 0) return "Liste de lecture";
   if (std::strcmp(key, "cover_art") == 0) return "Pochette";
   if (std::strcmp(key, "medium") == 0) return "Moyen";
@@ -7977,6 +8799,7 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "partly_snow_and_rain") == 0) return "Neige et pluie éparses";
   if (std::strcmp(key, "partly_snowy") == 0) return "Partiellement neigeux";
   if (std::strcmp(key, "paused") == 0) return "En pause";
+  if (std::strcmp(key, "timer_running") == 0) return "En cours";
   if (std::strcmp(key, "pending") == 0) return "En attente";
   if (std::strcmp(key, "permanenthold") == 0) return "Maintien permanent";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN refusé";
@@ -8095,6 +8918,17 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Nuit";
   if (std::strcmp(key, "timer") == 0) return "Minuteur";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirmer";
+  if (std::strcmp(key, "flights") == 0) return "Vols";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Dans la zone";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entrés dans la zone";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Sortis de la zone";
+  if (std::strcmp(key, "flights_none") == 0) return "Aucun vol";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Données de vol indisponibles";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Avion inconnu";
+  if (std::strcmp(key, "flights_climbing") == 0) return "En montée";
+  if (std::strcmp(key, "flights_descending") == 0) return "En descente";
+  if (std::strcmp(key, "flights_level") == 0) return "En palier";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Au sol";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi invité";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Le Wi-Fi n’a pas changé";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Connectez-vous au point d’accès WiFi";
@@ -8106,6 +8940,7 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Pluie";
   if (std::strcmp(key, "rain_chance") == 0) return "Risque de pluie";
   if (std::strcmp(key, "rainfall") == 0) return "Précipitations";
+  if (std::strcmp(key, "precipitation") == 0) return "Précipitations";
   if (std::strcmp(key, "wind") == 0) return "Vent";
   if (std::strcmp(key, "air_pressure") == 0) return "Pression atmosphérique";
   if (std::strcmp(key, "visibility") == 0) return "Visibilité";
@@ -8136,6 +8971,11 @@ inline const char *espcontrol_i18n_key_fr(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Vérifiez cet appareil dans Home Assistant\npour une clé de chiffrement ou une alerte de connexion";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Paramètres > Appareils et services\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Actuellement";
+  if (std::strcmp(key, "lock_locked") == 0) return "Verrouillé";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Déverrouillé";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Non groupé";
+  if (std::strcmp(key, "presence_detected") == 0) return "Détecté";
+  if (std::strcmp(key, "presence_clear") == 0) return "Libre";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -8195,6 +9035,7 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "מייבש";
   if (std::strcmp(key, "dust") == 0) return "אבק";
   if (std::strcmp(key, "enter_pin") == 0) return "הזינו קוד";
+  if (std::strcmp(key, "checking_pin") == 0) return "בדיקת קוד PIN";
   if (std::strcmp(key, "error") == 0) return "שגיאה";
   if (std::strcmp(key, "exceptional") == 0) return "חריג";
   if (std::strcmp(key, "fan") == 0) return "מאוורר";
@@ -8229,6 +9070,19 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "יעד תחתון";
   if (std::strcmp(key, "media") == 0) return "מדיה";
   if (std::strcmp(key, "media_control") == 0) return "בקרת מדיה";
+  if (std::strcmp(key, "media_type_music") == 0) return "מוזיקה";
+  if (std::strcmp(key, "media_type_album") == 0) return "אלבום";
+  if (std::strcmp(key, "media_type_artist") == 0) return "אמן";
+  if (std::strcmp(key, "media_type_channel") == 0) return "ערוץ";
+  if (std::strcmp(key, "media_type_episode") == 0) return "פרק";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "פודקאסט";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "תוכנית טלוויזיה";
+  if (std::strcmp(key, "media_type_video") == 0) return "וידאו";
+  if (std::strcmp(key, "media_type_movie") == 0) return "סרט";
+  if (std::strcmp(key, "media_type_app") == 0) return "יישום";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "מקור מדיה";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "כתובת אינטרנט";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "מותאם אישית";
   if (std::strcmp(key, "playlist") == 0) return "רשימת השמעה";
   if (std::strcmp(key, "cover_art") == 0) return "עטיפת אלבום";
   if (std::strcmp(key, "medium") == 0) return "בינוני";
@@ -8276,6 +9130,7 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "שלג מקומי";
   if (std::strcmp(key, "pause") == 0) return "השהיה";
   if (std::strcmp(key, "paused") == 0) return "מושהה";
+  if (std::strcmp(key, "timer_running") == 0) return "פועל";
   if (std::strcmp(key, "pending") == 0) return "בהמתנה";
   if (std::strcmp(key, "permanenthold") == 0) return "קיבוע תמידי";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "הקוד לא התקבל";
@@ -8396,6 +9251,17 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "לילה";
   if (std::strcmp(key, "timer") == 0) return "טיימר";
   if (std::strcmp(key, "timer_confirm") == 0) return "לאישור";
+  if (std::strcmp(key, "flights") == 0) return "טיסות";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "כעת באזור";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "נכנסו לאזור";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "יצאו מהאזור";
+  if (std::strcmp(key, "flights_none") == 0) return "אין טיסות";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "נתוני טיסה אינם זמינים";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "מטוס לא ידוע";
+  if (std::strcmp(key, "flights_climbing") == 0) return "מטפס";
+  if (std::strcmp(key, "flights_descending") == 0) return "יורד";
+  if (std::strcmp(key, "flights_level") == 0) return "בגובה קבוע";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "על הקרקע";
   if (std::strcmp(key, "guest_wifi") == 0) return "רשת אורחים";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "מצב ה-WiFi לא השתנה";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "התחברו לנקודת הגישה של WiFi";
@@ -8407,6 +9273,8 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "גשם";
   if (std::strcmp(key, "rain_chance") == 0) return "סיכוי לגשם";
   if (std::strcmp(key, "rainfall") == 0) return "כמות משקעים";
+  if (std::strcmp(key, "precipitation") == 0) return "משקעים";
+  if (std::strcmp(key, "temperature_short") == 0) return "טמפ׳";
   if (std::strcmp(key, "wind") == 0) return "רוח";
   if (std::strcmp(key, "air_pressure") == 0) return "לחץ אוויר";
   if (std::strcmp(key, "visibility") == 0) return "ראות";
@@ -8438,6 +9306,11 @@ inline const char *espcontrol_i18n_key_he(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "בדקו את המכשיר ב-Home Assistant\nלאיתור מפתח הצפנה או התראת חיבור";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "הגדרות > מכשירים ושירותים\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "כעת";
+  if (std::strcmp(key, "lock_locked") == 0) return "נעול";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "לא נעול";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "לא מקובץ";
+  if (std::strcmp(key, "presence_detected") == 0) return "זוהה";
+  if (std::strcmp(key, "presence_clear") == 0) return "פנוי";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -8497,6 +9370,7 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Szárítás folyamatban";
   if (std::strcmp(key, "dust") == 0) return "Por";
   if (std::strcmp(key, "enter_pin") == 0) return "PIN megadása";
+  if (std::strcmp(key, "checking_pin") == 0) return "PIN ellenőrzése";
   if (std::strcmp(key, "error") == 0) return "Hiba";
   if (std::strcmp(key, "exceptional") == 0) return "Rendkívüli";
   if (std::strcmp(key, "fan") == 0) return "Ventilátor";
@@ -8531,6 +9405,17 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Alacsony célérték";
   if (std::strcmp(key, "media") == 0) return "Média";
   if (std::strcmp(key, "media_control") == 0) return "Médiavezérlés";
+  if (std::strcmp(key, "media_type_music") == 0) return "Zene";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Előadó";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Csatorna";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Epizód";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Tévéműsor";
+  if (std::strcmp(key, "media_type_video") == 0) return "Videó";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Alkalmazás";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Médiaforrás";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webcím";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Egyéni";
   if (std::strcmp(key, "playlist") == 0) return "Lejátszási lista";
   if (std::strcmp(key, "cover_art") == 0) return "Albumborító";
   if (std::strcmp(key, "medium") == 0) return "Közepes";
@@ -8576,6 +9461,7 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Helyenként havazás";
   if (std::strcmp(key, "pause") == 0) return "Szünet";
   if (std::strcmp(key, "paused") == 0) return "Szüneteltetve";
+  if (std::strcmp(key, "timer_running") == 0) return "Fut";
   if (std::strcmp(key, "pending") == 0) return "Függőben";
   if (std::strcmp(key, "permanenthold") == 0) return "Állandó tartás";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "A PIN nem lett elfogadva";
@@ -8696,6 +9582,17 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Éjszaka";
   if (std::strcmp(key, "timer") == 0) return "Időzítő";
   if (std::strcmp(key, "timer_confirm") == 0) return "Megerősítés";
+  if (std::strcmp(key, "flights") == 0) return "Járatok";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Jelenleg a területen";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Beléptek a területre";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Elhagyták a területet";
+  if (std::strcmp(key, "flights_none") == 0) return "Nincsenek járatok";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "A járatadatok nem érhetők el";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Ismeretlen repülőgép";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Emelkedik";
+  if (std::strcmp(key, "flights_descending") == 0) return "Süllyed";
+  if (std::strcmp(key, "flights_level") == 0) return "Vízszintes";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "A földön";
   if (std::strcmp(key, "guest_wifi") == 0) return "Vendég Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "A Wi-Fi állapota nem változott";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Csatlakozzon a WiFi-hotspothoz";
@@ -8707,6 +9604,8 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Eső";
   if (std::strcmp(key, "rain_chance") == 0) return "Eső valószínűsége";
   if (std::strcmp(key, "rainfall") == 0) return "Csapadék";
+  if (std::strcmp(key, "precipitation") == 0) return "Csapadék";
+  if (std::strcmp(key, "temperature_short") == 0) return "Hőm.";
   if (std::strcmp(key, "wind") == 0) return "Szél";
   if (std::strcmp(key, "air_pressure") == 0) return "Légnyomás";
   if (std::strcmp(key, "visibility") == 0) return "Látótávolság";
@@ -8738,6 +9637,11 @@ inline const char *espcontrol_i18n_key_hu(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Ellenőrizze ezt az eszközt a Home Assistantban:\ntitkosítási kulcs vagy kapcsolati figyelmeztetés";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Beállítások > Eszközök és szolgáltatások\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Jelenleg";
+  if (std::strcmp(key, "lock_locked") == 0) return "Zárva";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Nyitva";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Nincs csoportban";
+  if (std::strcmp(key, "presence_detected") == 0) return "Észlelve";
+  if (std::strcmp(key, "presence_clear") == 0) return "Szabad";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -8795,6 +9699,7 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Deumidificazione";
   if (std::strcmp(key, "dust") == 0) return "Polvere";
   if (std::strcmp(key, "enter_pin") == 0) return "Inserisci PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Verifica PIN";
   if (std::strcmp(key, "error") == 0) return "Errore";
   if (std::strcmp(key, "exceptional") == 0) return "Eccezionale";
   if (std::strcmp(key, "fan") == 0) return "Ventola";
@@ -8828,6 +9733,15 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Basso";
   if (std::strcmp(key, "low_target") == 0) return "Target basso";
   if (std::strcmp(key, "media_control") == 0) return "Controllo multimediale";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musica";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artista";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Canale";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episodio";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Serie TV";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Sorgente multimediale";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Indirizzo web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personalizzato";
   if (std::strcmp(key, "cover_art") == 0) return "Copertina";
   if (std::strcmp(key, "medium") == 0) return "Medio";
   if (std::strcmp(key, "mode") == 0) return "Modalità";
@@ -8873,6 +9787,7 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Neve a tratti";
   if (std::strcmp(key, "pause") == 0) return "Pausa";
   if (std::strcmp(key, "paused") == 0) return "In pausa";
+  if (std::strcmp(key, "timer_running") == 0) return "In corso";
   if (std::strcmp(key, "pending") == 0) return "In attesa";
   if (std::strcmp(key, "permanenthold") == 0) return "Fisso";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN non accettato";
@@ -8989,6 +9904,17 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "daytime") == 0) return "Giorno";
   if (std::strcmp(key, "nighttime") == 0) return "Notte";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confermare";
+  if (std::strcmp(key, "flights") == 0) return "Voli";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Ora nell’area";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entrati nell’area";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Usciti dall’area";
+  if (std::strcmp(key, "flights_none") == 0) return "Nessun volo";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Dati di volo non disponibili";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Aereo sconosciuto";
+  if (std::strcmp(key, "flights_climbing") == 0) return "In salita";
+  if (std::strcmp(key, "flights_descending") == 0) return "In discesa";
+  if (std::strcmp(key, "flights_level") == 0) return "In quota";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "A terra";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi ospiti";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Il Wi-Fi non è cambiato";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Connettiti all’hotspot WiFi";
@@ -9000,6 +9926,7 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Pioggia";
   if (std::strcmp(key, "rain_chance") == 0) return "Probabilità di pioggia";
   if (std::strcmp(key, "rainfall") == 0) return "Precipitazioni";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitazioni";
   if (std::strcmp(key, "wind") == 0) return "Vento";
   if (std::strcmp(key, "air_pressure") == 0) return "Pressione atmosferica";
   if (std::strcmp(key, "visibility") == 0) return "Visibilità";
@@ -9030,6 +9957,11 @@ inline const char *espcontrol_i18n_key_it(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Controlla questo dispositivo in Home Assistant\nper una chiave di crittografia o un avviso di connessione";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Impostazioni > Dispositivi e servizi\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Attualmente";
+  if (std::strcmp(key, "lock_locked") == 0) return "Bloccato";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Sbloccato";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Non raggruppato";
+  if (std::strcmp(key, "presence_detected") == 0) return "Rilevato";
+  if (std::strcmp(key, "presence_clear") == 0) return "Libero";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -9086,6 +10018,7 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Tørker";
   if (std::strcmp(key, "dust") == 0) return "Støv";
   if (std::strcmp(key, "enter_pin") == 0) return "Skriv inn PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Sjekker PIN";
   if (std::strcmp(key, "error") == 0) return "Feil";
   if (std::strcmp(key, "exceptional") == 0) return "Eksepsjonelt";
   if (std::strcmp(key, "fan") == 0) return "Vifte";
@@ -9119,6 +10052,14 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Lav";
   if (std::strcmp(key, "low_target") == 0) return "Lavt mål";
   if (std::strcmp(key, "media_control") == 0) return "Mediekontroll";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musikk";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Podkast";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV-serie";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Mediekilde";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Nettadresse";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Egendefinert";
   if (std::strcmp(key, "playlist") == 0) return "Spilleliste";
   if (std::strcmp(key, "cover_art") == 0) return "Albumomslag";
   if (std::strcmp(key, "medium") == 0) return "Middels";
@@ -9165,6 +10106,7 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "partly_snow_and_rain") == 0) return "Delvis snø og regn";
   if (std::strcmp(key, "partly_snowy") == 0) return "Delvis snø";
   if (std::strcmp(key, "paused") == 0) return "Pauset";
+  if (std::strcmp(key, "timer_running") == 0) return "Kjører";
   if (std::strcmp(key, "pending") == 0) return "Venter";
   if (std::strcmp(key, "permanenthold") == 0) return "Permanent holding";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN ble ikke godtatt";
@@ -9283,6 +10225,17 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Nattetid";
   if (std::strcmp(key, "timer") == 0) return "Tidtaker";
   if (std::strcmp(key, "timer_confirm") == 0) return "Bekreft";
+  if (std::strcmp(key, "flights") == 0) return "Fly";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "I området nå";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Kommet inn i området";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Forlatt området";
+  if (std::strcmp(key, "flights_none") == 0) return "Ingen flyvninger";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Flydata er ikke tilgjengelig";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Ukjent fly";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stiger";
+  if (std::strcmp(key, "flights_descending") == 0) return "Synker";
+  if (std::strcmp(key, "flights_level") == 0) return "Vannrett";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "På bakken";
   if (std::strcmp(key, "guest_wifi") == 0) return "Gjeste-Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi ble ikke endret";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Koble til WiFi-hotspotet";
@@ -9294,6 +10247,7 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Regn";
   if (std::strcmp(key, "rain_chance") == 0) return "Sjanse for regn";
   if (std::strcmp(key, "rainfall") == 0) return "Nedbør";
+  if (std::strcmp(key, "precipitation") == 0) return "Nedbør";
   if (std::strcmp(key, "wind") == 0) return "Vind";
   if (std::strcmp(key, "air_pressure") == 0) return "Lufttrykk";
   if (std::strcmp(key, "visibility") == 0) return "Sikt";
@@ -9324,6 +10278,11 @@ inline const char *espcontrol_i18n_key_nb(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Sjekk denne enheten i Home Assistant\nfor en krypteringsnøkkel eller et tilkoblingsvarsel";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Innstillinger > Enheter og tjenester\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Nå";
+  if (std::strcmp(key, "lock_locked") == 0) return "Låst";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Låst opp";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Ikke gruppert";
+  if (std::strcmp(key, "presence_detected") == 0) return "Registrert";
+  if (std::strcmp(key, "presence_clear") == 0) return "Klart";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -9382,6 +10341,7 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Drogen";
   if (std::strcmp(key, "dust") == 0) return "Stof";
   if (std::strcmp(key, "enter_pin") == 0) return "Voer pincode in";
+  if (std::strcmp(key, "checking_pin") == 0) return "Pincode controleren";
   if (std::strcmp(key, "error") == 0) return "Fout";
   if (std::strcmp(key, "exceptional") == 0) return "Uitzonderlijk";
   if (std::strcmp(key, "fan") == 0) return "Ventilator";
@@ -9415,6 +10375,15 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Laag";
   if (std::strcmp(key, "low_target") == 0) return "Laag doel";
   if (std::strcmp(key, "media_control") == 0) return "Mediabediening";
+  if (std::strcmp(key, "media_type_music") == 0) return "Muziek";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artiest";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanaal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Aflevering";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Tv-serie";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Mediabron";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webadres";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Aangepast";
   if (std::strcmp(key, "playlist") == 0) return "Afspeellijst";
   if (std::strcmp(key, "cover_art") == 0) return "Albumhoes";
   if (std::strcmp(key, "medium") == 0) return "Gemiddeld";
@@ -9461,6 +10430,7 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Plaatselijk sneeuw";
   if (std::strcmp(key, "pause") == 0) return "Pauze";
   if (std::strcmp(key, "paused") == 0) return "Gepauzeerd";
+  if (std::strcmp(key, "timer_running") == 0) return "Actief";
   if (std::strcmp(key, "pending") == 0) return "In afwachting";
   if (std::strcmp(key, "permanenthold") == 0) return "Permanent vasthouden";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "Pincode is niet geaccepteerd";
@@ -9576,6 +10546,17 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "daytime") == 0) return "Overdag";
   if (std::strcmp(key, "nighttime") == 0) return "Nacht";
   if (std::strcmp(key, "timer_confirm") == 0) return "Bevestigen";
+  if (std::strcmp(key, "flights") == 0) return "Vluchten";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Nu in het gebied";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Gebied binnengekomen";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Gebied verlaten";
+  if (std::strcmp(key, "flights_none") == 0) return "Geen vluchten";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Vluchtgegevens niet beschikbaar";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Onbekend vliegtuig";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stijgend";
+  if (std::strcmp(key, "flights_descending") == 0) return "Dalend";
+  if (std::strcmp(key, "flights_level") == 0) return "Horizontaal";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Aan de grond";
   if (std::strcmp(key, "guest_wifi") == 0) return "Gastwifi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wifi is niet gewijzigd";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Maak verbinding met de WiFi-hotspot";
@@ -9587,6 +10568,7 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Regen";
   if (std::strcmp(key, "rain_chance") == 0) return "Kans op regen";
   if (std::strcmp(key, "rainfall") == 0) return "Neerslag";
+  if (std::strcmp(key, "precipitation") == 0) return "Neerslag";
   if (std::strcmp(key, "air_pressure") == 0) return "Luchtdruk";
   if (std::strcmp(key, "visibility") == 0) return "Zicht";
   if (std::strcmp(key, "humidity") == 0) return "Luchtvochtigheid";
@@ -9613,6 +10595,11 @@ inline const char *espcontrol_i18n_key_nl(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Controleer dit apparaat in Home Assistant\nop een encryptiesleutel of verbindingsmelding";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Instellingen > Apparaten & diensten\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Momenteel";
+  if (std::strcmp(key, "lock_locked") == 0) return "Vergrendeld";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Ontgrendeld";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Niet gegroepeerd";
+  if (std::strcmp(key, "presence_detected") == 0) return "Gedetecteerd";
+  if (std::strcmp(key, "presence_clear") == 0) return "Vrij";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -9669,6 +10656,7 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Osusza";
   if (std::strcmp(key, "dust") == 0) return "Pył";
   if (std::strcmp(key, "enter_pin") == 0) return "Wpisz PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Sprawdzanie PIN-u";
   if (std::strcmp(key, "error") == 0) return "Błąd";
   if (std::strcmp(key, "exceptional") == 0) return "Wyjątkowe";
   if (std::strcmp(key, "fan") == 0) return "Wentylator";
@@ -9702,6 +10690,17 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Niski";
   if (std::strcmp(key, "low_target") == 0) return "Niski cel";
   if (std::strcmp(key, "media_control") == 0) return "Sterowanie multimediami";
+  if (std::strcmp(key, "media_type_music") == 0) return "Muzyka";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Wykonawca";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanał";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Odcinek";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Program telewizyjny";
+  if (std::strcmp(key, "media_type_video") == 0) return "Wideo";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplikacja";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Źródło multimediów";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Adres WWW";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Niestandardowe";
   if (std::strcmp(key, "playlist") == 0) return "Playlista";
   if (std::strcmp(key, "cover_art") == 0) return "Okładka";
   if (std::strcmp(key, "medium") == 0) return "Średni";
@@ -9749,6 +10748,7 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Częściowo śnieżnie";
   if (std::strcmp(key, "pause") == 0) return "Pauza";
   if (std::strcmp(key, "paused") == 0) return "Wstrzymane";
+  if (std::strcmp(key, "timer_running") == 0) return "W toku";
   if (std::strcmp(key, "pending") == 0) return "Oczekujące";
   if (std::strcmp(key, "permanenthold") == 0) return "Stałe podtrzymanie";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN nie został zaakceptowany";
@@ -9867,6 +10867,17 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noc";
   if (std::strcmp(key, "timer") == 0) return "Minutnik";
   if (std::strcmp(key, "timer_confirm") == 0) return "Potwierdzić";
+  if (std::strcmp(key, "flights") == 0) return "Loty";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Obecnie w obszarze";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Wleciały do obszaru";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Wyleciały z obszaru";
+  if (std::strcmp(key, "flights_none") == 0) return "Brak lotów";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Dane lotów niedostępne";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Nieznany samolot";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Wznosi się";
+  if (std::strcmp(key, "flights_descending") == 0) return "Zniża się";
+  if (std::strcmp(key, "flights_level") == 0) return "Lot poziomy";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Na ziemi";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi dla gości";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Stan Wi-Fi nie zmienił się";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Połącz się z hotspotem WiFi";
@@ -9878,6 +10889,7 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Deszcz";
   if (std::strcmp(key, "rain_chance") == 0) return "Prawdopodobieństwo deszczu";
   if (std::strcmp(key, "rainfall") == 0) return "Opady";
+  if (std::strcmp(key, "precipitation") == 0) return "Opady";
   if (std::strcmp(key, "wind") == 0) return "Wiatr";
   if (std::strcmp(key, "air_pressure") == 0) return "Ciśnienie atmosferyczne";
   if (std::strcmp(key, "visibility") == 0) return "Widoczność";
@@ -9909,6 +10921,11 @@ inline const char *espcontrol_i18n_key_pl(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Sprawdź to urządzenie w Home Assistant:\nklucz szyfrowania lub alert połączenia";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Ustawienia > Urządzenia i usługi\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Obecnie";
+  if (std::strcmp(key, "lock_locked") == 0) return "Zablokowany";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Odblokowany";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Bez grupy";
+  if (std::strcmp(key, "presence_detected") == 0) return "Wykryto";
+  if (std::strcmp(key, "presence_clear") == 0) return "Brak obecności";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -9965,6 +10982,7 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Secando";
   if (std::strcmp(key, "dust") == 0) return "Poeira";
   if (std::strcmp(key, "enter_pin") == 0) return "Inserir PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Verificando PIN";
   if (std::strcmp(key, "error") == 0) return "Erro";
   if (std::strcmp(key, "exceptional") == 0) return "Excepcional";
   if (std::strcmp(key, "fan") == 0) return "Ventilador";
@@ -9999,6 +11017,18 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Alvo baixo";
   if (std::strcmp(key, "media") == 0) return "Mídia";
   if (std::strcmp(key, "media_control") == 0) return "Controle de mídia";
+  if (std::strcmp(key, "media_type_music") == 0) return "Música";
+  if (std::strcmp(key, "media_type_album") == 0) return "Álbum";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artista";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Canal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episódio";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Programa de TV";
+  if (std::strcmp(key, "media_type_video") == 0) return "Vídeo";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Filme";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplicativo";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Fonte de mídia";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Endereço web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personalizado";
   if (std::strcmp(key, "playlist") == 0) return "Lista de reprodução";
   if (std::strcmp(key, "cover_art") == 0) return "Capa do álbum";
   if (std::strcmp(key, "medium") == 0) return "Médio";
@@ -10046,6 +11076,7 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(key, "pause") == 0) return "Pausa";
   if (std::strcmp(key, "paused") == 0) return "Pausado";
+  if (std::strcmp(key, "timer_running") == 0) return "Em andamento";
   if (std::strcmp(key, "pending") == 0) return "Pendente";
   if (std::strcmp(key, "permanenthold") == 0) return "Retenção permanente";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN não aceito";
@@ -10164,6 +11195,17 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noite";
   if (std::strcmp(key, "timer") == 0) return "Temporizador";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirmar";
+  if (std::strcmp(key, "flights") == 0) return "Voos";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Agora na área";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entraram na área";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Saíram da área";
+  if (std::strcmp(key, "flights_none") == 0) return "Nenhum voo";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Dados de voo indisponíveis";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Aeronave desconhecida";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Subindo";
+  if (std::strcmp(key, "flights_descending") == 0) return "Descendo";
+  if (std::strcmp(key, "flights_level") == 0) return "Nivelado";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "No solo";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi de convidados";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "O Wi-Fi não mudou";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Conecte-se ao ponto de acesso WiFi";
@@ -10175,6 +11217,7 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Chuva";
   if (std::strcmp(key, "rain_chance") == 0) return "Probabilidade de chuva";
   if (std::strcmp(key, "rainfall") == 0) return "Precipitação";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitação";
   if (std::strcmp(key, "wind") == 0) return "Vento";
   if (std::strcmp(key, "air_pressure") == 0) return "Pressão atmosférica";
   if (std::strcmp(key, "visibility") == 0) return "Visibilidade";
@@ -10205,6 +11248,11 @@ inline const char *espcontrol_i18n_key_pt_br(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Verifique este dispositivo no Home Assistant\nquanto a uma chave de criptografia ou alerta de conexão";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Configurações > Dispositivos e serviços\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Agora";
+  if (std::strcmp(key, "lock_locked") == 0) return "Trancado";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Destrancado";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Sem grupo";
+  if (std::strcmp(key, "presence_detected") == 0) return "Detectado";
+  if (std::strcmp(key, "presence_clear") == 0) return "Livre";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -10262,6 +11310,7 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "A secar";
   if (std::strcmp(key, "dust") == 0) return "Pó";
   if (std::strcmp(key, "enter_pin") == 0) return "Introduzir PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "A verificar PIN";
   if (std::strcmp(key, "error") == 0) return "Erro";
   if (std::strcmp(key, "exceptional") == 0) return "Excecional";
   if (std::strcmp(key, "fan") == 0) return "Ventoinha";
@@ -10296,6 +11345,18 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Alvo baixo";
   if (std::strcmp(key, "media") == 0) return "Multimédia";
   if (std::strcmp(key, "media_control") == 0) return "Controlo multimédia";
+  if (std::strcmp(key, "media_type_music") == 0) return "Música";
+  if (std::strcmp(key, "media_type_album") == 0) return "Álbum";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Artista";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Canal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episódio";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Programa de televisão";
+  if (std::strcmp(key, "media_type_video") == 0) return "Vídeo";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Filme";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplicação";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Fonte multimédia";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Endereço web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personalizado";
   if (std::strcmp(key, "playlist") == 0) return "Lista de reprodução";
   if (std::strcmp(key, "cover_art") == 0) return "Capa do álbum";
   if (std::strcmp(key, "medium") == 0) return "Médio";
@@ -10343,6 +11404,7 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Parcialmente nevado";
   if (std::strcmp(key, "pause") == 0) return "Pausa";
   if (std::strcmp(key, "paused") == 0) return "Em pausa";
+  if (std::strcmp(key, "timer_running") == 0) return "Em execução";
   if (std::strcmp(key, "pending") == 0) return "Pendente";
   if (std::strcmp(key, "permanenthold") == 0) return "Retenção permanente";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN não aceite";
@@ -10461,6 +11523,17 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noite";
   if (std::strcmp(key, "timer") == 0) return "Temporizador";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirmar";
+  if (std::strcmp(key, "flights") == 0) return "Voos";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Agora na área";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Entraram na área";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Saíram da área";
+  if (std::strcmp(key, "flights_none") == 0) return "Nenhum voo";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Dados de voo indisponíveis";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Aeronave desconhecida";
+  if (std::strcmp(key, "flights_climbing") == 0) return "A subir";
+  if (std::strcmp(key, "flights_descending") == 0) return "A descer";
+  if (std::strcmp(key, "flights_level") == 0) return "Nivelado";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Em terra";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi de convidados";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "O Wi-Fi não mudou";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Ligue-se ao ponto de acesso WiFi";
@@ -10472,6 +11545,7 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Chuva";
   if (std::strcmp(key, "rain_chance") == 0) return "Probabilidade de chuva";
   if (std::strcmp(key, "rainfall") == 0) return "Precipitação";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitação";
   if (std::strcmp(key, "wind") == 0) return "Vento";
   if (std::strcmp(key, "air_pressure") == 0) return "Pressão atmosférica";
   if (std::strcmp(key, "visibility") == 0) return "Visibilidade";
@@ -10502,6 +11576,11 @@ inline const char *espcontrol_i18n_key_pt(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Verifique este dispositivo no Home Assistant\nquanto a uma chave de encriptação ou alerta de ligação";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Definições > Dispositivos e serviços\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Atualmente";
+  if (std::strcmp(key, "lock_locked") == 0) return "Trancado";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Destrancado";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Sem grupo";
+  if (std::strcmp(key, "presence_detected") == 0) return "Detetado";
+  if (std::strcmp(key, "presence_clear") == 0) return "Livre";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -10561,6 +11640,7 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Se usucă";
   if (std::strcmp(key, "dust") == 0) return "Praf";
   if (std::strcmp(key, "enter_pin") == 0) return "Introdu PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Verificare PIN";
   if (std::strcmp(key, "error") == 0) return "Eroare";
   if (std::strcmp(key, "exceptional") == 0) return "Excepțional";
   if (std::strcmp(key, "fan") == 0) return "Ventilator";
@@ -10594,6 +11674,15 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Scăzut";
   if (std::strcmp(key, "low_target") == 0) return "Țintă scăzută";
   if (std::strcmp(key, "media_control") == 0) return "Control media";
+  if (std::strcmp(key, "media_type_music") == 0) return "Muzică";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Canal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Episod";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Emisiune TV";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplicație";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Sursă media";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Adresă web";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Personalizat";
   if (std::strcmp(key, "playlist") == 0) return "Listă de redare";
   if (std::strcmp(key, "cover_art") == 0) return "Copertă album";
   if (std::strcmp(key, "medium") == 0) return "Mediu";
@@ -10640,6 +11729,7 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Parțial ninsoare";
   if (std::strcmp(key, "pause") == 0) return "Pauză";
   if (std::strcmp(key, "paused") == 0) return "În pauză";
+  if (std::strcmp(key, "timer_running") == 0) return "În desfășurare";
   if (std::strcmp(key, "pending") == 0) return "În așteptare";
   if (std::strcmp(key, "permanenthold") == 0) return "Menținere permanentă";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN-ul nu a fost acceptat";
@@ -10760,6 +11850,17 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noapte";
   if (std::strcmp(key, "timer") == 0) return "Temporizator";
   if (std::strcmp(key, "timer_confirm") == 0) return "Confirmați";
+  if (std::strcmp(key, "flights") == 0) return "Zboruri";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Acum în zonă";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Au intrat în zonă";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Au ieșit din zonă";
+  if (std::strcmp(key, "flights_none") == 0) return "Niciun zbor";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Datele de zbor nu sunt disponibile";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Aeronavă necunoscută";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Urcă";
+  if (std::strcmp(key, "flights_descending") == 0) return "Coboară";
+  if (std::strcmp(key, "flights_level") == 0) return "Palier";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "La sol";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi pentru oaspeți";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Starea Wi-Fi nu s-a schimbat";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Conectați-vă la hotspotul WiFi";
@@ -10771,6 +11872,7 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Ploaie";
   if (std::strcmp(key, "rain_chance") == 0) return "Probabilitate de ploaie";
   if (std::strcmp(key, "rainfall") == 0) return "Precipitații";
+  if (std::strcmp(key, "precipitation") == 0) return "Precipitații";
   if (std::strcmp(key, "wind") == 0) return "Vânt";
   if (std::strcmp(key, "air_pressure") == 0) return "Presiune atmosferică";
   if (std::strcmp(key, "visibility") == 0) return "Vizibilitate";
@@ -10802,6 +11904,11 @@ inline const char *espcontrol_i18n_key_ro(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Verificați acest dispozitiv în Home Assistant\npentru o cheie de criptare sau o alertă de conexiune";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Setări > Dispozitive și servicii\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Acum";
+  if (std::strcmp(key, "lock_locked") == 0) return "Încuiat";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Descuiat";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Negrupat";
+  if (std::strcmp(key, "presence_detected") == 0) return "Detectat";
+  if (std::strcmp(key, "presence_clear") == 0) return "Liber";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -10860,6 +11967,7 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Осушается";
   if (std::strcmp(key, "dust") == 0) return "Пыль";
   if (std::strcmp(key, "enter_pin") == 0) return "Введите PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Проверка PIN";
   if (std::strcmp(key, "error") == 0) return "Ошибка";
   if (std::strcmp(key, "exceptional") == 0) return "Особые условия";
   if (std::strcmp(key, "fan") == 0) return "Вентилятор";
@@ -10894,6 +12002,19 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Нижняя цель";
   if (std::strcmp(key, "media") == 0) return "Медиа";
   if (std::strcmp(key, "media_control") == 0) return "Управление медиа";
+  if (std::strcmp(key, "media_type_music") == 0) return "Музыка";
+  if (std::strcmp(key, "media_type_album") == 0) return "Альбом";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Исполнитель";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Канал";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Эпизод";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Подкаст";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Телепередача";
+  if (std::strcmp(key, "media_type_video") == 0) return "Видео";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Фильм";
+  if (std::strcmp(key, "media_type_app") == 0) return "Приложение";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Источник медиа";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Веб-адрес";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Пользовательский";
   if (std::strcmp(key, "playlist") == 0) return "Плейлист";
   if (std::strcmp(key, "cover_art") == 0) return "Обложка";
   if (std::strcmp(key, "medium") == 0) return "Средняя";
@@ -10941,6 +12062,7 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Местами снег";
   if (std::strcmp(key, "pause") == 0) return "Пауза";
   if (std::strcmp(key, "paused") == 0) return "Приостановлено";
+  if (std::strcmp(key, "timer_running") == 0) return "Идёт";
   if (std::strcmp(key, "pending") == 0) return "Ожидание";
   if (std::strcmp(key, "permanenthold") == 0) return "Постоянное удержание";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN не принят";
@@ -11061,6 +12183,17 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Ночь";
   if (std::strcmp(key, "timer") == 0) return "Таймер";
   if (std::strcmp(key, "timer_confirm") == 0) return "Подтвердить";
+  if (std::strcmp(key, "flights") == 0) return "Рейсы";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Сейчас в зоне";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Вошли в зону";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Покинули зону";
+  if (std::strcmp(key, "flights_none") == 0) return "Нет рейсов";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Данные о рейсах недоступны";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Неизвестный самолёт";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Набор высоты";
+  if (std::strcmp(key, "flights_descending") == 0) return "Снижение";
+  if (std::strcmp(key, "flights_level") == 0) return "Горизонтальный полёт";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "На земле";
   if (std::strcmp(key, "guest_wifi") == 0) return "Гостевой Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Состояние Wi-Fi не изменилось";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Подключитесь к точке доступа WiFi";
@@ -11072,6 +12205,8 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Дождь";
   if (std::strcmp(key, "rain_chance") == 0) return "Вероятность дождя";
   if (std::strcmp(key, "rainfall") == 0) return "Осадки";
+  if (std::strcmp(key, "precipitation") == 0) return "Осадки";
+  if (std::strcmp(key, "temperature_short") == 0) return "Темп.";
   if (std::strcmp(key, "wind") == 0) return "Ветер";
   if (std::strcmp(key, "air_pressure") == 0) return "Атмосферное давление";
   if (std::strcmp(key, "visibility") == 0) return "Видимость";
@@ -11103,6 +12238,11 @@ inline const char *espcontrol_i18n_key_ru(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Проверьте это устройство в Home Assistant:\nключ шифрования или предупреждение о подключении";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Настройки > Устройства и службы\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Сейчас";
+  if (std::strcmp(key, "lock_locked") == 0) return "Заперто";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Отперто";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Без группы";
+  if (std::strcmp(key, "presence_detected") == 0) return "Обнаружено";
+  if (std::strcmp(key, "presence_clear") == 0) return "Свободно";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -11159,6 +12299,7 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Suší";
   if (std::strcmp(key, "dust") == 0) return "Prach";
   if (std::strcmp(key, "enter_pin") == 0) return "Zadajte PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Overovanie PIN-u";
   if (std::strcmp(key, "error") == 0) return "Chyba";
   if (std::strcmp(key, "exceptional") == 0) return "Výnimočné";
   if (std::strcmp(key, "fan") == 0) return "Ventilátor";
@@ -11193,6 +12334,16 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Nízky cieľ";
   if (std::strcmp(key, "media") == 0) return "Médiá";
   if (std::strcmp(key, "media_control") == 0) return "Ovládanie médií";
+  if (std::strcmp(key, "media_type_music") == 0) return "Hudba";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Interpret";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanál";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Epizóda";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Televízna relácia";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplikácia";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Zdroj médií";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webová adresa";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Vlastné";
   if (std::strcmp(key, "playlist") == 0) return "Zoznam skladieb";
   if (std::strcmp(key, "cover_art") == 0) return "Obal albumu";
   if (std::strcmp(key, "medium") == 0) return "Stredný";
@@ -11240,6 +12391,7 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Čiastočne sneží";
   if (std::strcmp(key, "pause") == 0) return "Pozastaviť";
   if (std::strcmp(key, "paused") == 0) return "Pozastavené";
+  if (std::strcmp(key, "timer_running") == 0) return "Beží";
   if (std::strcmp(key, "pending") == 0) return "Čaká";
   if (std::strcmp(key, "permanenthold") == 0) return "Trvalé podržanie";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN nebol prijatý";
@@ -11360,6 +12512,17 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noc";
   if (std::strcmp(key, "timer") == 0) return "Časovač";
   if (std::strcmp(key, "timer_confirm") == 0) return "Potvrdiť";
+  if (std::strcmp(key, "flights") == 0) return "Lety";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Aktuálne v oblasti";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Vstúpili do oblasti";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Opustili oblasť";
+  if (std::strcmp(key, "flights_none") == 0) return "Žiadne lety";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Údaje o letoch nie sú k dispozícii";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Neznáme lietadlo";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stúpa";
+  if (std::strcmp(key, "flights_descending") == 0) return "Klesá";
+  if (std::strcmp(key, "flights_level") == 0) return "Vodorovne";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Na zemi";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi pre hostí";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Stav Wi-Fi sa nezmenil";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Pripojte sa k WiFi hotspotu";
@@ -11371,6 +12534,8 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Dážď";
   if (std::strcmp(key, "rain_chance") == 0) return "Pravdepodobnosť dažďa";
   if (std::strcmp(key, "rainfall") == 0) return "Zrážky";
+  if (std::strcmp(key, "precipitation") == 0) return "Zrážky";
+  if (std::strcmp(key, "temperature_short") == 0) return "Tepl.";
   if (std::strcmp(key, "wind") == 0) return "Vietor";
   if (std::strcmp(key, "air_pressure") == 0) return "Tlak vzduchu";
   if (std::strcmp(key, "visibility") == 0) return "Dohľadnosť";
@@ -11402,6 +12567,11 @@ inline const char *espcontrol_i18n_key_sk(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Skontrolujte toto zariadenie v Home Assistant\npre šifrovací kľúč alebo upozornenie na pripojenie";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Nastavenia > Zariadenia a služby\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Aktuálne";
+  if (std::strcmp(key, "lock_locked") == 0) return "Zamknuté";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Odomknuté";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Nezoskupené";
+  if (std::strcmp(key, "presence_detected") == 0) return "Zistené";
+  if (std::strcmp(key, "presence_clear") == 0) return "Voľné";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -11460,6 +12630,7 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Suši";
   if (std::strcmp(key, "dust") == 0) return "Prah";
   if (std::strcmp(key, "enter_pin") == 0) return "Vnesi PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Preverjanje PIN-a";
   if (std::strcmp(key, "error") == 0) return "Napaka";
   if (std::strcmp(key, "exceptional") == 0) return "Izjemno";
   if (std::strcmp(key, "fan") == 0) return "Ventilator";
@@ -11494,6 +12665,17 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Nizka ciljna vrednost";
   if (std::strcmp(key, "media") == 0) return "Predstavnost";
   if (std::strcmp(key, "media_control") == 0) return "Nadzor predstavnosti";
+  if (std::strcmp(key, "media_type_music") == 0) return "Glasba";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Izvajalec";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Epizoda";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Podkast";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV-oddaja";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Aplikacija";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Vir predstavnosti";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Spletni naslov";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Po meri";
   if (std::strcmp(key, "playlist") == 0) return "Seznam predvajanja";
   if (std::strcmp(key, "cover_art") == 0) return "Naslovnica";
   if (std::strcmp(key, "medium") == 0) return "Srednje";
@@ -11537,6 +12719,7 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Delno snežno";
   if (std::strcmp(key, "pause") == 0) return "Premor";
   if (std::strcmp(key, "paused") == 0) return "Zaustavljeno";
+  if (std::strcmp(key, "timer_running") == 0) return "Teče";
   if (std::strcmp(key, "pending") == 0) return "V teku";
   if (std::strcmp(key, "permanenthold") == 0) return "Trajno zadržanje";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN ni bil sprejet";
@@ -11656,6 +12839,17 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Noč";
   if (std::strcmp(key, "timer") == 0) return "Časovnik";
   if (std::strcmp(key, "timer_confirm") == 0) return "Potrdi";
+  if (std::strcmp(key, "flights") == 0) return "Leti";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Trenutno na območju";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Vstopili na območje";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Zapustili območje";
+  if (std::strcmp(key, "flights_none") == 0) return "Ni letov";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Podatki o letih niso na voljo";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Neznano letalo";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Se dviga";
+  if (std::strcmp(key, "flights_descending") == 0) return "Se spušča";
+  if (std::strcmp(key, "flights_level") == 0) return "Vodoravno";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Na tleh";
   if (std::strcmp(key, "guest_wifi") == 0) return "Wi-Fi za goste";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Stanje Wi-Fi se ni spremenilo";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Povežite se z dostopno točko WiFi";
@@ -11667,6 +12861,7 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Dež";
   if (std::strcmp(key, "rain_chance") == 0) return "Verjetnost dežja";
   if (std::strcmp(key, "rainfall") == 0) return "Padavine";
+  if (std::strcmp(key, "precipitation") == 0) return "Padavine";
   if (std::strcmp(key, "wind") == 0) return "Veter";
   if (std::strcmp(key, "air_pressure") == 0) return "Zračni tlak";
   if (std::strcmp(key, "visibility") == 0) return "Vidljivost";
@@ -11698,6 +12893,11 @@ inline const char *espcontrol_i18n_key_sl(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Preverite to napravo v Home Assistant\nza šifrirni ključ ali opozorilo o povezavi";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Nastavitve > Naprave in storitve\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Trenutno";
+  if (std::strcmp(key, "lock_locked") == 0) return "Zaklenjeno";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Odklenjeno";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Brez skupine";
+  if (std::strcmp(key, "presence_detected") == 0) return "Zaznano";
+  if (std::strcmp(key, "presence_clear") == 0) return "Prosto";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -11755,6 +12955,7 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Torkar";
   if (std::strcmp(key, "dust") == 0) return "Damm";
   if (std::strcmp(key, "enter_pin") == 0) return "Ange PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Kontrollerar PIN";
   if (std::strcmp(key, "error") == 0) return "Fel";
   if (std::strcmp(key, "exceptional") == 0) return "Exceptionellt";
   if (std::strcmp(key, "fan") == 0) return "Fläkt";
@@ -11788,6 +12989,15 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "low") == 0) return "Låg";
   if (std::strcmp(key, "low_target") == 0) return "Lågt mål";
   if (std::strcmp(key, "media_control") == 0) return "Mediekontroll";
+  if (std::strcmp(key, "media_type_music") == 0) return "Musik";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Avsnitt";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Podd";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV-serie";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Mediekälla";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Webbadress";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Anpassad";
   if (std::strcmp(key, "playlist") == 0) return "Spellista";
   if (std::strcmp(key, "cover_art") == 0) return "Skivomslag";
   if (std::strcmp(key, "medium") == 0) return "Medel";
@@ -11834,6 +13044,7 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Delvis snöigt";
   if (std::strcmp(key, "pause") == 0) return "Paus";
   if (std::strcmp(key, "paused") == 0) return "Pausad";
+  if (std::strcmp(key, "timer_running") == 0) return "Pågår";
   if (std::strcmp(key, "pending") == 0) return "Väntar";
   if (std::strcmp(key, "permanenthold") == 0) return "Permanent låsning";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN accepterades inte";
@@ -11951,6 +13162,17 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "daytime") == 0) return "Dagtid";
   if (std::strcmp(key, "nighttime") == 0) return "Nattetid";
   if (std::strcmp(key, "timer_confirm") == 0) return "Bekräfta";
+  if (std::strcmp(key, "flights") == 0) return "Flyg";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "I området nu";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Anlänt till området";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Lämnat området";
+  if (std::strcmp(key, "flights_none") == 0) return "Inga flyg";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Flygdata är inte tillgängliga";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Okänt flygplan";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Stiger";
+  if (std::strcmp(key, "flights_descending") == 0) return "Sjunker";
+  if (std::strcmp(key, "flights_level") == 0) return "Planflykt";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "På marken";
   if (std::strcmp(key, "guest_wifi") == 0) return "Gäst-Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi ändrades inte";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Anslut till WiFi-hotspotten";
@@ -11962,6 +13184,7 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Regn";
   if (std::strcmp(key, "rain_chance") == 0) return "Risk för regn";
   if (std::strcmp(key, "rainfall") == 0) return "Nederbörd";
+  if (std::strcmp(key, "precipitation") == 0) return "Nederbörd";
   if (std::strcmp(key, "wind") == 0) return "Vind";
   if (std::strcmp(key, "air_pressure") == 0) return "Lufttryck";
   if (std::strcmp(key, "visibility") == 0) return "Sikt";
@@ -11991,6 +13214,11 @@ inline const char *espcontrol_i18n_key_sv(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Kontrollera denna enhet i Home Assistant\nför en krypteringsnyckel eller anslutningsvarning";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Inställningar > Enheter och tjänster\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Just nu";
+  if (std::strcmp(key, "lock_locked") == 0) return "Låst";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Olåst";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Ogrupperad";
+  if (std::strcmp(key, "presence_detected") == 0) return "Upptäckt";
+  if (std::strcmp(key, "presence_clear") == 0) return "Fritt";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -12049,6 +13277,7 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Kurutuyor";
   if (std::strcmp(key, "dust") == 0) return "Toz";
   if (std::strcmp(key, "enter_pin") == 0) return "PIN gir";
+  if (std::strcmp(key, "checking_pin") == 0) return "PIN kontrolü";
   if (std::strcmp(key, "error") == 0) return "Hata";
   if (std::strcmp(key, "exceptional") == 0) return "Olağanüstü";
   if (std::strcmp(key, "fog") == 0) return "Sis";
@@ -12082,6 +13311,17 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Düşük hedef";
   if (std::strcmp(key, "media") == 0) return "Medya";
   if (std::strcmp(key, "media_control") == 0) return "Medya kontrolü";
+  if (std::strcmp(key, "media_type_music") == 0) return "Müzik";
+  if (std::strcmp(key, "media_type_album") == 0) return "Albüm";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Sanatçı";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Kanal";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Bölüm";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "TV Programı";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Film";
+  if (std::strcmp(key, "media_type_app") == 0) return "Uygulama";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Medya Kaynağı";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Web Adresi";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Özel";
   if (std::strcmp(key, "playlist") == 0) return "Çalma listesi";
   if (std::strcmp(key, "cover_art") == 0) return "Albüm kapağı";
   if (std::strcmp(key, "medium") == 0) return "Orta";
@@ -12129,6 +13369,7 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Yer yer karlı";
   if (std::strcmp(key, "pause") == 0) return "Duraklat";
   if (std::strcmp(key, "paused") == 0) return "Duraklatıldı";
+  if (std::strcmp(key, "timer_running") == 0) return "Çalışıyor";
   if (std::strcmp(key, "pending") == 0) return "Beklemede";
   if (std::strcmp(key, "permanenthold") == 0) return "Kalıcı tutma";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN kabul edilmedi";
@@ -12249,6 +13490,17 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Gece";
   if (std::strcmp(key, "timer") == 0) return "Zamanlayıcı";
   if (std::strcmp(key, "timer_confirm") == 0) return "Onayla";
+  if (std::strcmp(key, "flights") == 0) return "Uçuşlar";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Şu anda bölgede";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Bölgeye girenler";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Bölgeden çıkanlar";
+  if (std::strcmp(key, "flights_none") == 0) return "Uçuş yok";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Uçuş verileri kullanılamıyor";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Bilinmeyen uçak";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Tırmanıyor";
+  if (std::strcmp(key, "flights_descending") == 0) return "Alçalıyor";
+  if (std::strcmp(key, "flights_level") == 0) return "Düz uçuş";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "Yerde";
   if (std::strcmp(key, "guest_wifi") == 0) return "Misafir Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Wi-Fi durumu değişmedi";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "WiFi erişim noktasına bağlanın";
@@ -12260,6 +13512,8 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Yağmur";
   if (std::strcmp(key, "rain_chance") == 0) return "Yağmur olasılığı";
   if (std::strcmp(key, "rainfall") == 0) return "Yağış";
+  if (std::strcmp(key, "precipitation") == 0) return "Yağış";
+  if (std::strcmp(key, "temperature_short") == 0) return "Sıc.";
   if (std::strcmp(key, "wind") == 0) return "Rüzgâr";
   if (std::strcmp(key, "air_pressure") == 0) return "Hava basıncı";
   if (std::strcmp(key, "visibility") == 0) return "Görüş mesafesi";
@@ -12291,6 +13545,11 @@ inline const char *espcontrol_i18n_key_tr(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Home Assistant'ta bu cihazı şifreleme anahtarı\nveya bağlantı uyarısı için kontrol edin";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Ayarlar > Cihazlar ve hizmetler\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Şu anda";
+  if (std::strcmp(key, "lock_locked") == 0) return "Kilitli";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Kilidi açık";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Gruplanmamış";
+  if (std::strcmp(key, "presence_detected") == 0) return "Algılandı";
+  if (std::strcmp(key, "presence_clear") == 0) return "Boş";
   return espcontrol_i18n_key_en(key);
 }
 
@@ -12350,6 +13609,7 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "drying") == 0) return "Осушується";
   if (std::strcmp(key, "dust") == 0) return "Пил";
   if (std::strcmp(key, "enter_pin") == 0) return "Введіть PIN";
+  if (std::strcmp(key, "checking_pin") == 0) return "Перевірка PIN";
   if (std::strcmp(key, "error") == 0) return "Помилка";
   if (std::strcmp(key, "exceptional") == 0) return "Винятково";
   if (std::strcmp(key, "fan") == 0) return "Вентилятор";
@@ -12384,6 +13644,19 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "low_target") == 0) return "Низька ціль";
   if (std::strcmp(key, "media") == 0) return "Медіа";
   if (std::strcmp(key, "media_control") == 0) return "Керування медіа";
+  if (std::strcmp(key, "media_type_music") == 0) return "Музика";
+  if (std::strcmp(key, "media_type_album") == 0) return "Альбом";
+  if (std::strcmp(key, "media_type_artist") == 0) return "Виконавець";
+  if (std::strcmp(key, "media_type_channel") == 0) return "Канал";
+  if (std::strcmp(key, "media_type_episode") == 0) return "Епізод";
+  if (std::strcmp(key, "media_type_podcast") == 0) return "Подкаст";
+  if (std::strcmp(key, "media_type_tv_show") == 0) return "Телепередача";
+  if (std::strcmp(key, "media_type_video") == 0) return "Відео";
+  if (std::strcmp(key, "media_type_movie") == 0) return "Фільм";
+  if (std::strcmp(key, "media_type_app") == 0) return "Застосунок";
+  if (std::strcmp(key, "media_shortcut_media_source") == 0) return "Джерело медіа";
+  if (std::strcmp(key, "media_shortcut_web_url") == 0) return "Вебадреса";
+  if (std::strcmp(key, "media_shortcut_custom") == 0) return "Власний";
   if (std::strcmp(key, "playlist") == 0) return "Список відтворення";
   if (std::strcmp(key, "cover_art") == 0) return "Обкладинка";
   if (std::strcmp(key, "medium") == 0) return "Середньо";
@@ -12431,6 +13704,7 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "partly_snowy") == 0) return "Місцями сніг";
   if (std::strcmp(key, "pause") == 0) return "Пауза";
   if (std::strcmp(key, "paused") == 0) return "Призупинено";
+  if (std::strcmp(key, "timer_running") == 0) return "Триває";
   if (std::strcmp(key, "pending") == 0) return "Очікується";
   if (std::strcmp(key, "permanenthold") == 0) return "Постійне утримання";
   if (std::strcmp(key, "pin_was_not_accepted") == 0) return "PIN не прийнято";
@@ -12551,6 +13825,17 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "nighttime") == 0) return "Ніч";
   if (std::strcmp(key, "timer") == 0) return "Таймер";
   if (std::strcmp(key, "timer_confirm") == 0) return "Підтвердити";
+  if (std::strcmp(key, "flights") == 0) return "Рейси";
+  if (std::strcmp(key, "flights_current_in_area") == 0) return "Зараз у зоні";
+  if (std::strcmp(key, "flights_entered_area") == 0) return "Увійшли в зону";
+  if (std::strcmp(key, "flights_exited_area") == 0) return "Покинули зону";
+  if (std::strcmp(key, "flights_none") == 0) return "Немає рейсів";
+  if (std::strcmp(key, "flights_unavailable") == 0) return "Дані про рейси недоступні";
+  if (std::strcmp(key, "flights_unknown_aircraft") == 0) return "Невідомий літак";
+  if (std::strcmp(key, "flights_climbing") == 0) return "Набір висоти";
+  if (std::strcmp(key, "flights_descending") == 0) return "Зниження";
+  if (std::strcmp(key, "flights_level") == 0) return "Горизонтальний політ";
+  if (std::strcmp(key, "flights_on_ground") == 0) return "На землі";
   if (std::strcmp(key, "guest_wifi") == 0) return "Гостьовий Wi-Fi";
   if (std::strcmp(key, "wifi_did_not_change") == 0) return "Стан Wi-Fi не змінився";
   if (std::strcmp(key, "connect_to_the_wifi_hotspot") == 0) return "Підключіться до точки доступу WiFi";
@@ -12562,6 +13847,8 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "rain") == 0) return "Дощ";
   if (std::strcmp(key, "rain_chance") == 0) return "Імовірність дощу";
   if (std::strcmp(key, "rainfall") == 0) return "Опади";
+  if (std::strcmp(key, "precipitation") == 0) return "Опади";
+  if (std::strcmp(key, "temperature_short") == 0) return "Темп.";
   if (std::strcmp(key, "wind") == 0) return "Вітер";
   if (std::strcmp(key, "air_pressure") == 0) return "Атмосферний тиск";
   if (std::strcmp(key, "visibility") == 0) return "Видимість";
@@ -12593,6 +13880,11 @@ inline const char *espcontrol_i18n_key_uk(const char *key) {
   if (std::strcmp(key, "ha_disconnected_instructions") == 0) return "Перевірте цей пристрій у Home Assistant:\nключ шифрування або попередження про з’єднання";
   if (std::strcmp(key, "ha_disconnected_path") == 0) return "Налаштування > Пристрої та служби\n> ESPHome";
   if (std::strcmp(key, "temperature") == 0) return "Зараз";
+  if (std::strcmp(key, "lock_locked") == 0) return "Замкнено";
+  if (std::strcmp(key, "lock_unlocked") == 0) return "Відімкнено";
+  if (std::strcmp(key, "speakers_ungrouped") == 0) return "Без групи";
+  if (std::strcmp(key, "presence_detected") == 0) return "Виявлено";
+  if (std::strcmp(key, "presence_clear") == 0) return "Вільно";
   return espcontrol_i18n_key_en(key);
 }
 

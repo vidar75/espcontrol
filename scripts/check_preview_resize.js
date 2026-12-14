@@ -14,7 +14,7 @@ const { loadTypeScriptModule } = require("./load_typescript_module");
   const browser = await engine.launch(process.env.ESPCONTROL_BROWSER_EXECUTABLE_PATH ? { executablePath: process.env.ESPCONTROL_BROWSER_EXECUTABLE_PATH } : {});
   try {
     const page = await browser.newPage();
-    await page.setContent(`<style>${createWebStyles(false)} #grid{display:grid;width:320px;height:320px;gap:10px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)} .sp-btn{background:#333;--btn-r:20px}</style><div id="grid"><div class="sp-btn" data-slot="1" draggable="true"><button class="sp-resize-handle"><svg viewBox="0 0 32 32"><path d="M 27 8 Q 24 24 8 27"/></svg></button></div><div class="sp-btn sp-move-test-card" data-slot="2" draggable="true">Other card</div>${'<div class="sp-empty-cell"></div>'.repeat(7)}</div>`);
+    await page.setContent(`<style>${createWebStyles(false)} #grid{display:grid;width:320px;height:320px;gap:10px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)} .sp-btn{background:#333;--btn-r:20px;--btn-pad:12px;--subpage-fs:16px}</style><div id="grid"><div class="sp-btn" data-slot="1" draggable="true"><span class="sp-btn-label-row"><span class="sp-btn-label">Rooms</span><span class="sp-subpage-badge">›</span></span><button class="sp-resize-handle"><svg viewBox="0 0 32 32"><path d="M 27 8 Q 24 24 8 27"/></svg></button></div><div class="sp-btn sp-move-test-card" data-slot="2" draggable="true">Other card</div>${'<div class="sp-empty-cell"></div>'.repeat(7)}</div>`);
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
     await page.evaluate(() => {
       window.commits = [];
@@ -55,6 +55,47 @@ const { loadTypeScriptModule } = require("./load_typescript_module");
     }));
     let initialBounds = await emptyBounds();
     assert.equal(await opacity(), "0");
+    const [cardBox, handleBox, badgeBox] = await Promise.all([
+      card.boundingBox(),
+      card.locator(".sp-resize-handle").boundingBox(),
+      card.locator(".sp-subpage-badge").boundingBox(),
+    ]);
+    assert.equal(cardBox.x + cardBox.width - handleBox.x - handleBox.width, 2);
+    assert.equal(cardBox.y + cardBox.height - handleBox.y - handleBox.height, 2);
+    assert(badgeBox.x + badgeBox.width < handleBox.x, "the subpage chevron and corner resize handle must have separate hit targets");
+    const cornerFits = await page.evaluate(() => {
+      const screen = document.createElement("div");
+      screen.style.cssText = "width:400px;position:absolute;left:-999px";
+      screen.innerHTML = '<div class="sp-btn" style="width:220px;height:180px"><button class="sp-resize-handle"><svg viewBox="0 0 32 32"><path d="M 27 8 Q 24 24 8 27"/></svg></button></div>';
+      document.body.appendChild(screen);
+      const tile = screen.firstElementChild;
+      const button = tile.querySelector("button");
+      const mark = button.querySelector("path");
+      const measurements = [12, 26.1, 28, 31.25, 38, 65].flatMap(radius => [false, true].map(continuous => {
+        tile.style.setProperty("--btn-r", radius + "px");
+        resize.syncPreviewCorners(screen, radius / 4, radius / 4, continuous);
+        const outlineSvg = tile.querySelector(".sp-card-outline");
+        outlineSvg.style.display = "block";
+        const outline = outlineSvg.firstElementChild;
+        const length = mark.getTotalLength();
+        const stroke = parseFloat(getComputedStyle(mark).strokeWidth);
+        const fits = Array.from({ length: 33 }, (_, step) => mark.getPointAtLength(length * step / 32))
+          .every(point => Array.from({ length: 16 }, (_, angle) => angle * Math.PI / 8).every(angle =>
+            outline.isPointInFill(new DOMPoint(button.offsetLeft + point.x + stroke / 2 * Math.cos(angle),
+              button.offsetTop + point.y + stroke / 2 * Math.sin(angle)))));
+        return { radius, continuous, path: mark.getAttribute("d"), stroke, fits,
+          offset: parseFloat(getComputedStyle(button).right), hitSize: button.offsetWidth };
+      }));
+      screen.remove();
+      return measurements;
+    });
+    for (const fit of cornerFits) {
+      assert.equal(fit.path, "M 27 8 Q 24 24 8 27", "the handle should keep the 4-inch shape");
+      assert.equal(fit.stroke, 5);
+      assert.equal(fit.hitSize, 32);
+      if (fit.continuous && fit.radius <= 31.25) assert.equal(fit.offset, 2, "the 4- and 10-inch reference geometry keeps the original inset");
+      assert(fit.fits, `the entire resize mark must fit within the card: ${JSON.stringify(fit)}`);
+    }
     const start = async (dx = 110, dy = 0) => {
       await restored();
       await page.mouse.move(0, 0);

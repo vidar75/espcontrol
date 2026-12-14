@@ -1,3 +1,5 @@
+import { normalizeSupportingInformation, preserveAdditionalSupportingInformation } from "./card_supporting_information";
+import { childPageKey, pageDepth, parentPageKey } from "../model/page_keys";
 import { state } from "../state/app_instance";
 import * as EspControlModel from "../model";
 import {
@@ -67,6 +69,7 @@ import {
 import {
     applySubpagePresetConfig,
     normalizeSubpageOptions,
+    savedSubpageEntity,
     subpageKind,
 } from "./config_subpage_options";
 import {
@@ -97,12 +100,15 @@ export function createConfigCodecFeature(
     accessOptions: ConfigAccessClimateAlarmOptionsFeature,
     confirmationOptions: ConfigConfirmationOptionsFeature,
     layout: ApplicationLayoutState,
-    configPersistence: Pick<ConfigPersistenceFeature, "saveSubpageEntity" | "scheduleSliderSubpageMigration">,
+    configPersistence: Pick<ConfigPersistenceFeature, "saveSubpageEntity" | "scheduleSliderSubpageMigration" | "writableNavigationDepth">,
     renderQueue: ButtonSettingsRenderQueueFeature,
     rendering: { renderPreview(): void; renderButtonSettings(force?: boolean): void },
 ) {
     const { renderPreview, renderButtonSettings } = rendering;
     const { saveSubpageEntity, scheduleSliderSubpageMigration } = configPersistence;
+    let nativePageRefresh: (() => Promise<boolean>) | undefined;
+    function connectNativePageRefresh(refresh: () => Promise<boolean>) { nativePageRefresh = refresh; }
+    function refreshNativePages(): Promise<boolean> { return nativePageRefresh?.() ?? Promise.resolve(false); }
     let requestApi: Pick<ApplicationApiFeature, "postText"> | undefined;
     function connectRequestApi(value: Pick<ApplicationApiFeature, "postText">) {
         requestApi = value;
@@ -453,7 +459,14 @@ export function createConfigCodecFeature(
     function normalizeSavedConfigSubpageOptions(this: any, options?: any, b?: any) {
         return normalizeSubpageOptions(options || "", b && b.sensor, b && b.precision);
     }
+    function normalizeFlightsOptions(options: string): string {
+        const area = configOptionValue(options, "area");
+        return [area === "entered" || area === "exited" ? "area=" + area : "",
+            configOptionValue(options, "title_source") === "sensor" ? "title_source=sensor" : "",
+            configOptionValue(options, "icon_source") === "custom" ? "icon_source=custom" : ""].filter(Boolean).join(",");
+    }
     function normalizeButtonConfig(this: any, b?: any) {
+        const originalOptions = b?.options;
         var cardColorOptions: any = b ? normalizedCardColorOptions(b.options) : "";
         if (b)
             b.options = withoutCardColorOptions(b.options || "");
@@ -495,9 +508,16 @@ export function createConfigCodecFeature(
         var normalizedSavedSensor: any = !!(b && normalizeSavedConfigSensor(b, wasLegacyTextSensor, normalizeSavedConfigSensorFields, normalizeSensorOptions));
         var normalizedSavedOccupancy: any = !!(b && normalizeSavedConfigOccupancy(b, normalizeSavedConfigOccupancyFields, normalizeSavedConfigOccupancyOptions));
         var normalizedSavedSwitch: any = !!(b && !normalizedSavedSensor && normalizeSavedConfigSwitch(b, normalizeSwitchConfirmationOptions));
-        if (b && !normalizedSavedSensor && !normalizedSavedSwitch && !normalizedSavedAccess && !normalizedSavedOccupancy && !normalizedSavedStatic && !normalizedSavedFan && !normalizedSavedMower && b.type !== "action" && b.type !== "alarm" && b.type !== "alarm_action" && !isClimateCardType(b.type) && b.type !== "webhook" && b.type !== "media" && b.type !== "subpage" && b.type !== "image" && b.type !== "wifi_qr" && b.type !== "wifi_qr_card" && b.type !== "light_control" && b.type !== "vacuum" && b.type !== "weather" && !cardLargeNumbersSupported(b)) {
+        if (b?.type === "flights") {
+            b.options = normalizeFlightsOptions(b.options);
+        }
+        else if (b?.type === "timer") {
+            b.options = normalizeSupportingInformation("timer", b.options);
+        }
+        else if (b && !normalizedSavedSensor && !normalizedSavedSwitch && !normalizedSavedAccess && !normalizedSavedOccupancy && !normalizedSavedStatic && !normalizedSavedFan && !normalizedSavedMower && b.type !== "action" && b.type !== "alarm" && b.type !== "alarm_action" && !isClimateCardType(b.type) && b.type !== "webhook" && b.type !== "media" && b.type !== "subpage" && b.type !== "image" && b.type !== "wifi_qr" && b.type !== "wifi_qr_card" && b.type !== "light_control" && b.type !== "vacuum" && b.type !== "weather" && !cardLargeNumbersSupported(b)) {
             b.options = "";
         }
+        if (b) b.options = preserveAdditionalSupportingInformation(b, originalOptions);
         if (b && cardColorOptions) b.options = [b.options || "", cardColorOptions].filter(Boolean).join(",");
         return b;
     }
@@ -519,6 +539,7 @@ export function createConfigCodecFeature(
     function buttonConfigChangedByNormalize(this: any, raw?: any) {
         var before: any = EspControlModel.cloneCardConfig(raw || {});
         var after: any = normalizeButtonConfig(EspControlModel.cloneCardConfig(before));
+        after.entity = savedSubpageEntity(after);
         return EspControlModel.cardConfigChanged(before, after);
     }
     function trimConfigFields(this: any, fields?: any) {
@@ -625,7 +646,8 @@ export function createConfigCodecFeature(
         }
         if (type === "door_window")
             precision = normalizeDoorWindowSubtype(precision);
-        var options: any = b && b.options || "";
+        const originalOptions = b?.options;
+        var options: any = originalOptions || "";
         var cardColorOptions: any = normalizedCardColorOptions(options);
         options = withoutCardColorOptions(options);
         if (type === "") {
@@ -653,6 +675,9 @@ export function createConfigCodecFeature(
         }
         else if (type === "weather") {
             options = normalizeWeatherOptions(options, { precision });
+        }
+        else if (type === "flights") {
+            options = normalizeFlightsOptions(options);
         }
         else if (type === "subpage") {
             options = normalizeSubpageOptions(options, sensor, precision);
@@ -709,6 +734,9 @@ export function createConfigCodecFeature(
         else if (type === "fan_control") {
             options = normalizeFanControlOptions(options);
         }
+        else if (type === "timer") {
+            options = normalizeSupportingInformation("timer", options);
+        }
         else if (type === "action") {
             options = sensor === ACTION_CARD_LOCAL_ACTION ? "" : normalizeActionOptions(options, sensor);
         }
@@ -760,9 +788,10 @@ export function createConfigCodecFeature(
             unit = "";
             precision = "";
         }
+        options = preserveAdditionalSupportingInformation({ type, sensor, precision, entity: b?.entity, options }, originalOptions);
         if (cardColorOptions) options = [options || "", cardColorOptions].filter(Boolean).join(",");
         return trimConfigFields([
-            (type === "door_window" || type === "presence" || type === "screen_lock") ? "" : (b && b.entity || ""),
+            (type === "door_window" || type === "presence" || type === "screen_lock") ? "" : savedSubpageEntity(b),
             label,
             icon,
             iconOn,
@@ -996,7 +1025,8 @@ export function createConfigCodecFeature(
         return EspControlModel.serializeSubpageGrid(sp.grid, sp.sizes || {}, sp.backLabel || "Back", sp.backColor);
     }
     function enterSubpage(this: any, homeSlot?: any) {
-        state.editingSubpage = homeSlot;
+        if (!pageDepth(Number(homeSlot))) return;
+        state.editingSubpage = Number(homeSlot);
         state.subpageSelectedSlots = [];
         state.subpageLastClicked = -1;
         var sp: any = getSubpage(homeSlot);
@@ -1004,8 +1034,14 @@ export function createConfigCodecFeature(
         renderPreview();
         renderButtonSettings();
     }
+    function canCreateSubpage(parent: number | null = state.editingSubpage): boolean {
+        return pageDepth(parent ?? 0) + 1 <= configPersistence.writableNavigationDepth();
+    }
+    function enterChildSubpage(parent: number | null, slot: number) {
+        return enterSubpage(childPageKey(parent ?? 0, slot));
+    }
     function exitSubpage(this: any) {
-        state.editingSubpage = null;
+        state.editingSubpage = state.editingSubpage ? parentPageKey(state.editingSubpage) || null : null;
         state.subpageSelectedSlots = [];
         state.subpageLastClicked = -1;
         renderPreview();
@@ -1045,6 +1081,10 @@ export function createConfigCodecFeature(
         });
     }
     const feature = {
+        connectNativePageRefresh,
+        refreshNativePages,
+        enterChildSubpage,
+        canCreateSubpage,
         normalizeWithRegisteredCardType,
         normalizeButtonConfig,
         cardRequiresSquareSize,

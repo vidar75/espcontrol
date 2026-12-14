@@ -1,5 +1,9 @@
 #pragma once
 
+#include "lvgl_object_flags.h"
+
+#include "alarm_modal_lifetime.h"
+#include "page_scene_selection.h"
 #include "pin_keypad.h"
 
 // Internal implementation detail for button_grid.h. Include button_grid.h from device YAML.
@@ -69,6 +73,8 @@ struct AlarmPinModalUi {
   AlarmActionCtx *active = nullptr;
   AlarmActionCtx active_action;
   std::string pin;
+  const char *status = nullptr;
+  bool waiting = false;
 };
 
 struct AlarmControlModalUi {
@@ -136,7 +142,7 @@ inline int alarm_remaining_delay_seconds(AlarmCardCtx *ctx);
 inline bool alarm_card_context_valid(AlarmCardCtx *ctx);
 
 inline bool alarm_card_context_valid(AlarmCardCtx *ctx) {
-  return ctx != nullptr && ctx->magic == ALARM_CARD_CTX_MAGIC;
+  return ctx != nullptr && ctx->magic == ALARM_CARD_CTX_MAGIC && alarm_modal_context_current(ctx);
 }
 
 inline bool alarm_action_context_valid(AlarmActionCtx *action) {
@@ -412,6 +418,7 @@ inline int alarm_parse_delay_seconds(const std::string &value) {
 }
 
 inline int alarm_remaining_delay_seconds(AlarmCardCtx *ctx) {
+  if (alarm_modal_managed(ctx)) return alarm_modal_remaining(ctx);
   if (!ctx || ctx->arm_delay_seconds < 0) return -1;
   if (ctx->arm_delay_seconds == 0) return 0;
   uint32_t elapsed_ms = lv_tick_get() - ctx->arm_delay_started_ms;
@@ -432,6 +439,7 @@ inline std::string alarm_delay_label(int seconds) {
 }
 
 inline int alarm_delay_progress_percent(AlarmCardCtx *ctx, int remaining) {
+  if (alarm_modal_managed(ctx)) return alarm_modal_progress(ctx);
   if (!ctx || remaining < 0) return -1;
   int total = ctx->arm_delay_total_seconds > 0 ? ctx->arm_delay_total_seconds : ctx->arm_delay_seconds;
   if (total <= 0) return -1;
@@ -453,6 +461,7 @@ inline void alarm_arm_delay_timer_cb(lv_timer_t *timer) {
 }
 
 inline void alarm_arm_delay_refresh_timer(AlarmCardCtx *ctx) {
+  if (alarm_modal_managed(ctx)) return;
   if (!ctx) return;
   bool should_run = alarm_state_is_delay(ctx->state) && alarm_remaining_delay_seconds(ctx) > 0;
   if (!should_run) {
@@ -486,6 +495,10 @@ inline bool alarm_arming_takeover_active() {
 }
 
 inline bool alarm_display_takeover_active() {
+  if (espcontrol::pooled_application_selected()) {
+    auto *scene = espcontrol::application_scene_navigation();
+    return scene && scene->critical_active();
+  }
   return alarm_display_takeover_active(alarm_arming_takeover_ctx());
 }
 
@@ -506,6 +519,7 @@ inline void alarm_release_arming_takeover(AlarmCardCtx *ctx) {
 }
 
 inline void alarm_refresh_arming_takeover(AlarmCardCtx *ctx) {
+  if (alarm_modal_managed(ctx)) return;  // The application scene owns critical routing.
   bool should_take_over = ctx && alarm_card_context_valid(ctx) && ctx->available &&
                           alarm_display_takeover_active(ctx);
   if (!should_take_over) {
@@ -535,8 +549,8 @@ inline void alarm_refresh_arming_takeover(AlarmCardCtx *ctx) {
 
 inline void alarm_control_set_hidden(lv_obj_t *obj, bool hidden) {
   if (!obj) return;
-  if (hidden) lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
-  else lv_obj_clear_flag(obj, LV_OBJ_FLAG_HIDDEN);
+  if (hidden) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(obj, true);
+  else espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(obj, false);
 }
 
 inline void alarm_clear_pending_action(AlarmCardCtx *ctx) {
@@ -749,7 +763,8 @@ inline lv_coord_t alarm_failure_banner_width(AlarmCardCtx *ctx) {
   return width;
 }
 
-inline void alarm_show_failure(AlarmCardCtx *ctx, const std::string &message) {
+inline void alarm_show_failure(AlarmCardCtx *ctx, const std::string &message,
+                               const lv_font_t *label_font = nullptr) {
   alarm_hide_toast();
   AlarmToastUi &ui = alarm_toast_ui();
   lv_coord_t width = alarm_failure_banner_width(ctx);
@@ -758,7 +773,8 @@ inline void alarm_show_failure(AlarmCardCtx *ctx, const std::string &message) {
 
   lv_obj_t *label = lv_label_create(ui.box);
   lv_label_set_display_text(label, message.empty() ? espcontrol_i18n("Alarm action failed") : espcontrol_i18n(message).c_str());
-  if (ctx && ctx->label_font) lv_obj_set_style_text_font(label, ctx->label_font, LV_PART_MAIN);
+  if (ctx && !label_font) label_font = ctx->label_font;
+  if (label_font) lv_obj_set_style_text_font(label, label_font, LV_PART_MAIN);
   lv_obj_set_style_text_color(label, lv_color_hex(current_theme().text_primary), LV_PART_MAIN);
   lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
   lv_label_set_long_mode(label, LV_LABEL_LONG_WRAP);
@@ -797,6 +813,10 @@ inline void alarm_start_pending_action(AlarmCardCtx *ctx,
 }
 
 inline void send_alarm_action(AlarmActionCtx *action, const std::string &code) {
+  if (action && alarm_modal_managed(action->card)) {
+    alarm_modal_defer(action->card, action->mode, code, true);
+    return;
+  }
   if (!alarm_action_context_valid(action) || action->card->entity_id.empty() ||
       !ha_api_available()) return;
   const char *service = alarm_action_service(action->mode);
@@ -861,11 +881,11 @@ inline void alarm_control_update_delay_progress(AlarmControlModalUi &ui,
   if (track_w <= 0 || track_h <= 0) return;
   lv_coord_t fill_w = static_cast<lv_coord_t>((int32_t) track_w * pct / 100);
   if (fill_w <= 0) {
-    lv_obj_add_flag(ui.arming_progress_fill, LV_OBJ_FLAG_HIDDEN);
+    espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_progress_fill, true);
     return;
   }
 
-  lv_obj_clear_flag(ui.arming_progress_fill, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_progress_fill, false);
   lv_obj_set_size(ui.arming_progress_fill, fill_w, track_h);
   lv_obj_set_style_radius(ui.arming_progress_fill, track_h / 2, LV_PART_MAIN);
   lv_obj_set_style_bg_color(ui.arming_progress_fill,
@@ -929,13 +949,22 @@ inline void alarm_control_hide_modal() {
   control_modal_delete_overlay(ControlModalKind::ALARM_CONTROL, ui.overlay);
   ui = AlarmControlModalUi();
   if (release_takeover) alarm_release_arming_takeover(active);
+  alarm_modal_notify_closed(active);
+}
+
+inline void alarm_clear_pin(std::string& pin) {
+  volatile char* bytes = pin.empty() ? nullptr : &pin[0];
+  for (size_t i = 0; i < pin.size(); ++i) bytes[i] = 0;
+  pin.clear();
 }
 
 inline void alarm_pin_hide_modal() {
   AlarmPinModalUi &ui = alarm_pin_modal_ui();
-  ui.pin.clear();
+  AlarmCardCtx* active = ui.active ? ui.active->card : nullptr;
+  alarm_clear_pin(ui.pin);
   control_modal_delete_overlay(ControlModalKind::ALARM_PIN, ui.overlay);
   ui = AlarmPinModalUi();
+  alarm_modal_notify_closed(active);
 }
 
 inline void alarm_action_activate(AlarmActionCtx *action);
@@ -963,6 +992,10 @@ inline void alarm_defer_action(AlarmActionCtx *action,
                                const std::string &code = "",
                                bool submit_pin = false) {
   if (!alarm_action_context_valid(action)) return;
+  if (alarm_modal_managed(action->card)) {
+    alarm_modal_defer(action->card, action->mode, code, submit_pin);
+    return;
+  }
   AlarmDeferredAction &deferred = alarm_deferred_action();
   if (deferred.timer) {
     lv_timer_del(deferred.timer);
@@ -983,7 +1016,7 @@ inline void alarm_pin_update_display() {
   AlarmPinModalUi &ui = alarm_pin_modal_ui();
   if (!ui.pin_lbl) return;
   if (ui.pin.empty()) {
-    lv_label_set_display_text(ui.pin_lbl, espcontrol_i18n("Enter Pin"));
+    lv_label_set_display_text(ui.pin_lbl, espcontrol_i18n(ui.status ? ui.status : "Enter Pin"));
     return;
   }
   std::string masked(ui.pin.size(), '*');
@@ -992,8 +1025,15 @@ inline void alarm_pin_update_display() {
 
 inline void alarm_pin_submit() {
   AlarmPinModalUi &ui = alarm_pin_modal_ui();
-  if (!ui.active || ui.pin.empty()) return;
+  if (!ui.active || ui.pin.empty() || ui.waiting) return;
   AlarmActionCtx *action = ui.active;
+  if (alarm_modal_managed(action->card)) {
+    ui.waiting = alarm_modal_defer(action->card, action->mode, ui.pin, true);
+    ui.status = ui.waiting ? "Checking PIN" : "Alarm action failed";
+    alarm_clear_pin(ui.pin);
+    alarm_pin_update_display();
+    return;
+  }
   std::string code = ui.pin;
   alarm_defer_action(action, code, true);
 }
@@ -1002,8 +1042,10 @@ inline void alarm_pin_key_cb(lv_event_t *e) {
   const char *key = static_cast<const char *>(lv_event_get_user_data(e));
   if (!key) return;
   AlarmPinModalUi &ui = alarm_pin_modal_ui();
+  if (ui.waiting) return;
   if (strcmp(key, "back") == 0) {
-    ui.pin.clear();
+    ui.status = nullptr;
+    alarm_clear_pin(ui.pin);
     alarm_pin_update_display();
     return;
   }
@@ -1012,6 +1054,7 @@ inline void alarm_pin_key_cb(lv_event_t *e) {
     return;
   }
   if (ui.pin.size() < 16 && key[0] >= '0' && key[0] <= '9' && key[1] == '\0') {
+    ui.status = nullptr;
     ui.pin.push_back(key[0]);
     alarm_pin_update_display();
   }
@@ -1042,7 +1085,8 @@ inline void alarm_pin_open_modal(AlarmActionCtx *action) {
   AlarmPinModalUi &ui = alarm_pin_modal_ui();
   ui.active_action = *action;
   ui.active = &ui.active_action;
-  ui.pin.clear();
+  alarm_clear_pin(ui.pin);
+  ui.pin.reserve(16);
   ui.overlay = shell.overlay;
   ui.panel = shell.panel;
   ui.back_btn = shell.close_btn;
@@ -1061,6 +1105,10 @@ inline void alarm_pin_open_modal(AlarmActionCtx *action) {
 
 inline void alarm_action_activate(AlarmActionCtx *action) {
   if (!alarm_action_context_valid(action) || !action->card->available) return;
+  if (alarm_modal_managed(action->card)) {
+    alarm_modal_defer(action->card, action->mode, {}, false);
+    return;
+  }
   if (action->requires_pin) {
     alarm_pin_open_modal(action);
     return;
@@ -1086,7 +1134,7 @@ inline lv_obj_t *alarm_control_create_mode_button(
   lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_style_border_width(btn, 0, LV_PART_MAIN);
   lv_obj_set_style_shadow_width(btn, 0, LV_PART_MAIN);
-  lv_obj_clear_flag(btn, LV_OBJ_FLAG_SCROLLABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(btn, false);
   control_modal_apply_pressed_fill(btn);
 
   lv_obj_t *content = lv_obj_create(btn);
@@ -1095,15 +1143,15 @@ inline lv_obj_t *alarm_control_create_mode_button(
   lv_obj_set_style_border_width(content, 0, LV_PART_MAIN);
   lv_obj_set_style_shadow_width(content, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(content, 0, LV_PART_MAIN);
-  lv_obj_clear_flag(content, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_clear_flag(content, LV_OBJ_FLAG_SCROLLABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(content, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(content, false);
 
   lv_obj_t *icon = lv_label_create(content);
   lv_label_set_display_text(icon, alarm_action_icon(mode ? std::string(mode) : ""));
   lv_obj_set_style_text_color(icon, lv_color_hex(current_theme().text_primary), LV_PART_MAIN);
   lv_obj_set_style_text_align(icon, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
   if (icon_font) lv_obj_set_style_text_font(icon, icon_font, LV_PART_MAIN);
-  lv_obj_clear_flag(icon, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(icon, false);
   lv_obj_align(icon, LV_ALIGN_CENTER, 0, -height / 7);
 
   lv_obj_t *label = lv_label_create(content);
@@ -1112,7 +1160,7 @@ inline lv_obj_t *alarm_control_create_mode_button(
   lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
   if (label_font) lv_obj_set_style_text_font(label, label_font, LV_PART_MAIN);
   apply_text_width_compensation(label);
-  lv_obj_clear_flag(label, LV_OBJ_FLAG_CLICKABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(label, false);
   lv_obj_align(label, LV_ALIGN_CENTER, 0, height / 5);
 
   if (icon_out) *icon_out = icon;
@@ -1132,8 +1180,8 @@ inline void alarm_control_create_arming_view(AlarmControlModalUi &ui,
   lv_obj_set_style_border_width(ui.arming_view, 0, LV_PART_MAIN);
   lv_obj_set_style_shadow_width(ui.arming_view, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(ui.arming_view, 0, LV_PART_MAIN);
-  lv_obj_clear_flag(ui.arming_view, LV_OBJ_FLAG_SCROLLABLE);
-  lv_obj_add_flag(ui.arming_view, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(ui.arming_view, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_view, true);
 
   uint32_t primary_color = alarm_control_active_color(ctx, "");
   uint32_t primary_text_color = readable_text_color_for_bg(primary_color);
@@ -1166,7 +1214,7 @@ inline void alarm_control_create_arming_view(AlarmControlModalUi &ui,
   apply_text_width_compensation(ui.arming_countdown);
   lv_obj_set_width(ui.arming_countdown, layout.panel_w - layout.inset * 2);
   lv_obj_align(ui.arming_countdown, LV_ALIGN_CENTER, 0, countdown_y);
-  lv_obj_add_flag(ui.arming_countdown, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_countdown, true);
   lv_obj_update_layout(ui.arming_countdown);
   lv_coord_t countdown_h = lv_obj_get_height(ui.arming_countdown);
   if (countdown_h <= 0 && countdown_font) countdown_h = countdown_font->line_height;
@@ -1192,9 +1240,9 @@ inline void alarm_control_create_arming_view(AlarmControlModalUi &ui,
   lv_obj_set_style_shadow_width(ui.arming_progress, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(ui.arming_progress, 0, LV_PART_MAIN);
   lv_obj_set_style_radius(ui.arming_progress, progress_h / 2, LV_PART_MAIN);
-  lv_obj_clear_flag(ui.arming_progress, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_clear_flag(ui.arming_progress, LV_OBJ_FLAG_SCROLLABLE);
-  lv_obj_add_flag(ui.arming_progress, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(ui.arming_progress, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(ui.arming_progress, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_progress, true);
   lv_obj_align(ui.arming_progress, LV_ALIGN_CENTER, 0, progress_center_y);
 
   ui.arming_progress_fill = lv_obj_create(ui.arming_progress);
@@ -1206,9 +1254,9 @@ inline void alarm_control_create_arming_view(AlarmControlModalUi &ui,
   lv_obj_set_style_shadow_width(ui.arming_progress_fill, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(ui.arming_progress_fill, 0, LV_PART_MAIN);
   lv_obj_set_style_radius(ui.arming_progress_fill, progress_h / 2, LV_PART_MAIN);
-  lv_obj_clear_flag(ui.arming_progress_fill, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_clear_flag(ui.arming_progress_fill, LV_OBJ_FLAG_SCROLLABLE);
-  lv_obj_add_flag(ui.arming_progress_fill, LV_OBJ_FLAG_HIDDEN);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_CLICKABLE>(ui.arming_progress_fill, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(ui.arming_progress_fill, false);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.arming_progress_fill, true);
   lv_obj_align(ui.arming_progress_fill, LV_ALIGN_LEFT_MID, 0, 0);
 
   lv_coord_t disarm_h = control_modal_scaled_px(52, layout.short_side);
@@ -1307,7 +1355,7 @@ inline void alarm_control_open_modal(AlarmCardCtx *ctx) {
   lv_obj_set_style_border_width(ui.rail, 0, LV_PART_MAIN);
   lv_obj_set_style_shadow_width(ui.rail, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_all(ui.rail, 0, LV_PART_MAIN);
-  lv_obj_clear_flag(ui.rail, LV_OBJ_FLAG_SCROLLABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(ui.rail, false);
   lv_obj_align(ui.rail, LV_ALIGN_CENTER, 0, 0);
 
   for (int i = 0; i < ui.action_count && i < ALARM_MAX_ACTIONS; i++) {
@@ -1397,7 +1445,7 @@ inline AlarmCardCtx *create_alarm_card_context(
   lv_obj_set_style_bg_opa(ctx->page, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_layout(ctx->page, LV_LAYOUT_GRID);
   alarm_configure_page_grid(ctx->page, NS, COLS);
-  lv_obj_clear_flag(ctx->page, LV_OBJ_FLAG_SCROLLABLE);
+  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(ctx->page, false);
 
   if (main_page_obj) {
     lv_obj_set_style_pad_top(ctx->page, lv_obj_get_style_pad_top(main_page_obj, LV_PART_MAIN), LV_PART_MAIN);

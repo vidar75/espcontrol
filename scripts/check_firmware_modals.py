@@ -692,12 +692,12 @@ def firmware_media_modal_progress_layout_errors(root: Path) -> list[str]:
         "bool progress_layout_ready = false;",
         "bool progress_refresh_pending = false;",
         "if (!ui.progress_layout_ready) {\n    ui.progress_refresh_pending = true;\n    return;\n  }",
-        "if (ui.progress_fill) lv_obj_add_flag(ui.progress_fill, LV_OBJ_FLAG_HIDDEN);",
-        "if (ui.progress_handle) lv_obj_add_flag(ui.progress_handle, LV_OBJ_FLAG_HIDDEN);",
+        "if (ui.progress_fill) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_fill, true);",
+        "if (ui.progress_handle) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_handle, true);",
         "ui.progress_layout_ready = false;\n    lv_obj_set_size(ui.progress_slider, progress_slider_w, progress_slider_h);",
         "lv_obj_update_layout(ui.progress_slider);\n    ui.progress_layout_ready = true;",
-        "media_control_refresh_progress(ctx);\n    if (ui.progress_fill) lv_obj_clear_flag(ui.progress_fill, LV_OBJ_FLAG_HIDDEN);",
-        "lv_obj_clear_flag(ui.progress_slider, LV_OBJ_FLAG_HIDDEN);",
+        "media_control_refresh_progress(ctx);\n    if (ui.progress_fill) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_fill, false);",
+        "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_slider, false);",
     )
     for needle in required:
         if needle not in text:
@@ -781,15 +781,18 @@ def firmware_media_modal_playback_mode_errors(root: Path) -> list[str]:
 
 
 def firmware_network_status_version_errors(root: Path) -> list[str]:
-    path = root / "components" / "espcontrol" / "network_status.h"
+    path = root / "components" / "espcontrol" / "network_status_text.h"
     errors: list[str] = []
     if not path.exists():
-        errors.append("components/espcontrol/network_status.h: keep network status version labeling")
+        errors.append("components/espcontrol/network_status_text.h: keep network status version labeling")
         return errors
 
+    live = root / "components" / "espcontrol" / "network_status.h"
+    if not live.exists() or '#include "network_status_text.h"' not in live.read_text(encoding="utf-8"):
+        errors.append("components/espcontrol/network_status.h: include shared version label helpers")
     text = path.read_text(encoding="utf-8")
     if "network_status_is_specific_firmware_version" not in text:
-        errors.append("components/espcontrol/network_status.h: classify release versions before labeling firmware")
+        errors.append("components/espcontrol/network_status_text.h: classify release versions before labeling firmware")
 
     label_match = re.search(
         r"inline\s+std::string\s+network_status_firmware_label\s*\([^)]*\)\s*\{(?P<body>.*?)\n\}",
@@ -797,16 +800,16 @@ def firmware_network_status_version_errors(root: Path) -> list[str]:
         re.S,
     )
     if label_match is None:
-        errors.append("components/espcontrol/network_status.h: keep network_status_firmware_label helper")
+        errors.append("components/espcontrol/network_status_text.h: keep network_status_firmware_label helper")
         return errors
 
     body = label_match.group("body")
     if "network_status_is_specific_firmware_version(trimmed)" not in body:
-        errors.append("components/espcontrol/network_status.h: show only release versions as installed versions")
+        errors.append("components/espcontrol/network_status_text.h: show only release versions as installed versions")
     if 'espcontrol_i18n(std::string("Dev build"))' not in body:
-        errors.append("components/espcontrol/network_status.h: label local ESPHome builds as Dev build")
+        errors.append("components/espcontrol/network_status_text.h: label local ESPHome builds as Dev build")
     if 'espcontrol_i18n(std::string("Version unknown"))' not in body:
-        errors.append("components/espcontrol/network_status.h: keep empty firmware versions readable")
+        errors.append("components/espcontrol/network_status_text.h: keep empty firmware versions readable")
 
     return errors
 
@@ -826,20 +829,17 @@ def firmware_climate_step_errors(root: Path) -> list[str]:
         re.S,
     )
     if helper is None:
-        errors.append(f"{rel}: keep climate controls at a 0.5C minimum step")
+        errors.append(f"{rel}: use the configured climate temperature step")
     else:
         body = helper.group("body")
         if (
-            "CLIMATE_DEFAULT_STEP_TENTHS" not in body
-            or "CLIMATE_WHOLE_NUMBER_STEP_TENTHS" not in body
-            or "ctx->configured_step_tenths" not in body
+            "return CLIMATE_WHOLE_NUMBER_STEP_TENTHS" not in body
             or "return ctx->configured_step_tenths" not in body
-            or "ctx->step_tenths > minimum" in body
         ):
             errors.append(f"{rel}: use the configured climate temperature step")
 
     required = (
-        "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 5;",
+        "constexpr int CLIMATE_HALF_DEGREE_STEP_TENTHS = 5;",
         "constexpr int CLIMATE_WHOLE_NUMBER_STEP_TENTHS = 10;",
         "int configured_step_tenths = CLIMATE_WHOLE_NUMBER_STEP_TENTHS;",
         'cfg_option_value(p.options, "temperature_step")',
@@ -858,13 +858,12 @@ def firmware_climate_step_errors(root: Path) -> list[str]:
             break
 
     forbidden = (
-        "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 1;",
-        "climate_selected_target(ui.active) - ui.active->step_tenths",
-        "climate_selected_target(ui.active) + ui.active->step_tenths",
+        "climate_selected_target(ui.active) - ui.active->reported_step_tenths",
+        "climate_selected_target(ui.active) + ui.active->reported_step_tenths",
     )
     for needle in forbidden:
         if needle in text:
-            errors.append(f"{rel}: do not allow 0.1C climate modal temperature steps")
+            errors.append(f"{rel}: route climate buttons through the effective temperature step")
             break
 
     cooling_drag_required = (
@@ -956,7 +955,7 @@ def firmware_fan_light_fallback_errors(root: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     required = (
         'if (ctx->type == "fan_control" && fan_light_supported(ctx)) return true;',
-        'return ctx && (ctx->available || fan_light_supported(ctx)) &&',
+        '(ctx->available || fan_light_supported(ctx)) &&',
         'if (!fan_control_can_open_modal(ctx)) return;',
         "ctx->light_available = !ha_state_unavailable_ref(state);",
         "if (ui.active == ctx && fan_control_visible_tabs(ctx).count == 0) fan_control_hide_modal();",
@@ -1334,12 +1333,13 @@ def expect_climate_option_selection_errors(name: str, text: str, expected: tuple
             assert not errors, f"{name}: expected no errors, got {errors!r}"
 
 
-def expect_network_status_version_errors(name: str, header_text: str, expected: tuple[str, ...]) -> None:
+def expect_network_status_version_errors(name: str, header_text: str, expected: tuple[str, ...], *, wired: bool = True) -> None:
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        path = root / "components" / "espcontrol" / "network_status.h"
+        path = root / "components" / "espcontrol" / "network_status_text.h"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(header_text, encoding="utf-8")
+        (path.parent / "network_status.h").write_text('#include "network_status_text.h"' if wired else "", encoding="utf-8")
 
         errors = firmware_network_status_version_errors(root)
         for item in expected:
@@ -1534,8 +1534,8 @@ def valid_media_modal_progress_layout_text() -> str:
         "  }\n"
         "}\n"
         "inline void media_control_create_progress_tab_content(MediaControlCtx *ctx) {\n"
-        "  if (ui.progress_fill) lv_obj_add_flag(ui.progress_fill, LV_OBJ_FLAG_HIDDEN);\n"
-        "  if (ui.progress_handle) lv_obj_add_flag(ui.progress_handle, LV_OBJ_FLAG_HIDDEN);\n"
+        "  if (ui.progress_fill) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_fill, true);\n"
+        "  if (ui.progress_handle) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_handle, true);\n"
         "}\n"
         "inline void media_control_layout_modal(MediaControlCtx *ctx) {\n"
         "  ui.progress_layout_ready = false;\n"
@@ -1543,8 +1543,8 @@ def valid_media_modal_progress_layout_text() -> str:
         "  lv_obj_update_layout(ui.progress_slider);\n"
         "    ui.progress_layout_ready = true;\n"
         "  media_control_refresh_progress(ctx);\n"
-        "    if (ui.progress_fill) lv_obj_clear_flag(ui.progress_fill, LV_OBJ_FLAG_HIDDEN);\n"
-        "  lv_obj_clear_flag(ui.progress_slider, LV_OBJ_FLAG_HIDDEN);\n"
+        "    if (ui.progress_fill) espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_fill, false);\n"
+        "  espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(ui.progress_slider, false);\n"
         "}\n"
     )
 
@@ -2122,42 +2122,39 @@ def run_self_test() -> int:
         ),
     )
     expect_climate_step_errors(
-        "climate modal allows 0.1C steps",
+        "climate modal bypasses the configured temperature step",
         (
-            "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 1;\n"
+            "constexpr int CLIMATE_HALF_DEGREE_STEP_TENTHS = 1;\n"
             "constexpr int CLIMATE_WHOLE_NUMBER_STEP_TENTHS = 10;\n"
             "inline int climate_effective_step_tenths(ClimateControlCtx *ctx) {\n"
-            "  if (!ctx) return CLIMATE_DEFAULT_STEP_TENTHS;\n"
-            "  return ctx->step_tenths;\n"
+            "  if (!ctx) return CLIMATE_HALF_DEGREE_STEP_TENTHS;\n"
+            "  return ctx->reported_step_tenths;\n"
             "}\n"
             "inline int climate_round_to_step(ClimateControlCtx *ctx, int value) {\n"
-            "  int step = ctx->step_tenths;\n"
+            "  int step = ctx->reported_step_tenths;\n"
             "  int base = ctx->min_tenths;\n"
             "  return value;\n"
             "}\n"
             "inline void climate_control_open_modal(ClimateControlCtx *ctx) {\n"
-            "  climate_selected_target(ui.active) - ui.active->step_tenths;\n"
-            "  climate_selected_target(ui.active) + ui.active->step_tenths;\n"
+            "  climate_selected_target(ui.active) - ui.active->reported_step_tenths;\n"
+            "  climate_selected_target(ui.active) + ui.active->reported_step_tenths;\n"
             "}\n"
         ),
         (
             "use the configured climate temperature step",
             "route climate modal temperature changes through step rounding",
-            "do not allow 0.1C climate modal temperature steps",
+            "route climate buttons through the effective temperature step",
         ),
     )
     expect_climate_step_errors(
         "climate modal uses configured step increment",
         (
-            "constexpr int CLIMATE_DEFAULT_STEP_TENTHS = 5;\n"
+            "constexpr int CLIMATE_HALF_DEGREE_STEP_TENTHS = 5;\n"
             "constexpr int CLIMATE_WHOLE_NUMBER_STEP_TENTHS = 10;\n"
             "int configured_step_tenths = CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
             "inline int climate_effective_step_tenths(ClimateControlCtx *ctx) {\n"
-            "  if (!ctx) return CLIMATE_DEFAULT_STEP_TENTHS;\n"
-            "  if (ctx->configured_step_tenths == CLIMATE_DEFAULT_STEP_TENTHS ||\n"
-            "      ctx->configured_step_tenths == CLIMATE_WHOLE_NUMBER_STEP_TENTHS)\n"
-            "    return ctx->configured_step_tenths;\n"
-            "  return CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
+            "  if (!ctx) return CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
+            "  return ctx->configured_step_tenths;\n"
             "}\n"
             "inline int climate_round_to_step(ClimateControlCtx *ctx, int value) {\n"
             "  int step = climate_effective_step_tenths(ctx);\n"
@@ -2170,7 +2167,7 @@ def run_self_test() -> int:
             "inline ClimateControlCtx *create_climate_control_context(const ParsedCfg &p) {\n"
             "  ctx->configured_step_tenths = normalize_climate_temperature_step(\n"
             "    cfg_option_value(p.options, \"temperature_step\")) == \"0.5\"\n"
-            "      ? CLIMATE_DEFAULT_STEP_TENTHS\n"
+            "      ? CLIMATE_HALF_DEGREE_STEP_TENTHS\n"
             "      : CLIMATE_WHOLE_NUMBER_STEP_TENTHS;\n"
             "}\n"
             "inline int climate_target_from_modal_arc_value(ClimateControlCtx *ctx, int value) {\n"
@@ -2241,6 +2238,20 @@ def run_self_test() -> int:
             "}\n"
         ),
         (),
+    )
+    expect_network_status_version_errors(
+        "shared helper must be wired into the live panel",
+        (
+            "inline bool network_status_is_specific_firmware_version(const std::string &version) { return true; }\n"
+            "inline std::string network_status_firmware_label(const std::string &version) {\n"
+            "  std::string trimmed = version;\n"
+            "  if (trimmed.empty()) return espcontrol_i18n(std::string(\"Version unknown\"));\n"
+            "  if (network_status_is_specific_firmware_version(trimmed)) return trimmed;\n"
+            "  return espcontrol_i18n(std::string(\"Dev build\"));\n"
+            "}\n"
+        ),
+        ("include shared version label helpers",),
+        wired=False,
     )
     expect_modal_tab_layout_errors(
         "shared modal tab layout",

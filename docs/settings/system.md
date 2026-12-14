@@ -7,11 +7,11 @@ description: Configure EspControl language, time, temperature units, device nami
 
 Open **System** on your [device setup page](/features/setup) to manage preferences and device controls.
 
-Set your timezone first, then choose **Apply Configuration** after editing preferences. Export a backup before resetting or changing firmware versions. Naming, firmware installation, and reset controls have their own restart steps; some controls require supported hardware or firmware.
+Set your timezone first. Use **Apply Configuration** for changes that require a restart. Export a backup before resetting or changing firmware versions. Naming, firmware installation, and reset controls have their own restart steps; some controls require supported hardware or firmware.
 
 ## Preferences
 
-Open **System > Preferences** for language, local time, and temperature units.
+Open **System > Preferences** for language, local time, temperature units, forecast order, and volume increments.
 
 ### Language
 
@@ -48,6 +48,15 @@ To show or hide the time on the panel, edit the Clock item in **Layout**, or con
 
 Open **System > Preferences > Temperature** on your [device setup page](/features/setup). Set **Temperature Unit** to **Auto**, **°C**, or **°F**. Auto selects °F for US and US-territory timezones, otherwise °C.
 
+#### Forecast Order
+
+In **System > Preferences > Temperature**, find **Forecast Order** directly below **Temperature Unit**.
+
+- **High/Low** is the default and shows the high first, for example **19°/10°**.
+- **Low/High** shows the low first, for example **10°/19°**.
+
+The order updates immediately in the Today, Tomorrow and Week cards, their setup previews, and the forecast details popup. Your choice is saved on the panel and included in backups. [Weather cards](/card-types/weather)
+
 #### Choose the Clock-Bar Sensor
 
 1. Open **Layout** and select **Temperature** in the top-bar preview.
@@ -55,6 +64,12 @@ Open **System > Preferences > Temperature** on your [device setup page](/feature
 3. Turn **Show Degree Symbol** off if you want numbers without the `°C` or `°F` suffix.
 
 The bar shows one temperature sensor. Hiding its preview item keeps the sensor saved. **Screen > Appearance > Clock Bar > Show Clock Bar** controls visibility of the entire bar.
+
+### Media
+
+Open **System > Preferences > Media** and set **Volume Increment** to **1%**, **5%**, or **10%**. The default is **1%**. A 5% step takes a player from 30% to 35% with one tap.
+
+The setting applies to the panel’s volume +/− buttons, including group and individual speaker controls. Players that only support volume up/down use the step provided by their Home Assistant integration. The setting takes effect immediately and is included in backups.
 
 <span id="system"></span>
 
@@ -68,13 +83,17 @@ The address includes a hardware suffix, for example `kitchen-b2c3.local`. Cleari
 
 Home Assistant entity IDs stay unchanged, and a name set manually in Home Assistant takes precedence. ESPHome action names include the hostname: update automations using actions such as `esphome.<old_name>_navigate`. Reload the ESPHome integration if it still lists the old action names. Update router-managed DNS entries separately if needed.
 
+## MCP Server
+
+Open **System > MCP Server** and turn on **Allow AI layout access** to let your AI assistant read the layout and draft changes for this display. The switch is off by default and saves immediately. Turning it off also blocks review and approval of pending drafts. Open **Setup prompt** and select **Copy prompt** to paste it into your AI assistant. Open **Manual setup** for the server URL or use the **Setup guide** for client-specific steps.
+
 ## Backup
 
 Open **System > Backup** on your [device setup page](/features/setup).
 
 ### Save a Backup
 
-Choose **Export** and keep the downloaded file somewhere safe. It includes cards, subpages, colours, brightness, schedules, display settings, artwork connections, and update preferences. Export before resetting or changing firmware versions.
+Choose **Export** and keep the downloaded file somewhere safe. Export waits for the panel’s saved settings to finish loading; if they cannot be read, reconnect and retry. It includes cards, subpages, colours, brightness, schedules, display settings, artwork connections, and update preferences. Export before resetting or changing firmware versions.
 
 Backups do not include Wi-Fi login details, the Home Assistant encryption key, or the touchscreen PIN. They can contain passwords from Wifi Sharing cards and private card settings, so keep the file private.
 
@@ -91,6 +110,8 @@ Replace `PANEL_ADDRESS` with your panel's hostname or IP address. If web authent
 
 The file contains the saved cards, subpages, panel name and supported device settings, and can be restored using **Import** below. It has the same credential exclusions as a browser backup. Unsaved browser edits are excluded. The panel returns an error while configuration is starting or unavailable; the command above keeps the previous backup when a download fails. The export date is included once the panel's clock has synchronized.
 
+Nested-page backups require firmware that supports those pages and must be restored to the same device profile. They use a newer backup format so older editors reject the file rather than discard nested pages. Saved inactive cards and pages remain in the native backup data.
+
 ### Restore a Backup
 
 1. Choose **Import** and select your saved file.
@@ -98,11 +119,17 @@ The file contains the saved cards, subpages, panel name and supported device set
 3. Let the restore finish, then check the cards, sensors, screen behaviour, and artwork.
 4. Set your touchscreen PIN again: importing clears the destination's PIN.
 
-A backup from a different-sized panel rearranges cards that no longer fit. Check the layout afterward. Older backups remain supported. Restoring a name uses the destination panel's own hardware suffix and restarts it after the restore.
+A backup from a compatible, different-sized panel can change the visible layout. Check it afterward. Restoring a name uses the destination panel's own hardware suffix and restarts it after the restore.
 
 ### Compatibility Notes
 
-New firmware keeps older card configurations and backups readable. If the editor warns that a saved configuration cannot be downgraded, export a backup and stay on compatible firmware; older versions may have smaller storage limits.
+Older backup files are recognized automatically; keep the file as exported, without manually converting it.
+
+A backup can contain cards or subpages outside the destination's visible grid, or settings that need newer firmware. If **Import** asks you to update the destination, these compatibility checks stop the restore before writing cards or settings. Update that panel, then retry with the original backup.
+
+Before installing older firmware, export a backup and check that the version supports your saved cards, settings and layout. Being able to read a backup file does not guarantee that older firmware can apply everything in it.
+
+A backup must also fit the destination panel's saved-configuration storage. If Import reports a capacity limit, keep the original backup and export a smaller layout from the source panel.
 
 ## Firmware
 
@@ -167,6 +194,10 @@ Because of this, the feature is off by default and only appears in **System > Ba
 - **Enable battery support** - turns battery readings and the battery icon in the top bar on or off. While this setting is off, the "Battery" diagnostic entity in Home Assistant is unavailable. When enabled, its percentage is estimated from the raw ADC voltage using a linear approximation between an empty and full voltage.
 
 If the icon shows the wrong level, or your unit does not have the battery add-on, leave this setting off. The "Battery Voltage Raw" and "Battery Voltage" diagnostic sensors in Home Assistant can help you verify or recalibrate the readings against a multimeter. There is currently no way to detect charging state from firmware alone, so the icon only ever shows a charge level, never a "charging" state.
+
+## Diagnostics
+
+Open **System > Diagnostics** to save a screenshot of the physical display or download recent device logs. [Enable and use Diagnostics](/settings/diagnostics)
 
 ## Factory Reset {#reset-the-display}
 

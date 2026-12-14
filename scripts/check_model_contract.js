@@ -402,7 +402,7 @@ function assertTransferError(value, expected) {
 assertTransferError("not json", "could not read the JSON");
 assertTransferError({ format: "other", version: 1, source: { device: "", firmware: "" }, cards: [transferCard] },
   "unsupported format");
-assertTransferError({ format: "espcontrol.cards", version: 2, source: { device: "", firmware: "" }, cards: [transferCard] },
+assertTransferError({ format: "espcontrol.cards", version: 3, source: { device: "", firmware: "" }, cards: [transferCard] },
   "newer version");
 assertTransferError({ format: "espcontrol.cards", version: 1, source: { device: "", firmware: "" }, cards: [] },
   "no cards");
@@ -541,6 +541,10 @@ assert.strictEqual(layoutPlan.buttons[0].entity, "weather.home", "backup layout 
 assert.strictEqual(layoutPlan.buttons[1].entity, "light.kitchen", "backup layout fills target slots in order");
 
 assert.strictEqual(model.normalizeTemperatureUnit("fahrenheit"), "\u00B0F", "temperature unit normalization");
+assert.strictEqual(model.normalizeForecastOrder("Low/High"), "Low/High", "forecast order low first");
+assert.strictEqual(model.normalizeForecastOrder("low / high"), "Low/High", "forecast order tolerant parsing");
+assert.strictEqual(model.normalizeForecastOrder(""), "High/Low", "forecast order default");
+assert.strictEqual(model.normalizeForecastOrder("bogus"), "High/Low", "forecast order invalid falls back");
 assert.strictEqual(model.normalizeScheduleWakeTimeout(1), 10, "wake timeout minimum");
 assert.strictEqual(model.normalizeCoverArtDelay(0), 3, "legacy immediate cover art delay migrates to three seconds");
 assert.strictEqual(model.normalizeCoverArtDelay(60), 60, "valid cover art delay remains unchanged");

@@ -28,6 +28,7 @@
     "check:local-artifacts": "python3 scripts/check_tasks.py run-task local-artifacts",
     "check:local-esphome": "python3 scripts/check_tasks.py run-task local-esphome",
     "check:device-runtime-tests": "python3 scripts/check_tasks.py run-task device-runtime-tests",
+    "capture:device-logs": "python3 scripts/capture_device_logs.py",
     "test:device-runtime": "python3 scripts/test_device_runtime.py",
     "check:memory-monitor": "python3 scripts/check_tasks.py run-task memory-monitor",
     "check:model-contract": "python3 scripts/check_tasks.py run-task model-contract",
@@ -67,8 +68,9 @@
     "docs:check-installer": "node scripts/check_docs_installer.js --browser"
   },
   "devDependencies": {
+    "@mdi/font": "7.4.47",
     "esbuild": "^0.28.0",
-    "esp-web-tools": "10.4.0",
+    "esp-web-tools": "10.5.2",
     "playwright": "^1.60.0",
     "postcss": "^8.5.15",
     "typescript": "^7.0.0",
@@ -76,8 +78,7 @@
   },
   "overrides": {
     "esp-web-tools": {
-      "esptool-js": "0.7.1",
-      "@material/web": "2.4.1"
+      "esptool-js": "0.7.1"
     }
   }
 }

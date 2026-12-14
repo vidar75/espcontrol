@@ -36,10 +36,7 @@ def function(file, name):
 
 
 source = (ROOT / 'tests/firmware/remote_modal_test.cpp.in').read_text()
-decoder = (HEADERS / 'config_field_decode.h').read_text()
-helpers = decoder[decoder.index('inline int hex_digit('):]
-helpers += function('button_grid_config_parser.h', 'cfg_option_value')
-helpers += function('button_grid_config_parser.h', 'rainfall_uses_forecast')
+helpers = function('button_grid_config_parser.h', 'rainfall_uses_forecast')
 for file, name in [
     ('button_grid_actions.h', 'media_card_mode'),
     ('button_grid_media.h', 'media_control_modal_mode'),
@@ -78,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix='remote-modal-test-') as directory:
     cpp = Path(directory) / 'test.cpp'
     binary = Path(directory) / 'test'
     cpp.write_text(source)
-    subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++17', '-Wall', '-Wextra',
+    subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++17', "-I", str(Path(__file__).parent), '-Wall', '-Wextra',
                     '-Werror', '-UNDEBUG', '-I', str(HEADERS), str(cpp), '-o', str(binary)], check=True)
     subprocess.run([str(binary)], check=True)
 print('Remote modal lookup, driver dispatch, and lifecycle tests passed.')

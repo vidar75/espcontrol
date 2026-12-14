@@ -1040,6 +1040,11 @@
       "mdi": "lightbulb-on-50"
     },
     {
+      "name": "Lightbulb in Circle",
+      "codepoint": "F1A52",
+      "mdi": "lightbulb-on-50"
+    },
+    {
       "name": "Lightbulb On Outline",
       "codepoint": "F06E9",
       "mdi": "lightbulb-on-outline"
@@ -1216,8 +1221,8 @@
     },
     {
       "name": "Oven",
-      "codepoint": "F04DE",
-      "mdi": "stove"
+      "codepoint": "F4081",
+      "mdi": "material-symbol-oven"
     },
     {
       "name": "Palette",
@@ -2668,6 +2673,21 @@
       "name": "Wired Camera",
       "codepoint": "F407D",
       "mdi": "material-symbol-nest-cam-wired-stand"
+    },
+    {
+      "name": "Travel",
+      "codepoint": "F407E",
+      "mdi": "material-symbol-travel"
+    },
+    {
+      "name": "Connecting Airports",
+      "codepoint": "F407F",
+      "mdi": "material-symbol-connecting-airports"
+    },
+    {
+      "name": "Airplane Mode Inactive",
+      "codepoint": "F4080",
+      "mdi": "material-symbol-airplanemode-inactive"
     }
   ],
   "domain_defaults": {

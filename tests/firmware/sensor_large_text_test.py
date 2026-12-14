@@ -94,7 +94,18 @@ template <typename T> T *grid_delete_with_owner(lv_obj_t *, T *ptr) { return ptr
 template <typename T> T *grid_track_runtime_allocation(lv_obj_t *, T *ptr) { return ptr; }
 void subscribe_time_sensor_value(TimeSensorCtx *, const std::string &, const std::string &, int) {}
 void subscribe_sensor_value(lv_obj_t *, const std::string &, int, lv_obj_t *, const std::string &,
-                            lv_obj_t *, bool, uint32_t, bool, uint32_t) {}
+                            lv_obj_t *, bool, uint32_t, bool, uint32_t,
+                            std::vector<SensorColorRule> = std::vector<SensorColorRule>()) {}
+namespace espcontrol::lvgl_flags {
+template <int Flag> void set(lv_obj_t *obj, bool enabled) {
+  if (enabled) obj->flags |= Flag; else obj->flags &= ~Flag;
+}
+}
+uint32_t current_grid_correct_color(uint32_t rgb) { return rgb; }
+void apply_sensor_background(lv_obj_t *, uint32_t, bool) {}
+void apply_sensor_color_rules(lv_obj_t *, const std::vector<SensorColorRule> &, esphome::StringRef,
+                              uint32_t, bool = true) {}
+void subscribe_sensor_color_rules(lv_obj_t *, SensorColorRules, uint32_t, bool = true) {}
 namespace espcontrol::cards {
 void sensor_driver_register_local_value(BtnSlot &, const ParsedCfg &) {}
 }

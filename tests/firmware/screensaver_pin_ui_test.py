@@ -22,6 +22,7 @@ stubs = r'''
 #include <functional>
 #include <algorithm>
 #include "screensaver_pin.h"
+#include "page_scene_selection.h"
 #include "network_status_layout.h"
 using lv_coord_t = int;
 struct lv_font_t {};
@@ -77,7 +78,7 @@ void lv_obj_add_event_cb(lv_obj_t *obj, void (*callback)(lv_event_t *), unsigned
 void control_modal_style_overlay(lv_obj_t *obj) { obj->full_screen = true; }
 ControlModalLayout control_modal_calc_layout(int) { ControlModalLayout layout; layout.panel_w = display.width; return layout; }
 int control_modal_card_radius(lv_obj_t *) { return 0; }
-void control_modal_style_panel(lv_obj_t *, int) {}
+lv_obj_t *control_modal_create_panel(lv_obj_t *parent, int) { return lv_obj_create(parent); }
 void control_modal_apply_panel_layout(lv_obj_t *, lv_obj_t *, const ControlModalLayout &, int) {}
 lv_obj_t *control_modal_create_title(lv_obj_t *parent, const std::string &text, int,
                                    const lv_font_t *font, int) {
@@ -141,11 +142,6 @@ int main() {
   screensaver_pin_key_cb(&clear);
   assert(ui.entry.empty() && ui.label->text == "Enter Pin");
   assert(deferred.empty() && ui.label);
-  auto *wake_overlay = ui.overlay;
-  screensaver_pin_key_cb(&clear);
-  screensaver_pin_refresh(true, nullptr, nullptr, nullptr, false);
-  assert(pin.locked() && pin.keypad_requested());
-  assert(ui.overlay == wake_overlay && ui.label->text == "Enter Pin" && deferred.empty());
   screensaver_pin_key_cb(&submit);
   assert(pin.locked() && ui.label->text == "Incorrect PIN" && deferred.empty());
   screensaver_pin_key_cb(&zero);
@@ -192,9 +188,15 @@ int main() {
   assert(ui.label && ui.entry.empty());
   auto *keypad = ui.overlay;
   screensaver_pin_key_cb(&clear);
+  screensaver_pin_key_cb(&clear);
+  assert(pin.locked() && !pin.keypad_requested() && ui.overlay == keypad && deferred.size() == 1);
+  deferred.front()(nullptr); deferred.clear();
   screensaver_pin_refresh(true, nullptr, nullptr, nullptr, false);
-  assert(pin.locked() && pin.keypad_requested() && ui.overlay == keypad && ui.label);
-  assert(ui.entry.empty() && deferred.empty());
+  assert(pin.locked() && !pin.keypad_requested() && ui.overlay && !ui.label);
+  assert(active_page == &home);
+  ui.overlay->on_release(&released);
+  deferred.front()(nullptr); deferred.clear();
+  assert(ui.label && ui.entry.empty());
   screensaver_pin_key_cb(&zero);
   screensaver_pin_key_cb(&submit);
   assert(screen_lock_enabled() && ui.overlay);
@@ -223,6 +225,49 @@ int main() {
   screensaver_pin_key_cb(&submit);
   deferred.front()(nullptr); deferred.clear();
   assert(!pin.locked() && !ui.overlay);
+
+  using espcontrol::DisplayMode;
+  using espcontrol::DisplayRequestSource;
+  espcontrol::DisplayModeController controller;
+  assert(pin.save(true, nullptr));
+  return_screen_lock_view() = [&] {
+    screensaver_pin_restore_previous_view(controller, pin.return_view());
+    screensaver_pin_refresh(controller.target_mode_is(DisplayMode::ACTIVE),
+                            nullptr, nullptr, nullptr, false);
+  };
+  for (const auto &[source, mode] : {
+           std::pair{DisplayRequestSource::IDLE_TIMER, DisplayMode::CLOCK},
+           std::pair{DisplayRequestSource::IDLE_TIMER, DisplayMode::DIMMED},
+           std::pair{DisplayRequestSource::PRESENCE_SENSOR, DisplayMode::CAMERA},
+           std::pair{DisplayRequestSource::MANUAL_SLEEP, DisplayMode::DISPLAY_OFF},
+           std::pair{DisplayRequestSource::MEDIA_PLAYBACK, DisplayMode::COVER_ART},
+           std::pair{DisplayRequestSource::SCREEN_SCHEDULE, DisplayMode::CLOCK},
+           std::pair{DisplayRequestSource::BOOT_GUARD, DisplayMode::DISPLAY_OFF}}) {
+    controller.request(source, mode);
+    const auto previous = controller.resolve();
+    pin.arm(previous);
+    if (source != DisplayRequestSource::SCREEN_SCHEDULE && source != DisplayRequestSource::BOOT_GUARD) {
+      controller.clear(source);
+    }
+    controller.request(DisplayRequestSource::USER_WAKE, DisplayMode::ACTIVE);
+    screensaver_pin_refresh(true, nullptr, nullptr, nullptr, false);
+    assert(ui.label && pin.locked());
+    screensaver_pin_key_cb(&clear);
+    assert(ui.label && pin.locked() && deferred.size() == 1);
+    deferred.front()(nullptr); deferred.clear();
+    assert(!ui.overlay && pin.locked() && controller.target_mode_is(mode));
+    assert(controller.target_source_is(source));
+    assert(!controller.request_active(DisplayRequestSource::USER_WAKE));
+    controller.clear(source);
+  }
+  controller.request(DisplayRequestSource::SCREEN_SCHEDULE, DisplayMode::CLOCK);
+  const auto scheduled_view = controller.resolve();
+  controller.clear(DisplayRequestSource::SCREEN_SCHEDULE);
+  screensaver_pin_restore_previous_view(controller, scheduled_view);
+  assert(controller.target_mode_is(DisplayMode::ACTIVE));
+  assert(!controller.request_active(DisplayRequestSource::MANUAL_SLEEP));
+  return_screen_lock_view() = {};
+  assert(pin.submit(code));
   screen_lock_activate();
   assert(pin.locked());
   screen_lock_reset_registry();
@@ -300,9 +345,9 @@ with tempfile.TemporaryDirectory() as directory:
     source = Path(directory) / 'test.cpp'
     binary = Path(directory) / 'test'
     source.write_text(stubs + lock + ui + navigation + settings + checks)
-    subprocess.run([sys.argv[1] if len(sys.argv) > 1 else 'c++', '-std=c++17', '-pthread',
+    subprocess.run([sys.argv[1] if len(sys.argv) > 1 else 'c++', '-std=c++17', "-include", str(Path(__file__).with_name("lvgl_flag_stubs.h")), '-pthread',
                     '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / 'components/espcontrol'),
                     '-I', str(ROOT / 'tests/firmware/screensaver_pin_stubs'), str(source),
                     str(ROOT / 'components/espcontrol/screensaver_pin.cpp'), '-o', str(binary)], check=True)
     subprocess.run([str(binary)], check=True)
-print('PIN entry, clearing, Settings lock visibility and shared-PIN unlock checks passed')
+print('PIN entry, clearing, cancellation, Settings lock visibility and shared-PIN unlock checks passed')

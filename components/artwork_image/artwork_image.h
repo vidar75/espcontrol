@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string_view>
+
 #include "esphome/components/http_request/http_request.h"
 #include "esphome/components/image/image.h"
 #include "esphome/core/component.h"
@@ -8,10 +10,12 @@
 
 #include "artwork_url.h"
 #include "image_decoder.h"
+#include "image_result.h"
 #include "image_service.h"
 #include "transfer_observer.h"
 
 namespace esphome {
+namespace lvgl { class LvglComponent; }
 namespace artwork_image {
 
 class GifDecoder;
@@ -89,10 +93,19 @@ class ArtworkImage : public PollingComponent,
   }
   /** Set the URL and start an update, returning the effective URL after any downloader rewrite. */
   std::string request_update_url(const std::string &url, int max_source_dim = 0);
+  // Exclusive pooled-slot API. Claim only an idle component with no legacy
+  // download/animation callbacks, and retain the observer until release_owner.
+  // Start on loop maintenance: URL/queue/transfer work may allocate. Navigation
+  // cancels the token; no configuration or URL view is borrowed by a request.
+  bool claim_owner(ImageResultObserver &observer);
+  bool request_owned_update(ImageResultObserver &observer, uint64_t request,
+                            const std::string &url, int max_source_dim = 0);
+  void release_owner(ImageResultObserver &observer);
   /** Stop any in-flight download/decode while keeping the last completed image buffer available. */
   void cancel_update();
   const std::string &get_url() const { return this->url_; }
   int get_last_http_status() const { return this->last_http_status_; }
+  bool last_failure_was_resource() const { return this->transfer_failure_ == TransferFailure::RESOURCE; }
   bool last_error_was_ha_media_proxy_not_found() const {
     return this->last_http_status_ == HTTP_CODE_NOT_FOUND && this->last_error_was_ha_media_proxy_;
   }
@@ -176,6 +189,7 @@ class ArtworkImage : public PollingComponent,
     return this->data_start_ != nullptr && this->buffer_width_ > 0 &&
            this->buffer_height_ > 0;
   }
+  bool image_is_animated() const { return this->buffer_is_animated_; }
   bool request_is_active() const {
     return ImageService::instance().is_active(this);
   }
@@ -204,6 +218,7 @@ class ArtworkImage : public PollingComponent,
   void start_update_();
   void complete_service_request_();
   void cancel_service_request_();
+  void notify_result_(bool success, bool cached);
   void log_state_(const char *stage);
 
   RAMAllocator<uint8_t> allocator_{};
@@ -230,6 +245,7 @@ class ArtworkImage : public PollingComponent,
    */
   size_t resize_(int width, int height);
   size_t get_decode_buffer_size_() const { return get_buffer_size_(this->decode_buffer_width_, this->decode_buffer_height_); }
+  void initialize_decode_buffer_();
   void fill_fit_background_();
   bool fill_fit_background_(uint8_t *buffer, int width, int height,
                             int content_width, int content_height,
@@ -253,11 +269,14 @@ class ArtworkImage : public PollingComponent,
   void log_timing_(const char *result, size_t bytes_read) const;
   void finish_download_();
   void fail_download_();
+  int prepare_animation_slot_(bool replacing = false);
   void retain_animation_();
   void pause_animation_for_refresh_();
   void replace_animation_();
   void stop_animation_();
   void loop_animation_();
+  void suspend_animation_workspace_();
+  void suspend_hidden_animations_();
 
   /**
    * @brief Draw a pixel into the buffer.
@@ -277,6 +296,7 @@ class ArtworkImage : public PollingComponent,
 
   CallbackManager<void(bool)> download_finished_callback_{};
   CallbackManager<void()> download_error_callback_{};
+  ImageResultChannel result_channel_{};
 
   std::shared_ptr<http_request::HttpContainer> downloader_{nullptr};
   std::unique_ptr<ImageDecoder> decoder_{nullptr};
@@ -284,6 +304,7 @@ class ArtworkImage : public PollingComponent,
   std::unique_ptr<GifDecoder> animation_{nullptr};
 #endif
   bool gif_decoding_{false};
+  bool buffer_is_animated_{false};
   bool animation_reload_pending_{false};
   bool animation_fullscreen_{false};
   bool animation_frame_pending_{false};
@@ -396,6 +417,15 @@ class ArtworkImage : public PollingComponent,
                                               const uint8_t *data);
   friend class ImageService;
 };
+
+#ifdef USE_LVGL
+constexpr bool supports_screensaver_photo_crossfade(std::string_view panel) {
+  return panel.find("guition-esp32-p4-jc8012p4a1") == 0 || panel == "guition-esp32-p4-jc4880p443" ||
+         panel == "guition-esp32-s3-4848s040";
+}
+void present_screensaver_photo(lvgl::LvglComponent *host, bool cached, bool animated, bool enabled, uint16_t duration_ms = 1000);
+void reset_screensaver_photo();
+#endif
 
 template<typename... Ts> class ArtworkImageSetUrlAction : public Action<Ts...> {
  public:

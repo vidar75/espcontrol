@@ -1,5 +1,9 @@
 #pragma once
 
+#include "entity_display_name.h"
+#include "page_local_sensor_feed.h"
+#include "page_local_relay_runtime.h"
+
 // Internal implementation detail for button_grid.h. Include button_grid.h from device YAML.
 
 inline void set_wrapped_button_label_text(lv_obj_t *label, const std::string &text);
@@ -153,7 +157,7 @@ inline void local_sensor_render_numeric(lv_obj_t *label, int precision, float va
 }
 
 inline bool local_sensor_apply_value(const std::string &key, float value) {
-  bool applied = false;
+  bool applied = espcontrol::pages::page_local_sensor_feed().apply_number(key,value);
   for (const auto &control : local_sensor_registry()) {
     if (control.key != key || control.is_text || !control.sensor_lbl) continue;
     local_sensor_render_numeric(control.sensor_lbl, control.precision, value);
@@ -163,7 +167,7 @@ inline bool local_sensor_apply_value(const std::string &key, float value) {
 }
 
 inline bool local_sensor_apply_text(const std::string &key, const std::string &value) {
-  bool applied = false;
+  bool applied = espcontrol::pages::page_local_sensor_feed().apply_text(key,value);
   for (const auto &control : local_sensor_registry()) {
     if (control.key != key || !control.is_text || !control.text_lbl) continue;
     set_wrapped_button_label_text(control.text_lbl, value);
@@ -249,17 +253,18 @@ class LocalSensorHandler : public esphome::web_server_idf::AsyncWebHandler {
       json += "}";
     };
     char oid_buf[128];
+    [[maybe_unused]] espcontrol::EntityDisplayName display_name;
 #ifdef USE_SENSOR
     for (auto *s : esphome::App.get_sensors()) {
       bool internal = (int) s->get_entity_category() != 0;
-      append(std::string(s->get_object_id_to(oid_buf).c_str()), std::string(s->get_name()),
+      append(std::string(s->get_object_id_to(oid_buf).c_str()), std::string(display_name.read(*s)),
              std::string(s->get_unit_of_measurement_ref()), "numeric", internal);
     }
 #endif
 #ifdef USE_TEXT_SENSOR
     for (auto *ts : esphome::App.get_text_sensors()) {
       bool internal = (int) ts->get_entity_category() != 0;
-      append(std::string(ts->get_object_id_to(oid_buf).c_str()), std::string(ts->get_name()),
+      append(std::string(ts->get_object_id_to(oid_buf).c_str()), std::string(display_name.read(*ts)),
              "", "text", internal);
     }
 #endif
@@ -400,6 +405,7 @@ inline void apply_internal_relay_parent_indicator(InternalRelayWatcher &w, bool 
 }
 
 inline void notify_internal_relay_changed(const std::string &key, bool on) {
+  espcontrol::pages::page_local_relay_feed().notify(key,on);
   auto &watchers = internal_relay_watchers();
   for (auto &w : watchers) {
     if (w.key != key) continue;

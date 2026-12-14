@@ -35,6 +35,7 @@ Open **Screen > Sleep & Schedule > Cover Art Screen Saver** on your [device setu
 | **Show After** | Choose how long to wait after the last touch before showing artwork. |
 | **Show Track Details For** | Set the detail timeout on 4-inch square panels, including Never and Always. |
 | **Persistent Play/Pause Control** | Show or hide the playback button on 4-inch square panels. Larger panels show it whenever playback control is allowed by PIN protection. |
+| **Show Track Controls** | Show Previous, Pause and Next in a pill while the media player is playing. Off by default. When paused, the round Resume button is available wherever the round playback control is enabled. Track skipping requires an unlocked screen. |
 
 With Keep Screen Awake off, Timer or Sensor screensaver mode can still show eligible artwork when sleep activates. With Screensaver Disabled, artwork uses Show After. A time-based [Night Schedule](/settings/sleep#night-schedule) takes priority during night hours.
 
@@ -164,7 +165,13 @@ Enable **Screen > Appearance > Clock Bar > Show Night Mode Icon** to see a moon 
 
 Touch the sleeping panel or press its **Screen: Wake** button in Home Assistant. Screen Off and Clock modes temporarily wake using the saved wake brightness and idle time, then return to night behaviour. Waking does not change the schedule. [PIN protection](/settings/sleep#pin-protection-after-wake) still applies.
 
-Press and hold a touchscreen button for three seconds to sleep manually. It stays asleep even during normal-use hours until you wake it. See [Wake from Home Assistant](/settings/sleep#wake-from-home-assistant) for an automation example.
+To put the panel to sleep manually, turn off its **Display Backlight** directly in Home Assistant during normal hours. By default, the panel stays asleep until you wake it. To resume normal display behaviour when the time-based Night Schedule next enters Daytime hours, enable **Screen: Resume at Schedule On Hour** under **Configuration** on the panel’s Home Assistant device page.
+
+Turning **Display Backlight** off directly during a temporary night wake ends the wake early. The panel returns to its scheduled Screen Off or Clock mode. See [Wake from Home Assistant](/settings/sleep#wake-from-home-assistant) for an automation example.
+
+Under **Diagnostic** on the panel’s Home Assistant device page, **Screen: Display Source** shows which rule is controlling the display. For example, `manual_sleep` means the display is sleeping on request, `screen_schedule` means the night schedule is in charge, and `idle_timer` means the screensaver timer has taken over. It can also show a temporary display takeover, such as `critical` for a critical alert.
+
+After a firmware update, the panel can request a one-time reload of its ESPHome integration entry if [Home Assistant actions](/getting-started/home-assistant-actions) are enabled. If the new controls are still missing, reload the panel’s ESPHome entry in Home Assistant.
 
 ## PIN Protection {#pin-protection-after-wake}
 
@@ -175,6 +182,6 @@ In **Screen > Sleep & Schedule > Pin Protection**, enable **Require PIN after wa
 - **Allow Cover Art play/pause while locked** lets anyone pause or resume music using the artwork button without entering the PIN (off by default). Other touchscreen controls still require the PIN. On square panels, **Persistent Play/Pause Control** must also be enabled. This preference is shared with the Screen Lock card and saved on the panel.
 - The [Screen Lock card](/card-types/screen-lock) shares this PIN and keypad setting, and works with automatic wake protection off.
 
-After a screensaver or manual sleep, enter the PIN and press the checkmark to unlock. An incorrect PIN keeps the panel locked. **X** clears the entry and keeps the keypad open. All wake methods use this protection, and the Cover Art playback button is hidden until unlocked unless **Allow Cover Art play/pause while locked** is enabled.
+After a screensaver or manual sleep, enter the PIN and press the checkmark to unlock. An incorrect PIN keeps the panel locked. **X** clears entered digits. With an empty entry, it closes the keypad and returns to the previous locked screen or screensaver. All wake methods use this protection, and the Cover Art playback button is hidden until unlocked unless **Allow Cover Art play/pause while locked** is enabled.
 
 The PIN protects local touchscreen controls only. Secure web setup separately with [web authentication](/getting-started/manual-esphome-setup#advanced-password-protect-the-web-page), as anyone with setup access can change or clear the PIN. PINs persist across restarts but are excluded from backups; importing a backup clears the destination panel's PIN, so set it again afterward.

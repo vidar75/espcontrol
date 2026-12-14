@@ -13,6 +13,7 @@ import device_matrix
 import generate_device_slots
 from device_profiles import (
     ROOT,
+    image_card_package_name,
     load_device_profiles,
     public_device_capabilities,
     public_device_capability,
@@ -188,6 +189,10 @@ def test_generated_web(profiles: dict[str, dict]) -> None:
     assert '\\"device_slug\\"' in server and "ESPCONTROL_DEVICE_PROFILE" in server, (
         "firmware metadata endpoint does not expose the shared web profile"
     )
+    assert 'request->url_to(url_buf) != "/espcontrol/editor.js"' in server, "firmware must serve the local editor bridge"
+    assert 'new URL("https://jtenniswood.github.io/espcontrol/webserver/www.js")' in server, (
+        "the local bridge must keep hosted editor updates available"
+    )
     for slug in profiles:
         dev = (ROOT / "devices" / slug / "dev.yaml").read_text(encoding="utf-8")
         assert 'js_include: "../../docs/public/webserver/embedded/www.js"' in dev, (
@@ -197,8 +202,8 @@ def test_generated_web(profiles: dict[str, dict]) -> None:
             build = (ROOT / "builds" / f"{slug}{suffix}").read_text(encoding="utf-8")
             assert 'docs/public/webserver/embedded/www.js"' in build, f"{slug}{suffix}: firmware does not embed its offline editor"
         factory = (ROOT / "builds" / f"{slug}.factory.yaml").read_text(encoding="utf-8")
-        assert "webserver/www.js?device=${device_slug}&v=${firmware_version}" in factory, (
-            f"{slug}.factory.yaml: release firmware does not request its compatible hosted editor"
+        assert 'js_url: "/espcontrol/editor.js?device=${device_slug}&v=${firmware_version}' in factory, (
+            f"{slug}.factory.yaml: release firmware must load its compatible editor through the local bridge"
         )
 
 
@@ -229,13 +234,16 @@ def test_s3_low_heap_policy() -> None:
     artwork = S3_ARTWORK_TRANSFER_CPP.read_text(encoding="utf-8")
     server = WEB_SERVER_IDF_CPP.read_text(encoding="utf-8")
 
-    for option in (
-        'CONFIG_SPIRAM_USE_MALLOC: "y"',
-        'CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL: "4096"',
-        'CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL: "32768"',
-        'CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"',
-    ):
-        assert option in device, f"S3 device profile is missing {option}"
+    options = local_sdkconfig_options(S3_DEVICE_YAML)
+    for key, expected in {
+        "CONFIG_SPIRAM_USE_MALLOC": "y",
+        "CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL": "4096",
+        "CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL": "32768",
+        "CONFIG_ESP32S3_DATA_CACHE_LINE_64B": "y",
+    }.items():
+        value = options.get(key)
+        actual = "y" if value is True else "n" if value is False else str(value)
+        assert actual == expected, f"S3 device profile requires {key}={expected}"
     assert "loop_task_stack_size: 16384" in device, (
         "S3 loop task must retain enough stack for display transitions"
     )
@@ -248,13 +256,12 @@ def test_s3_low_heap_policy() -> None:
     assert "falling back to internal RAM" in artwork and "config.buffer_size = HTTP_CLIENT_BUFFER_SIZE" in artwork, (
         "S3 artwork transfer must retain an internal-stack fallback and bounded HTTP buffer"
     )
-    conditional = server.split("#if defined(CONFIG_IDF_TARGET_ESP32S3)", 1)[1].split("#endif", 1)[0]
+    conditional, shared = server.split("#if defined(CONFIG_IDF_TARGET_ESP32S3)", 1)[1].split("#endif", 1)
     s3_server, p4_server = conditional.split("#else", 1)
-    assert "config.stack_size = 12288;" in s3_server and "config.max_open_sockets = 3;" in s3_server, (
-        "S3 web server policy must use the reduced stack and socket count"
-    )
-    assert "config.stack_size = 16384;" in p4_server and "config.max_open_sockets = 5;" in p4_server, (
-        "P4 web server policy must remain unchanged"
+    assert "config.stack_size = 12288;" in s3_server, "S3 must retain the reduced web server stack"
+    assert "config.stack_size = 16384;" in p4_server, "P4 web server stack must remain unchanged"
+    assert "config.max_open_sockets = 5;" in shared.split("httpd_start(", 1)[0], (
+        "Two live editors need four sockets plus one spare during reload"
     )
 
 
@@ -271,6 +278,19 @@ def _construct_tagged(loader: yaml.SafeLoader, _tag: str, node: yaml.Node):
 
 
 _EsphomeLoader.add_multi_constructor("!", _construct_tagged)
+
+
+def local_sdkconfig_options(path: Path, stack: tuple[Path, ...] = ()) -> dict:
+    """Keep this lightweight check aware of local packages and root overrides."""
+    path = path.resolve()
+    assert path.is_relative_to(ROOT) and path not in stack, path
+    config = yaml.load(path.read_text(encoding="utf-8"), _EsphomeLoader) or {}
+    options = {}
+    for package in config.get("packages", {}).values():
+        assert isinstance(package, str), f"Expected a local package in {path}"
+        options.update(local_sdkconfig_options(path.parent / package, (*stack, path)))
+    options.update(config.get("esp32", {}).get("framework", {}).get("sdkconfig_options", {}))
+    return options
 
 
 def test_native_panel_config_bindings(slug: str, profile: dict, device: str) -> None:
@@ -331,10 +351,6 @@ def test_generated_yaml(profiles: dict[str, dict]) -> None:
             assert f"cfg.num_slots = portrait ? {portrait_slots} : {profile['slots']};" in sensors, (
                 f"{slug}: sensors.yaml missing portrait slot capacity"
             )
-            for slot in range(portrait_slots, profile["slots"]):
-                assert f"lv_obj_add_flag(slots[{slot}].btn, LV_OBJ_FLAG_HIDDEN);" in sensors, (
-                    f"{slug}: sensors.yaml must hide portrait-only unavailable slot {slot + 1}"
-                )
         test_native_panel_config_bindings(slug, profile, device)
         label_lines = profile["web"]["btn"]["labelLines"]
         label_lines_tall = profile["web"]["btn"]["labelLinesDouble"]
@@ -345,8 +361,8 @@ def test_generated_yaml(profiles: dict[str, dict]) -> None:
             f"{slug}: sensors.yaml must use the web preview's tall-card label line limit"
         )
         capacity = image_slot_capacity(profile)
-        if capacity > 0:
-            package_name = "image_cards.yaml" if capacity == 4 else f"image_cards_{capacity}.yaml"
+        package_name = image_card_package_name(capacity)
+        if package_name is not None:
             assert package_name in package, f"{slug}: packages.yaml missing {package_name}"
             assert f"cfg.image_card_image_count = {capacity};" in sensors, (
                 f"{slug}: sensors.yaml missing image-card downloader count"
@@ -540,20 +556,14 @@ def test_square_s3_reapplies_clock_bar_after_screen_changes() -> None:
     slug = "guition-esp32-s3-4848s040"
     sensors = (ROOT / "devices" / slug / "device" / "sensors.yaml").read_text(encoding="utf-8")
     device = (ROOT / "devices" / slug / "device" / "device.yaml").read_text(encoding="utf-8")
-    assert (
-        "grid_rebuild_all(slots, cfg, sp_cfgs, sp_ext, sp_ext2, sp_ext3, nullptr, nullptr, nullptr, nullptr,\n"
-        "            id(button_order).state,\n"
-        "            id(button_on_color).state,\n"
-        "            id(main_page)->obj);\n"
-        "      - script.execute: clock_bar_apply"
-    ) in sensors, "S3 grid refresh must rebuild safely and reapply the fixed clock bar"
-    assert (
-        "grid_phase2(slots, cfg, sp_cfgs, sp_ext, sp_ext2, sp_ext3,\n"
-        "              id(button_order).state,\n"
-        "              id(button_on_color).state,\n"
-        "              id(main_page)->obj);\n"
-        "        - script.execute: clock_bar_apply"
-    ) in sensors, "S3 boot setup must reapply the fixed clock bar after subpages are created"
+    scripts, boot = sensors.split("\nesphome:", 1)
+    refresh = scripts.split("  - id: apply_button_grid", 1)[1].split("  - id: refresh_subpage_grid", 1)[0]
+    assert refresh.index("native->refresh(") < refresh.index("script.execute: clock_bar_apply"), (
+        "S3 view refresh must reapply the fixed clock bar"
+    )
+    assert boot.index("page_native_device_start(") < boot.index("script.execute: clock_bar_apply"), (
+        "S3 startup must reapply the fixed clock bar after native scene creation"
+    )
     assert (
         "- script.execute: apply_screen_rotation\n"
         "        - script.execute: clock_bar_apply"
@@ -564,23 +574,20 @@ def test_square_s3_reapplies_clock_bar_after_screen_changes() -> None:
     ) in device, "S3 rotation changes must reapply the fixed clock bar"
 
 
-def test_rotation_refresh_rebuilds_subpages() -> None:
-    slugs = (
-        "guition-esp32-p4-jc1060p470",
-        "guition-esp32-p4-jc1060p470-v2",
-        "guition-esp32-p4-jc4880p443",
-        "guition-esp32-p4-jc8012p4a1",
-        "guition-esp32-p4-jc8012p4a1-v2",
-        "esp32-p4-86",
-        "guition-esp32-s3-4848s040",
-    )
-    for slug in slugs:
+def test_rotation_refresh_preserves_native_scene() -> None:
+    for device in generate_device_slots.slot_devices():
+        slug = device["slug"]
         sensors = (ROOT / "devices" / slug / "device" / "sensors.yaml").read_text(encoding="utf-8")
-        refresh_script = sensors.split("  - id: refresh_button_grid", 1)[1].split(
+        refresh_script = sensors.split("  - id: apply_button_grid", 1)[1].split(
             "  - id: refresh_subpage_grid", 1)[0]
-        assert "grid_rebuild_all(slots, cfg," in refresh_script, (
-            f"{slug}: rotation refresh must rebuild secondary cards safely"
+        assert "native->refresh(cfg, id(button_on_color).state)" in refresh_script, (
+            f"{slug}: rotation must refresh the native view without rebuilding subscriptions"
         )
+        for eager_call in ("grid_phase1(", "grid_phase2(", "grid_rebuild_all(", "grid_refresh_layout("):
+            assert eager_call not in sensors, f"{slug}: startup/refresh must not enter the legacy renderer"
+        boot = sensors.split("\nesphome:", 1)[1]
+        assert boot.count("page_native_device_start(") == 1, f"{slug}: exactly one native owner"
+        assert not re.search(r"lvgl_flags::set<[^>]+>\(slots\[", sensors), f"{slug}: geometry changes must be transactional"
 
 
 def test_restored_display_sensors_bind_without_reboot() -> None:
@@ -663,8 +670,8 @@ def test_subpage_config_changes_schedule_live_refresh() -> None:
             f"{sensors_path}: missing secondary-page refresh script"
         )
         refresh_script = sensors.split("  - id: refresh_subpage_grid", 1)[1].split("\nesphome:", 1)[0]
-        assert "grid_rebuild_all(slots, cfg," in refresh_script, (
-            f"{sensors_path}: secondary-page refresh must rebuild card subscriptions"
+        assert "script.execute: apply_button_grid" in refresh_script, (
+            f"{sensors_path}: secondary-page refresh must use the shared native refresh path"
         )
 
     grid_runtime = (ROOT / "components/espcontrol/button_grid_grid.h").read_text(encoding="utf-8")
@@ -739,10 +746,11 @@ def test_web_card_geometry_matches_firmware() -> None:
         width = float(substitutions["screen_width"].strip('"'))
         gap = float(substitutions["main_page_card_gap"].strip('"'))
         radius = float(substitutions["radius"].removesuffix("px"))
+        preview = web_config(profile)
         for field, web_value, expected in (
-            ("grid.gap", profile["web"]["grid"]["gap"], gap),
-            ("btn.radius", profile["web"]["btn"]["radius"], radius),
-            ("emptyCell.radius", profile["web"]["emptyCell"]["radius"], radius),
+            ("grid.gap", preview["grid"]["gap"], gap),
+            ("btn.radius", preview["btn"]["radius"], radius),
+            ("emptyCell.radius", preview["emptyCell"]["radius"], radius),
         ):
             preview_pixels = float(web_value) * width / 100.0
             assert abs(preview_pixels - expected) <= 0.0001, (
@@ -941,10 +949,10 @@ def test_weather_card_mode_visibility_reset() -> None:
     )
     assert match, "current weather setup is missing"
     body = match.group(0)
-    assert "lv_obj_clear_flag(slot.icon_lbl, LV_OBJ_FLAG_HIDDEN)" in body, (
+    assert "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slot.icon_lbl, false)" in body, (
         "current weather cards must restore the icon after forecast mode hid it"
     )
-    assert "lv_obj_add_flag(slot.sensor_container, LV_OBJ_FLAG_HIDDEN)" in body, (
+    assert "espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(slot.sensor_container, true)" in body, (
         "current weather cards must hide the forecast sensor row"
     )
 
@@ -1080,7 +1088,7 @@ def main() -> int:
     test_upgrades_do_not_reset_saved_panel_config()
     test_p4_crash_restart_preserves_safe_mode_counter()
     test_square_s3_reapplies_clock_bar_after_screen_changes()
-    test_rotation_refresh_rebuilds_subpages()
+    test_rotation_refresh_preserves_native_scene()
     test_restored_display_sensors_bind_without_reboot()
     test_seven_inch_width_compensation_rotates_with_screen()
     test_subpage_config_changes_schedule_live_refresh()

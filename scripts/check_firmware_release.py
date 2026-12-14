@@ -199,18 +199,24 @@ def test_device_matrix_sparse_checkouts_include_product_model() -> None:
         "product/v2/translations/strings.*.txt",
         "product/v2/product_compatibility.json",
     )
-    for workflow_path in (FIRMWARE_COMPILE_WORKFLOW, NIGHTLY_FIRMWARE_WORKFLOW):
-        workflow = workflow_path.read_text(encoding="utf-8")
-        for required_path in required_paths:
-            assert required_path in workflow, (
-                f"{workflow_path.name} sparse device-matrix checkout is missing {required_path}"
-            )
+    nightly = NIGHTLY_FIRMWARE_WORKFLOW.read_text(encoding="utf-8")
+    assert "uses: ./.github/workflows/release.yml" in nightly
+    assert "nightly: true" in nightly
+    workflow = FIRMWARE_COMPILE_WORKFLOW.read_text(encoding="utf-8")
+    for required_path in required_paths:
+        assert required_path in workflow, (
+            f"{FIRMWARE_COMPILE_WORKFLOW.name} sparse device-matrix checkout is missing {required_path}"
+        )
 
 
 def test_pages_excludes_draft_prereleases() -> None:
     workflow = PAGES_WORKFLOW.read_text(encoding="utf-8")
     assert "select((.draft | not) and .prerelease)" in workflow
     assert "select(.prerelease)" not in workflow
+    assert 'select((.draft | not) and .prerelease and (.tag_name | startswith("v0.0.0-nightly.") | not))' in workflow
+    assert 'stage_channel stable "$STABLE_TAG"' in workflow
+    assert 'stage_channel nightly "$nightly_tag"' in workflow
+    assert 'workflows: ["Build Release", "Nightly Firmware"]' in workflow
     assert "actions: read" in workflow
     assert "name: Download verified release web assets" in workflow
     assert "run-id: ${{ github.event.workflow_run.id }}" in workflow
@@ -352,6 +358,40 @@ def test_published_bundle_retention() -> None:
             assert "invalid digest" in str(exc)
         else:
             raise AssertionError("A damaged older editor bundle was accepted")
+
+
+def test_v215_editor_uses_native_firmware_feeds() -> None:
+    with TemporaryDirectory() as tmp:
+        output = Path(tmp)
+        original = (
+            b'function manifest(){return origin+"/manifest.json"}'
+            b'function versions(){return origin+"/versions.json"}'
+            b'if(y===i)return{latest_version:r,ota_url:url(y)}'
+        )
+        digest = hashlib.sha256(original).hexdigest()
+        versions = ["v2.15.0", "v2.14.0"]
+
+        def published_bundle(version):
+            return ({
+                "id": digest,
+                "sha256": digest,
+                "path": f"bundles/{digest}/www.js",
+                "webAssetVersion": 2,
+                "deviceProfiles": [SLUG],
+                "firmwareVersions": [version],
+            }, SOURCE_REVISION)
+
+        with patch.object(prepare_release_web_assets, "published_bundle", side_effect=published_bundle), \
+             patch.object(prepare_release_web_assets, "bundle_bytes", return_value=original):
+            prepare_release_web_assets.stage_published_bundles(output, versions)
+
+        entries, files = load_published_web_bundles(output / "web-assets.json", versions)
+        assert entries["v2.14.0"]["sha256"] == digest
+        assert files[entries["v2.14.0"]["path"]].encode() == original
+        patched = files[entries["v2.15.0"]["path"]]
+        assert '"/native.json"' in patched
+        assert '"/native-versions.json"' in patched
+        assert 'y.split("/").pop()===i' in patched
 
 
 def test_web_bundle_compatibility_aliases() -> None:
@@ -532,24 +572,6 @@ def test_recovery_sources_stay_complete() -> None:
         assert "esp32_c6_recovery.yaml" in wrapper.read_text(encoding="utf-8")
         normal_factory = ROOT / "builds" / f"{slug}.factory.yaml"
         assert "esp32_c6_recovery" not in normal_factory.read_text(encoding="utf-8")
-
-
-def test_installers_preflight_public_manifest() -> None:
-    install_button = (
-        ROOT / "docs/.vitepress/theme/components/EspInstallButton.vue"
-    ).read_text(encoding="utf-8")
-    install_selector = (
-        ROOT / "docs/.vitepress/theme/components/EspInstallSelector.vue"
-    ).read_text(encoding="utf-8")
-    for component in (install_button, install_selector):
-        assert "fetch(manifestUrl" in component
-        assert "cache: 'no-store'" in component
-        assert "manifestAvailable.value = response.ok" in component
-        assert "response.status !== 404" in component
-        assert "!manifestAvailable" in component
-        assert "has not been published yet" in component
-        assert '@click="prepareInstaller"' in component
-    assert "if (checked.value && supported.value) prepareInstaller()" in install_selector
 
 
 def test_valid_files_and_directory() -> None:
@@ -839,6 +861,7 @@ def main() -> int:
     test_release_skill_creates_selected_tag_before_draft()
     test_valid_files_and_directory()
     test_published_bundle_retention()
+    test_v215_editor_uses_native_firmware_feeds()
     test_web_bundle_compatibility_aliases()
     test_placeholder_fails()
     test_unrelated_placeholder_strings_pass()
@@ -851,7 +874,6 @@ def main() -> int:
     test_recovery_manifest_and_payload_verification()
     test_c6_dependency_preparation_is_verified_and_atomic()
     test_recovery_sources_stay_complete()
-    test_installers_preflight_public_manifest()
     test_draft_release_publishes_only_after_remote_asset_verification()
     test_published_or_mismatched_asset_release_stays_unpublished()
     test_wrong_slug_path_fails()

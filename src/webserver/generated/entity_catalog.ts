@@ -155,6 +155,10 @@ export const ENTITY_CATALOG = {
       "domain": "select",
       "name": "Screen: Temperature Unit"
     },
+    "screen_forecast_order": {
+      "domain": "select",
+      "name": "Screen: Forecast Order"
+    },
     "indoor_temp_entity": {
       "domain": "text",
       "name": "Indoor Temp Entity"
@@ -272,6 +276,15 @@ export const ENTITY_CATALOG = {
         "screen_saver__cover_art_playback_control",
         "screen_saver_cover_art_playback_control",
         "cover_art_playback_control_enabled"
+      ]
+    },
+    "screen_saver_cover_art_track_controls": {
+      "domain": "switch",
+      "name": "Screen Saver: Cover Art Track Controls",
+      "objectIds": [
+        "screen_saver__cover_art_track_controls",
+        "screen_saver_cover_art_track_controls",
+        "cover_art_track_controls_enabled"
       ]
     },
     "screen_saver_media_player_sleep_prevention": {
@@ -498,6 +511,10 @@ export const ENTITY_CATALOG = {
         "screen__language",
         "screen_language"
       ]
+    },
+    "screen_volume_increment": {
+      "domain": "select",
+      "name": "Screen: Volume Increment"
     },
     "screen_clock_format": {
       "domain": "select",
@@ -839,6 +856,7 @@ export const ENTITY_CATALOG = {
       "screen_temperature_degree_symbol",
       "screen_subpage_chevron",
       "screen_temperature_unit",
+      "screen_forecast_order",
       "indoor_temp_entity",
       "outdoor_temp_entity",
       "screensaver_mode",
@@ -854,6 +872,7 @@ export const ENTITY_CATALOG = {
       "presence_sensor_entity",
       "screen_schedule_sensor_entity",
       "screen_saver_cover_art_playback_control",
+      "screen_saver_cover_art_track_controls",
       "screen_saver_media_player_sleep_prevention",
       "media_player_sleep_prevention_entity",
       "screen_saver_cover_art",
@@ -883,6 +902,7 @@ export const ENTITY_CATALOG = {
       "screen_timezone",
       "screen_active_timezone",
       "screen_language",
+      "screen_volume_increment",
       "screen_clock_format",
       "screen_ntp_server_1",
       "screen_ntp_server_2",

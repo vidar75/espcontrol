@@ -3,6 +3,7 @@ import { resetAwareFetch } from "../api/reset_session";
 import type { PanelIdentityBackup } from "../model/panel_identity";
 import type { PanelIdentityFeature } from "./panel_identity";
 import { state } from "../state/app_instance";
+import { WEB_UI_COLORS } from "../state/ui_tokens";
 import * as EspControlModel from "../model";
 import {
     normalizeBrightnessMode,
@@ -23,6 +24,8 @@ import {
     normalizeScreensaverCameraImageMode,
     normalizeScreensaverDimmedBrightness,
     normalizeTemperatureUnit,
+    normalizeForecastOrder,
+    VOLUME_INCREMENT_OPTIONS,
     normalizeTimeOfDay,
     normalizeThemeMode,
     normalizeThemeAutoMethod,
@@ -64,9 +67,13 @@ import type { PreviewRenderFeature } from "./preview_render";
 import type { ButtonSettingsFeature } from "./button_settings";
 import { legacyRestoreFailureMessage, restoreLegacyLayoutDocument } from "../features/legacy_layout_restore";
 import { panelConfigDocumentContainsWifiSharing } from "../features/wifi_sharing_config";
+import { NATIVE_BACKUP_UPDATE_REQUIRED_MESSAGE, nativeBackupHasInactiveRecords } from "../features/native_panel_config";
+import { decodeNativeConfigBackupPayload, decodeNativeConfigDocument } from "../model/native_config_backup";
+import { panelPageDocumentDepth } from "../model/panel_config_conversion";
 
 export interface AppBackupControllers {
     readonly identity?: PanelIdentityFeature;
+    readonly waitForInitialState: () => Promise<void>;
     readonly layout: ApplicationLayoutState;
     readonly backupExport: BackupExportController;
     readonly backupImport: BackupImportController<any, any, any>;
@@ -88,7 +95,7 @@ export interface AppBackupControllers {
     readonly shell: Pick<ControlsShellFeature, "switchTab"> & Partial<Pick<ControlsShellFeature, "showBanner">>;
     readonly requestApi: ApplicationApiFeature;
     readonly statusPreview: Pick<AppStatusPreviewFeature, "syncInput" | "updateTempPreview">;
-    readonly grid: Pick<GridFeature, "applyImportedButtonOrder" | "cancelMainGridSave" | "serializeGrid">;
+    readonly grid: Pick<GridFeature, "applyImportedButtonOrder" | "cancelMainGridSave" | "flushMainGridSave" | "serializeGrid">;
     readonly artworkPostApi: ArtworkPostApiFeature;
     readonly schedulePostApi: ScreenSchedulePostApiFeature;
     readonly clockBarPostApi: ClockBarPostApiFeature;
@@ -101,7 +108,7 @@ export interface AppBackupFeature {
     backupExportFileName(value?: unknown): string;
     normalizeImportedPanelSettings(settings?: unknown): unknown;
     gridColsForImportedSettings(settings?: unknown): number;
-    exportConfig(): void;
+    exportConfig(): Promise<void>;
     importConfig(): void;
 }
 
@@ -122,6 +129,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
         postMediaPlayerSleepPrevention,
         postMediaPlayerSleepPreventionEntity,
         postCoverArtPlaybackControl,
+        postCoverArtTrackControls,
         postCoverArtScreensaver,
         postClockOverlay,
         postCoverArtMediaPlayerEntity,
@@ -230,39 +238,69 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
         if (identity) data.identity = identity;
         backupFileController.download(data, backupExportController.fileName(controllers.layout.config.screenSize, undefined, identity));
     }
-    function addNativeConfigToBackup(this: any, data?: any) {
+    function addNativeConfigToBackup(this: any, data: any, nativeDocumentBytes?: Uint8Array) {
         return backupExportController.addNativeConfig(data, {
             "deviceProfile": controllers.layout.deviceId,
             "buttons": state.buttons,
             "subpages": state.subpages,
             "buttonOrder": data.button_order,
             "buttonOnColor": data.button_on_color,
+            ...(nativeDocumentBytes ? { nativeDocumentBytes } : {}),
         });
     }
     async function exportConfig(this: any) {
+        try { await controllers.clockBar.ensureLayoutLoaded(); }
+        catch (error) {
+            controllers.shell.showBanner?.((error as Error).message, "error");
+            return;
+        }
         let identity: PanelIdentityBackup | undefined;
         let identityUnavailable = false;
         try {
             await controllers.identity?.load();
             identity = controllers.identity?.backup();
         } catch { identityUnavailable = true; }
+        let nativeDocumentBytes: Uint8Array | undefined;
+        let nativeDocument: PanelConfigDocument | undefined;
+        try {
+            await controllers.waitForInitialState();
+            // Publish a debounced layout move before reading the saved snapshot.
+            controllers.grid.flushMainGridSave();
+            await requestApi.postQueue;
+            if (requestApi.postQueueError) throw new Error("Pending changes did not save.");
+            nativeDocumentBytes = await controllers.nativePanelConfig?.readForBackup() ?? undefined;
+            if (nativeDocumentBytes) nativeDocument = decodeNativeConfigDocument(nativeDocumentBytes);
+        } catch {
+            controllers.shell.showBanner?.("Could not export the backup. Check that changes have saved and the panel is connected, then try again.", "error");
+            return;
+        }
+        // Project the same saved layout into the portable part of the backup.
+        // SSE state can still be arriving or can lag another browser's edits.
+        const nativeGrid = nativeDocument ? EspControlModel.parseGridOrder(
+            nativeDocument.settings.button_order, controllers.layout.numSlots, controllers.layout.gridCols,
+        ) : undefined;
         var data: any = createBackupConfig({
             device: controllers.layout.deviceId,
             slots: controllers.layout.numSlots,
             exported_at: new Date().toISOString(),
-            grid: state.grid,
-            sizes: state.sizes,
-            button_order: serializeGrid(state.grid),
-            button_on_color: state.onColor,
-            buttons: state.buttons,
-            subpages: state.subpages,
+            grid: nativeGrid?.grid ?? state.grid,
+            sizes: nativeGrid?.sizes ?? state.sizes,
+            button_order: nativeDocument ? nativeDocument.settings.button_order || "" : serializeGrid(state.grid),
+            button_on_color: nativeDocument ? nativeDocument.settings.button_on_color || "" : state.onColor,
+            buttons: nativeDocument ? Array.from({ length: controllers.layout.numSlots }, (_, index) =>
+                parseButtonConfig(nativeDocument.buttons[index + 1] || "")) : state.buttons,
+            subpages: nativeDocument ? Object.fromEntries(Object.entries(nativeDocument.subpages).map(
+                ([slot, value]) => [slot, parseSubpageConfig(value)],
+            )) : state.subpages,
             settings: {
                 indoor_temp_enable: state._indoorOn,
                 outdoor_temp_enable: state._outdoorOn,
+                clock_bar_layout: state.clockBarLayout,
                 clock_bar_temperature_entities: serializeClockBarTemperatureEntities(clockBarTemperatureEntities()),
                 indoor_temp_entity: state.indoorEntity,
                 outdoor_temp_entity: state.outdoorEntity,
                 temperature_unit: normalizeTemperatureUnit(state.temperatureUnit),
+                forecast_order: normalizeForecastOrder(state.forecastOrder),
                 clock_bar: state.clockBarOn,
                 clock_bar_time: state.clockBarTimeOn,
                 clock_bar_night_mode: state.clockBarNightModeOn,
@@ -305,6 +343,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                 cover_art_attribute_conditions: state.coverArtAttributeConditions,
                 cover_art_delay: state.coverArtDelay,
                 cover_art_playback_control: state.coverArtPlaybackControlOn,
+                cover_art_track_controls: state.coverArtTrackControlsOn,
                 cover_art_track_overlay_duration: state.coverArtTrackOverlayDuration,
                 cover_art_hide_external_input: state.coverArtHideExternalInputOn,
                 home_assistant_artwork_protocol: normalizeHomeAssistantArtworkProtocol(state.homeAssistantArtworkProtocol),
@@ -333,6 +372,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                 brightness_night: Math.round(state.brightnessNightVal),
                 brightness_mode: normalizeBrightnessMode(state.brightnessMode),
                 theme_mode: normalizeThemeMode(state.themeMode),
+                volume_increment: state.volumeIncrement,
                 card_curve: state.cardCurveSupported ? normalizeCardCurve(state.cardCurve) : undefined,
                 theme_auto_method: normalizeThemeAutoMethod(state.themeAutoMethod),
                 theme_light_start: normalizeTimeOfDay(state.themeLightStart, "07:00"),
@@ -356,7 +396,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                 schedule_clock_text_color: normalizeHexColor(state.scheduleClockTextColor, "FFFFFF"),
             },
         } as any);
-        downloadBackupConfig(addNativeConfigToBackup(data), identity);
+        downloadBackupConfig(addNativeConfigToBackup(data, nativeDocumentBytes), identity);
         if (identityUnavailable) controllers.shell.showBanner?.(
             "Backup exported without the panel name because naming is unavailable.", "warning");
     }
@@ -370,6 +410,8 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     if (Object.prototype.hasOwnProperty.call(themeScreen, key) && parseThemeSunOffset(themeScreen[key]) === null)
                         throw new Error("Invalid " + key.replace(/_/g, " ") + " in backup; use a whole number from -180 to 180 minutes.");
                 }
+                await controllers.clockBar.ensureLayoutLoaded();
+                if (validatedPlan.importedSettings?.clockBarLayout && !state.clockBarLayoutSupported) throw new Error("Update the device firmware before restoring an editable clock bar.");
                 const restoredName = await controllers.identity?.chooseRestoreName(data);
                 if (restoredName === null) return;
                 async function applyBackupRestorePlan(this: any, plannedImport: any) {
@@ -396,21 +438,24 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                         nativeDocument.subpages[Number(nativeSubpageKey)] = nativeSubpageValue;
                 }
                 var backedUpNativeConfig: any = backupPlan.config.native_config;
+                const exactGraph = backedUpNativeConfig?.document_version === 2 &&
+                    backedUpNativeConfig.device_profile === controllers.layout.deviceId;
                 if (backedUpNativeConfig &&
                     backedUpNativeConfig.device_profile === controllers.layout.deviceId) {
-                    nativeDocument = EspControlModel.decodePanelConfig(
-                        EspControlModel.decodePanelConfigBackupPayload(backedUpNativeConfig));
+                    nativeDocument = decodeNativeConfigDocument(decodeNativeConfigBackupPayload(backedUpNativeConfig));
                 }
-                nativeDocument.settings.button_order = String(nativeDocument.settings.button_order || backupPlan.button_order || "");
-                nativeDocument.settings.button_on_color = String(nativeDocument.settings.button_on_color || backupPlan.config.button_on_color || "");
-                var parsedButtonOrder: any = EspControlModel.parseGridOrder(
-                    nativeDocument.settings.button_order,
-                    controllers.layout.numSlots,
-                    importedGridCols,
-                    {});
-                nativeDocument.settings.button_order = EspControlModel.serializeGridOrder(
-                    parsedButtonOrder.grid,
-                    parsedButtonOrder.sizes);
+                if (!exactGraph) {
+                    nativeDocument.settings.button_order = String(nativeDocument.settings.button_order || backupPlan.button_order || "");
+                    nativeDocument.settings.button_on_color = String(nativeDocument.settings.button_on_color || backupPlan.config.button_on_color || "");
+                    var parsedButtonOrder: any = EspControlModel.parseGridOrder(
+                        nativeDocument.settings.button_order,
+                        controllers.layout.numSlots,
+                        importedGridCols,
+                        {});
+                    nativeDocument.settings.button_order = EspControlModel.serializeGridOrder(
+                        parsedButtonOrder.grid,
+                        parsedButtonOrder.sizes);
+                }
 
                 function readLegacyText(name: string) {
                     return requestApi.getJsonFirst(requestApi.entityDetailPaths("text", [name], "state"));
@@ -442,6 +487,9 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                         return "legacy-fallback";
                     });
                 }
+                // Finish a pending grid move before the replacement so its
+                // debounce cannot publish the old order after the restore.
+                controllers.grid.flushMainGridSave();
                 await requestApi.postQueue;
                 var nativeController: any = controllers.nativePanelConfig;
                 var nativeAvailability: any = nativeController && nativeController.client
@@ -449,6 +497,15 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     : "legacy-fallback";
                 if (nativeAvailability === "failed") {
                     rejectBackup("Could not confirm that this device can safely restore the layout. Check the connection and try again.");
+                }
+                if (panelPageDocumentDepth(nativeDocument) > 1 &&
+                    (nativeAvailability !== true || nativeController.writableNavigationDepth() < 2))
+                    rejectBackup(NATIVE_BACKUP_UPDATE_REQUIRED_MESSAGE);
+                if ((nativeBackupHasInactiveRecords(nativeDocument, controllers.layout.numSlots) &&
+                     nativeController?.client?.preservesInactiveRecords() !== true) ||
+                    (nativeAvailability === "legacy-fallback" && Object.keys(nativeDocument.settings)
+                      .some(key => key !== "button_order" && key !== "button_on_color"))) {
+                    rejectBackup(NATIVE_BACKUP_UPDATE_REQUIRED_MESSAGE);
                 }
                 var layoutRestoreResult: any;
                 if (nativeAvailability === "legacy-fallback") {
@@ -459,6 +516,9 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     layoutRestoreResult = nativeRestore ? await nativeRestore : "failed";
                     if (layoutRestoreResult === "legacy-fallback") {
                         layoutRestoreResult = await queueLegacyLayoutRestore();
+                    }
+                    else if (layoutRestoreResult === "firmware-update-required") {
+                        rejectBackup(NATIVE_BACKUP_UPDATE_REQUIRED_MESSAGE);
                     }
                     else if (layoutRestoreResult === "mirror-failed") {
                         // The native document is durable, but the controller has
@@ -486,17 +546,26 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                         buildSubpageGrid(canonicalSubpage);
                         state.subpages[canonicalSubpageKey] = canonicalSubpage;
                     }
-                    nativeDocument.settings.button_order = applyImportedButtonOrder(
-                        nativeDocument.settings.button_order, {});
+                    const displayOrder = applyImportedButtonOrder(nativeDocument.settings.button_order || "", {});
+                    if (!exactGraph) nativeDocument.settings.button_order = displayOrder;
                 }
                 finally {
                     controllers.layout.gridCols = activeGridCols;
                 }
-                state.onColor = nativeDocument.settings.button_on_color;
+                state.nativePanelDocument = { ...nativeDocument, buttons: { ...nativeDocument.buttons }, subpages: { ...nativeDocument.subpages }, settings: { ...nativeDocument.settings } };
+                state.nativeHasNestedPages = panelPageDocumentDepth(nativeDocument) > 1;
+                state.nativeConfigReadOnly = false;
+                state.subpageSavePending = {};
+                state.pendingButtonOrderRaw = nativeDocument.settings.button_order || "";
+                state.onColor = nativeDocument.settings.button_on_color || backupPlan.config.button_on_color || WEB_UI_COLORS.primary;
                 if (els.setOnColor && els.setOnColor._syncColor)
                     els.setOnColor._syncColor(state.onColor);
                 if (backupPlan.settings) {
                     var s: any = backupPlan.settings;
+                    if (state.clockBarLayoutSupported) {
+                        const response = await resetAwareFetch("/api/v1/clock-bar", { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: importedSettings.clockBarLayout ? JSON.stringify(importedSettings.clockBarLayout) : '{"legacy":true}' });
+                        if (!response.ok) throw new Error("Could not restore clock bar layout.");
+                    }
                     state._clockBarTemperatureVisibilityReceived = true;
                     state._outdoorOn = importedSettings.outdoorTempEnable;
                     state._indoorOn = importedSettings.indoorTempEnable;
@@ -525,6 +594,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     postSubpageChevron(importedSettings.subpageChevron);
                     var importedTimezone: any = importedSettings.timezone;
                     var importedTemperatureUnit: any = importedSettings.temperatureUnit;
+                    var importedForecastOrder: any = importedSettings.forecastOrder;
                     var importedLanguage: any = importedSettings.language;
                     var importedClockFormat: any = importedSettings.clockFormat;
                     var hasNtpServer1: any = importedSettings.hasNtpServer1;
@@ -538,6 +608,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     if (s.language)
                         postSelect(entityName("screen_language"), importedLanguage);
                     postSelect(entityName("screen_temperature_unit"), importedTemperatureUnit);
+                    postSelect(entityName("screen_forecast_order"), importedForecastOrder);
                     if (s.clock_format)
                         postSelect(entityName("screen_clock_format"), importedClockFormat);
                     if (hasNtpServer1) {
@@ -577,6 +648,8 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     postMediaPlayerSleepPrevention(importedSettings.mediaPlayerSleepPrevention);
                     postMediaPlayerSleepPreventionEntity(importedSettings.mediaPlayerSleepPreventionEntity);
                     postCoverArtPlaybackControl(importedSettings.coverArtPlaybackControl);
+                    if (s.cover_art_track_controls !== undefined)
+                        postCoverArtTrackControls(importedSettings.coverArtTrackControls);
                     postCoverArtScreensaver(importedSettings.coverArtScreensaver);
                     if (state.clockDateSupported) controllers.clockBarPostApi.postClockDate(importedSettings.clockDate);
                     if (state.clockOverlaySupported) postClockOverlay(importedSettings.clockOverlay);
@@ -619,6 +692,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     var importedScreenRotation: any = importedSettings.screenRotation;
                     if (controllers.layout.config.features && controllers.layout.config.features.screenRotation)
                         postSelect(entityName("screen_rotation"), importedScreenRotation);
+                    state.clockBarLayout = importedSettings.clockBarLayout;
                     state.clockBarTemperatureEntities = importedSettings.clockBarTemperatureEntities;
                     state._clockBarTemperatureEntitiesReceived = true;
                     state._indoorOn = importedSettings.indoorTempEnable;
@@ -626,6 +700,7 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     state.indoorEntity = importedSettings.indoorTempEntity;
                     state.outdoorEntity = importedSettings.outdoorTempEntity;
                     state.temperatureUnit = importedTemperatureUnit;
+                    state.forecastOrder = importedForecastOrder;
                     state.clockBarOn = importedSettings.clockBar;
                     state.clockBarTimeOn = importedSettings.clockBarTime;
                     state.clockBarNightModeOn = importedSettings.clockBarNightMode;
@@ -666,6 +741,8 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     state.coverArtAttributeConditions = importedSettings.coverArtAttributeConditions;
                     state.coverArtDelay = importedSettings.coverArtDelay;
                     state.coverArtPlaybackControlOn = importedSettings.coverArtPlaybackControl;
+                    if (s.cover_art_track_controls !== undefined)
+                        state.coverArtTrackControlsOn = importedSettings.coverArtTrackControls;
                     state.coverArtTrackOverlayDuration = importedSettings.coverArtTrackOverlayDuration;
                     state.coverArtHideExternalInputOn = importedSettings.coverArtHideExternalInput;
                     state.homeAssistantArtworkProtocol = importedSettings.coverArtHomeAssistantProtocol;
@@ -690,6 +767,8 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     syncAlarmDelayAudioUi();
                     if (els.setTemperatureUnit)
                         els.setTemperatureUnit.value = state.temperatureUnit;
+                    if (els.setForecastOrder)
+                        els.setForecastOrder.value = state.forecastOrder;
                     syncInput(els.setPresence, state.presenceEntity);
                     syncInput(els.setScreensaverCamera, state.screensaverCameraEntity);
                     syncInput(els.setScreensaverMetadata, state.screensaverMetadataEntity);
@@ -784,6 +863,9 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                         requestApi.postSelect(entityName("screen_theme_auto_method"), state.themeAutoMethod);
                     if (Object.prototype.hasOwnProperty.call(screenSettings, "theme_mode"))
                         requestApi.postSelect(entityName("screen_theme_mode"), state.themeMode);
+                    const volumeIncrement = String(screenSettings.volume_increment ?? "");
+                    if (state.volumeIncrement !== undefined && VOLUME_INCREMENT_OPTIONS.includes(volumeIncrement))
+                        requestApi.postSelect(entityName("screen_volume_increment"), volumeIncrement);
                     if (state.cardCurveSupported && Object.prototype.hasOwnProperty.call(screenSettings, "card_curve"))
                         requestApi.postSelect(entityName("screen_card_curve"), state.cardCurve);
                     if (state.brightnessMode === "manual")
@@ -802,14 +884,9 @@ export function createAppBackupFeature(controllers: AppBackupControllers): AppBa
                     postScreenScheduleClockBrightness(state.scheduleClockBrightness);
                     postText(entityName("screen_schedule_clock_text_color"), state.scheduleClockTextColor);
                     postScreenScheduleEnabled(state.scheduleEnabled);
-                    if (els.setDayBrightness) {
-                        els.setDayBrightness.value = state.brightnessDayVal;
-                        els.setDayBrightnessVal.textContent = Math.round(state.brightnessDayVal) + "%";
-                    }
-                    if (els.setNightBrightness) {
-                        els.setNightBrightness.value = state.brightnessNightVal;
-                        els.setNightBrightnessVal.textContent = Math.round(state.brightnessNightVal) + "%";
-                    }
+                    els.setManualBrightness?.(state.manualBrightnessVal);
+                    els.setDayBrightness?.(state.brightnessDayVal);
+                    els.setNightBrightness?.(state.brightnessNightVal);
                     syncScreenScheduleUi();
                     syncThemeSettingsUi(state, controllers.runtime);
                 }
