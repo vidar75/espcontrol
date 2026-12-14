@@ -1013,7 +1013,8 @@ class PageBasicLvglPort final:public PageRendererPort {
     lv_obj_set_style_translate_y(w.unit, 0, LV_PART_MAIN);
     if (lv_label_get_long_mode(w.value) != s.value_mode) lv_label_set_long_mode(w.value, s.value_mode);
     // Large Text centres the value label; restore the default for every other card.
-    lv_obj_set_style_text_align(w.value, LV_TEXT_ALIGN_AUTO, LV_PART_MAIN);
+    if (lv_obj_get_style_text_align(w.value, LV_PART_MAIN) != LV_TEXT_ALIGN_AUTO)
+      lv_obj_set_style_text_align(w.value, LV_TEXT_ALIGN_AUTO, LV_PART_MAIN);
     if (w.slider) lv_slider_set_range(w.slider, 0, 100);
     s.token=token;s.pressed={};s.cell=cell;s.back=back;
     // USER_1 selects alarm-only pressed colors without masking another family's existing press style.
