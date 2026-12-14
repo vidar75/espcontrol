@@ -620,6 +620,7 @@ class PageBasicLvglPort final:public PageRendererPort {
         }
         if (view.kind == BasicCardKind::CLIMATE && !actions_.climate) return false;
         if (uses_numeric_sublabel(view)) numeric_sublabel_capacity = HA_STATE_TEXT_MAX_LEN + 1;
+        if (view.large_text()) number_capacity = std::max<size_t>(number_capacity, label_capacity);
         if (view.supporting_information == BasicSupportingInformation::READING ||
             view.supporting_information == BasicSupportingInformation::MEDIA_PLAYER ||
             view.supporting_information == BasicSupportingInformation::MEDIA_SOURCE ||
@@ -1011,6 +1012,8 @@ class PageBasicLvglPort final:public PageRendererPort {
     lv_obj_set_style_max_height(w.value, s.value_max_height, LV_PART_MAIN);
     lv_obj_set_style_translate_y(w.unit, 0, LV_PART_MAIN);
     if (lv_label_get_long_mode(w.value) != s.value_mode) lv_label_set_long_mode(w.value, s.value_mode);
+    // Large Text centres the value label; restore the default for every other card.
+    lv_obj_set_style_text_align(w.value, LV_TEXT_ALIGN_AUTO, LV_PART_MAIN);
     if (w.slider) lv_slider_set_range(w.slider, 0, 100);
     s.token=token;s.pressed={};s.cell=cell;s.back=back;
     // USER_1 selects alarm-only pressed colors without masking another family's existing press style.
@@ -1390,7 +1393,21 @@ class PageBasicLvglPort final:public PageRendererPort {
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, false);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, true);
     }
-    if (s.bound_title) position_reading_title(s);
+    if (definition.large_text()) {
+      // Large Text: the state replaces the icon in a big, centred, single-line value label.
+      write(w.value, s.number, active_.number_capacity, value.label);
+      write(w.unit, s.unit, active_.unit_capacity, std::string_view{});
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, true);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.label, true);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.sensor_container, false);
+      espcontrol::lvgl_flags::set<LV_OBJ_FLAG_SCROLLABLE>(w.sensor_container, false);
+      lv_obj_set_width(w.sensor_container, lv_pct(100));
+      lv_obj_align(w.sensor_container, LV_ALIGN_CENTER, 0, 0);
+      lv_obj_set_width(w.value, lv_pct(100));
+      if (lv_label_get_long_mode(w.value) != LV_LABEL_LONG_DOT) lv_label_set_long_mode(w.value, LV_LABEL_LONG_DOT);
+      lv_obj_set_style_text_align(w.value, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
+    }
+    if (s.bound_title && !definition.large_text()) position_reading_title(s);
     const auto clock_layout =
         definition.kind == BasicCardKind::CLOCK
             ? clock_card_layout(definition.clock, definition.large_numbers && theme_.large_sensor_font,
@@ -1414,7 +1431,11 @@ class PageBasicLvglPort final:public PageRendererPort {
         lv_obj_set_pos(w.sensor_container, s.sensor_x, s.sensor_y);
       }
     }
-    const auto font = s.stacked_reading ? sublabel_font
+    const auto* large_text_font = s.cell.column_span > 1 && theme_.media_control_title_font
+                                      ? theme_.media_control_title_font
+                                      : theme_.media_title_font;
+    const auto font = definition.large_text() && large_text_font ? large_text_font
+                      : s.stacked_reading ? sublabel_font
                       : large && theme_.large_sensor_font ? theme_.large_sensor_font
                       : theme_.sensor_font                ? theme_.sensor_font
                                                           : s.value_font;
