@@ -1395,7 +1395,9 @@ class PageBasicLvglPort final:public PageRendererPort {
     }
     if (definition.large_text()) {
       // Large Text: the state replaces the icon in a big, centred, single-line value label.
-      write(w.value, s.number, active_.number_capacity, value.label);
+      write(w.value, s.number, active_.number_capacity,
+            value.formatted_label ? std::string_view(value.text) : value.label);
+      lv_obj_set_style_max_height(w.value, LV_COORD_MAX, LV_PART_MAIN);
       write(w.unit, s.unit, active_.unit_capacity, std::string_view{});
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.icon, true);
       espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(w.label, true);
